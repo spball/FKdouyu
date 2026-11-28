@@ -564,3 +564,147 @@ test("reloading PiP switches to a replacement player only after capturing it", a
     assert.equal(newStopped, 1);
     assert.equal(newVideo.style.opacity, "");
 });
+
+
+test("gift bar mode works before chat or the context menu mounts and survives a rebuild", t => {
+    const markup = playerMarkup.replace('<ul class="menu-da2a9e"></ul>', "");
+    const { window, document, tick } = environment(t, markup);
+    window.localStorage.setItem("ExSave_Refresh", '{"barrage":{"status":true},"barrageFrame":{"status":true}}');
+    const giftBar = document.querySelector(".ToolbarGiftArea-container");
+    giftBar.style.cssText = "visibility:visible;height:52px";
+    window.eval(compact);
+    const toggle = document.querySelector("#refresh-video3");
+    assert.ok(toggle);
+
+    toggle.click();
+    assert.equal(giftBar.style.visibility, "hidden");
+    assert.equal(giftBar.style.height, "52px");
+    assert.deepEqual(JSON.parse(window.localStorage.getItem("ExSave_Refresh")), {
+        barrage: { status: true }, barrageFrame: { status: true }, video: { status: true },
+    });
+
+    giftBar.outerHTML = '<div class="ToolbarGiftArea-container" style="height:64px"></div>';
+    document.querySelector("#js-player-controlbar").insertAdjacentHTML("beforeend", '<ul class="menu-da2a9e"></ul>');
+    tick(1000);
+    const newGiftBar = document.querySelector(".ToolbarGiftArea-container");
+    assert.equal(newGiftBar.style.visibility, "hidden");
+    const menuItem = document.querySelector("#refresh-video");
+    assert.match(menuItem.textContent, /^✓/);
+    menuItem.click();
+    assert.equal(newGiftBar.style.visibility, "");
+    assert.equal(newGiftBar.style.height, "64px");
+});
+
+test("follow list waits for a lazy dropdown and keeps the native list during requests", async t => {
+    const { window, document, tick } = environment(t, playerMarkup + '<div class="Follow"></div>');
+    let finish;
+    let requests = 0;
+    window.fetch = () => {
+        requests++;
+        return new Promise(resolve => { finish = resolve; });
+    };
+    window.eval(compact);
+    tick(1000);
+    const follow = document.querySelector(".Follow");
+    follow.innerHTML = '<div class="Header-follow-content"><div class="Header-follow-tab is-active">全部关注</div>' +
+        '<div class="Header-follow-listWrap"><div class="Header-follow-listBox">原列表</div></div></div>';
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(requests, 1);
+    const original = follow.querySelector(".Header-follow-listBox");
+    assert.equal(original.style.display, "");
+    finish({ ok: true, json: async () => ({ error: 0, data: { list: [{
+        show_status: 1, videoLoop: 0, room_id: 6657, room_name: "直播房间", nickname: "主播", show_time: 1,
+    }] } }) });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(original.style.display, "none");
+    assert.equal(follow.querySelectorAll(".ExFollowListItem").length, 1);
+    follow.querySelector(".Header-follow-tab").textContent = "特别关注";
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(original.style.display, "");
+    assert.equal(follow.querySelectorAll(".ExFollowListItem").length, 0);
+});
+
+test("a failed follow request leaves the site's current list usable", async t => {
+    const { window, document } = environment(t, playerMarkup + '<div class="Follow">' +
+        '<div class="Header-follow-listWrap"><div class="Header-follow-listBox">原列表</div></div></div>');
+    window.fetch = async () => { throw new Error("offline"); };
+    window.eval(compact);
+    await new Promise(resolve => setImmediate(resolve));
+    const original = document.querySelector(".Header-follow-listBox");
+    assert.equal(original.style.display, "");
+    assert.equal(document.querySelector("#refreshFollowList"), null);
+});
+
+test("PiP sends via the native input event and preserves the draft if the room input is missing", async t => {
+    const inputMarkup = chatMarkup.replace('<textarea class="ChatSend-txt"></textarea>',
+        '<div class="ChatSend-txt" contenteditable="plaintext-only"></div>');
+    const { window, document } = environment(t, playerMarkup + inputMarkup);
+    const pip = mockPipWindow(t);
+    window.documentPictureInPicture = { requestWindow: async () => pip.window };
+    document.querySelector("video").captureStream = () => ({ getTracks: () => [] });
+    window.eval(compact);
+    document.querySelector("#vtoolbar-menu-enhanced-pip").click();
+    await new Promise(resolve => setImmediate(resolve));
+    const input = document.querySelector(".ChatSend-txt");
+    const draft = pip.window.document.querySelector("#pip-input-field");
+    const send = pip.window.document.querySelector("#pip-submit-btn");
+    const steps = [];
+    const mainSend = document.querySelector(".ChatSend-button");
+    mainSend.disabled = true;
+    input.addEventListener("input", () => {
+        steps.push(["input", input.textContent]);
+        mainSend.disabled = false;
+    });
+    mainSend.addEventListener("click", () => steps.push(["submit", input.textContent]));
+    draft.value = "测试弹幕";
+    send.click();
+    assert.deepEqual(steps, [["input", "测试弹幕"], ["submit", "测试弹幕"]]);
+    assert.equal(draft.value, "");
+
+    input.remove();
+    draft.value = "保留草稿";
+    send.click();
+    assert.equal(draft.value, "保留草稿");
+    assert.match(pip.window.document.querySelector("#pip-toast").textContent, /发送失败/);
+    assert.equal(steps.length, 2);
+    pip.window.close();
+});
+
+test("an unavailable player script enhancement leaves the original script in its original position", t => {
+    const { window, document } = environment(t, playerMarkup);
+    let request;
+    window.GM_xmlhttpRequest = options => { request = options; };
+    window.eval(compact);
+    const parent = document.createElement("div");
+    const reference = document.createElement("span");
+    parent.appendChild(reference);
+    const original = document.createElement("script");
+    original.src = "https://www.douyu.com/firstqueue/main.js";
+    parent.insertBefore(original, reference);
+    assert.equal(parent.firstChild, reference);
+    assert.equal(typeof request.ontimeout, "function");
+    request.ontimeout();
+    request.onerror();
+    assert.equal(parent.firstChild, original);
+    assert.equal(original.nextSibling, reference);
+    assert.equal(parent.childNodes.length, 2);
+});
+
+test("backpack stats preserve the native controls when gifts arrive before their nodes", async t => {
+    const panel = '<div class="BackpackExpandPanel"><div class="BackpackExpandPanel-backpackHeader">' +
+        '<button id="native-backpack-control">关闭</button></div></div>';
+    const { window, document } = environment(t, playerMarkup + chatMarkup + panel);
+    const native = document.querySelector("#native-backpack-control");
+    let nativeClicks = 0;
+    native.addEventListener("click", () => { nativeClicks++; });
+    window.fetch = async url => ({ ok: true, json: async () => url.includes("/backpack/") ? {
+        data: { list: [{ id: 268, count: 2, isValuable: 1, price: 100, intimate: 3, expiry: 4 }] },
+    } : ({ error: 1 }) });
+    window.eval(compact);
+    document.querySelector("#js-backpack-enter").click();
+    await new Promise(resolve => setTimeout(resolve, 550));
+    assert.equal(document.querySelector("#native-backpack-control"), native);
+    assert.match(document.querySelector(".fkdouyu-bag-summary").textContent, /￥2\.00/);
+    native.click();
+    assert.equal(nativeClicks, 1);
+});

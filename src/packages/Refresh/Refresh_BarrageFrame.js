@@ -35,7 +35,7 @@ function initPkg_Refresh_BarrageFrame_Func() {
                 let p = svg.getElementsByTagName("path")[0];
                 if (p) p.setAttribute("fill", "#AFAFAF");
             }
-            saveData_Refresh();
+            saveData_Refresh("barrageFrame");
 
         } else {
             PostbirdAlertBox.confirm({
@@ -55,7 +55,7 @@ function initPkg_Refresh_BarrageFrame_Func() {
                         let p = svg.getElementsByTagName("path")[0];
                         if (p) p.setAttribute("fill", "#ffffff");
                     }
-                    saveData_Refresh();
+                    saveData_Refresh("barrageFrame");
                 },
                 'onCancel': function () {
                 }

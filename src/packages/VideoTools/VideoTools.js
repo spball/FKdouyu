@@ -35,6 +35,8 @@ function initPkg_VideoTools() {
         initializeOnce(initPkg_VideoTools_VideoZoom);
         initializeOnce(initPkg_PictureInPictureControl);
         PictureInPictureControl_refreshControlbar();
+        initializeOnce(initPkg_Refresh_Video);
+        Refresh_Video_refresh();
         if (liveVideoNode.videoWidth && document.getElementById("js-player-dialog")) {
             initializeOnce(initPkg_VideoTools_Camera);
         }
@@ -42,6 +44,7 @@ function initPkg_VideoTools() {
         const menu = document.querySelector(".menu-da2a9e");
         if (menu && menu !== nativeMenu) {
             nativeMenu = menu;
+            Refresh_Video_mountMenu(menu);
             runInitializers([
                 initPkg_VideoTools_VideoSpeed,
                 initPkg_VideoTools_Cinema,
@@ -71,5 +74,5 @@ function initPkg_VideoTools() {
 
 function updateVideoToolsInput(event) {
     const target = event.type === "focusout" ? event.relatedTarget : event.target;
-    isInput = Boolean(target?.closest?.('input, textarea, [contenteditable="true"]'));
+    isInput = Boolean(target?.closest?.('input, textarea, [contenteditable]:not([contenteditable="false"])'));
 }

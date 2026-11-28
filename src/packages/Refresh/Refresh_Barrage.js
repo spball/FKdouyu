@@ -28,14 +28,14 @@ function initPkg_Refresh_Barrage_Func() {
                 'cancelBtn': '取消',
                 'onConfirm': function () {
                     setRefreshBarrage();
-                    saveData_Refresh();
+                    saveData_Refresh("barrage");
                 },
                 'onCancel': function () {
                 }
             });
         } else {
             cancelRefreshBarrage();
-            saveData_Refresh();
+            saveData_Refresh("barrage");
         }
     });
 }

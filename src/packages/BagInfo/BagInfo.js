@@ -29,7 +29,11 @@ function initPkg_BagInfo_Func() {
             const isBeta = !!document.getElementsByClassName("BackpackExpandPanel")[0];
             if (getValidDom([".Backpack.JS_Backpack", ".BackpackExpandPanel"])) {
                 getBagGifts(rid, (ret) => {
-                    let chunkNum = ret.data.list.length;
+                    const gifts = ret?.data?.list;
+                    const headerDom = getValidDom([".BackpackHeader-extInfo", ".BackpackExpandPanel-backpackHeader"]);
+                    if (!Array.isArray(gifts) || !headerDom) return;
+                    headerDom.querySelector(".fkdouyu-bag-summary")?.remove();
+                    const chunkNum = gifts.length;
                     if (chunkNum > 0) {
                         let totalPrice = 0;
                         let totalIntimate = 0;
@@ -51,12 +55,15 @@ function initPkg_BagInfo_Func() {
                                 expiryDiv.style.bottom = "auto";
                             }
                             expiryDiv.innerHTML = expiry - 1;
-                            chunk.insertBefore(expiryDiv, chunk.childNodes[0]);
+                            if (chunk) {
+                                chunk.querySelector(".bag-info")?.remove();
+                                chunk.prepend(expiryDiv);
+                            }
                         }
-                        const headerDom = getValidDom([".BackpackHeader-extInfo", ".BackpackExpandPanel-backpackHeader"]);
+                        const summary = document.createElement("span");
+                        summary.className = "fkdouyu-bag-summary";
                         if (isBeta) {
-                            headerDom.innerHTML = headerDom.innerHTML + 
-                            `<span style="width: 100%;display: flex;justify-content: space-between;align-items: center;flex: 1;margin-left: 12px;">
+                            summary.innerHTML = `<span style="width: 100%;display: flex;justify-content: space-between;align-items: center;flex: 1;margin-left: 12px;">
                                 <span>
                                     <span>总价值:</span>
                                     <span>￥${String(Number(totalPrice / 100).toFixed(2))}</span>
@@ -66,10 +73,12 @@ function initPkg_BagInfo_Func() {
                                 <span class="bag-button" id="Backpack__clearbag" style="background: rgb(70, 171, 255) !important;color: white !important;">清空背包</span>
                             </span>`
                         } else {
-                            headerDom.innerHTML = `<span style="float: left">` + "总价值：" + String(Number(totalPrice / 100).toFixed(2)) + " 总亲密度：" + String(totalIntimate) + `<span class="bag-button" id="Backpack__clearbag">清空背包</span></span>` + headerDom.innerHTML;
+                            summary.innerHTML = `<span style="float: left">` + "总价值：" + String(Number(totalPrice / 100).toFixed(2)) + " 总亲密度：" + String(totalIntimate) + `<span class="bag-button" id="Backpack__clearbag">清空背包</span></span>`;
                         }
                         
-                        document.getElementById("Backpack__clearbag").addEventListener("click", () => {
+                        if (isBeta) headerDom.append(summary);
+                        else headerDom.prepend(summary);
+                        summary.querySelector("#Backpack__clearbag").addEventListener("click", () => {
                             if (confirm("确认清空？") != true) {
                                 return;
                             }

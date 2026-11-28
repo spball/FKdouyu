@@ -60,13 +60,14 @@ function getBarrageValue() {
     }
     return "";
 }
-function setBarrageValue(txt) {
-    let dom = document.getElementsByClassName("ChatSend-txt")[0];
-    if (dom != undefined && dom != null) {
-        if (dom.tagName === "TEXTAREA") {
-            dom.value = txt;
-        } else {
-            dom.innerText = txt;
-        }
+function setBarrageValue(text, input = document.querySelector(".ChatSend-txt")) {
+    if (!input) return false;
+    if (input.tagName === "TEXTAREA" || input.tagName === "INPUT") {
+        const prototype = input.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+        Object.getOwnPropertyDescriptor(prototype, "value").set.call(input, text);
+    } else {
+        input.textContent = text;
     }
+    input.dispatchEvent(new InputEvent("input", { bubbles: true, inputType: "insertText", data: text }));
+    return true;
 }

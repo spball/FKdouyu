@@ -31,7 +31,8 @@ function applyInlineScriptHooks(node) {
   return node;
 }
 
-function handleExternalScript(node, insertFn, targetNode) {
+function handleExternalScript(node, insert) {
+  if (node.integrity) return false;
   const src = node.src;
   const callbacks = [];
 
@@ -46,7 +47,7 @@ function handleExternalScript(node, insertFn, targetNode) {
     return false;
   }
 
-  fetchAndReplace(src, callbacks, targetNode);
+  fetchAndReplace(node, callbacks, insert);
   return true;
 }
 
@@ -56,7 +57,7 @@ function initScriptHook() {
 
   Node.prototype.appendChild = function (node) {
     if (node.tagName === "SCRIPT") {
-      if (node.src && handleExternalScript(node, originalAppendChild, this)) {
+      if (node.src && handleExternalScript(node, script => originalAppendChild.call(this, script))) {
         return document.createDocumentFragment();
       }
       node = applyInlineScriptHooks(node);
@@ -67,7 +68,10 @@ function initScriptHook() {
 
   Node.prototype.insertBefore = function (node, referenceNode) {
     if (node.tagName === "SCRIPT") {
-      if (node.src && handleExternalScript(node, originalInsertBefore, this)) {
+      if (node.src && handleExternalScript(node, script => {
+        const reference = referenceNode?.parentNode === this ? referenceNode : null;
+        return originalInsertBefore.call(this, script, reference);
+      })) {
         return document.createDocumentFragment();
       }
       node = applyInlineScriptHooks(node);
@@ -77,32 +81,52 @@ function initScriptHook() {
   };
 }
 
-/**
- * 获取源码、修改并注入的函数
- * @param {string} url - 脚本URL
- * @param {Array} callbacks - 匹配到的回调函数列表
- * @param {Node} targetNode - 原始脚本应该插入的父节点
- */
-function fetchAndReplace(url, callbacks, targetNode) {
-  GM_xmlhttpRequest({
-    method: "GET",
-    url: url,
-    onload: function (response) {
-      let modifiedContent = response.responseText;
+function fetchAndReplace(node, callbacks, insert) {
+  let completed = false;
+  function finish(script) {
+    if (completed) return;
+    completed = true;
+    insert(script);
+  }
 
-      for (let m = 0; m < callbacks.length; m++) {
-        modifiedContent = callbacks[m].callback(modifiedContent);
-      }
+  try {
+    GM_xmlhttpRequest({
+      method: "GET",
+      url: node.src,
+      timeout: 5000,
+      onload(response) {
+        if (response.status < 200 || response.status >= 300 || !response.responseText) {
+          finish(node);
+          return;
+        }
 
-      const newScript = document.createElement("script");
-      newScript.type = "text/javascript";
-      newScript.textContent = modifiedContent;
-      targetNode.appendChild(newScript);
-    },
-    onerror: function (err) {
-      console.error("Error loading script via GM_xmlhttpRequest:", err);
-    }
-  });
+        let content;
+        try {
+          content = callbacks.reduce((source, { callback }) => callback(source), response.responseText);
+        } catch (error) {
+          console.warn("[FKdouyu] 无法处理播放器脚本", error);
+          finish(node);
+          return;
+        }
+        if (typeof content !== "string" || content === response.responseText) {
+          finish(node);
+          return;
+        }
+
+        const replacement = node.cloneNode(false);
+        replacement.removeAttribute("src");
+        if (node.nonce) replacement.nonce = node.nonce;
+        replacement.textContent = content;
+        finish(replacement);
+      },
+      onerror: () => finish(node),
+      ontimeout: () => finish(node),
+      onabort: () => finish(node),
+    });
+  } catch (error) {
+    if (completed) throw error;
+    finish(node);
+  }
 }
 
 function scriptHook(callback) {

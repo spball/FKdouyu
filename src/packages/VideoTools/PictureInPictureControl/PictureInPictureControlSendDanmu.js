@@ -10,25 +10,20 @@ function PictureInPictureControl_bindSendEvents(pipWindow, danmakuLayer) {
         const content = inputField.value.trim();
         if (!content) return;
 
-        inputField.value = "";
-        panel.classList.remove("active");
-
         const toast = pipWindow.document.getElementById("pip-toast");
-        toast.innerText = "发送成功";
+        const sent = PictureInPictureControl_SendDanmaku(content);
+        toast.textContent = sent ? "发送成功" : "发送失败，请检查直播间弹幕输入框";
         toast.classList.add("show");
         clearTimeout(toast._timer);
         toast._timer = setTimeout(() => toast.classList.remove("show"), 2000);
 
+        if (!sent) return;
+        inputField.value = "";
+        panel.classList.remove("active");
         PictureInPictureControl_renderDanmaku({
             text: content,
             color: 0
         }, pipWindow, danmakuLayer, true);
-
-        try {
-            await PictureInPictureControl_SendDanmaku(content);
-        } catch (err) {
-            console.error("弹幕发送接口调用失败:", err);
-        }
     }
 
     inputField.addEventListener("keydown", (e) => {
@@ -42,11 +37,17 @@ function PictureInPictureControl_bindSendEvents(pipWindow, danmakuLayer) {
     });
 }
 
-// 发送弹幕
-async function PictureInPictureControl_SendDanmaku(text) {
-    let textarea = document.querySelector("div.ChatSend-txt");
+function PictureInPictureControl_SendDanmaku(text) {
+    const input = document.querySelector(".ChatSend-txt");
+    if (!input || !document.querySelector(".ChatSend-button")) return false;
+    const previous = getBarrageValue();
+    setBarrageValue(text, input);
+
     const button = document.querySelector(".ChatSend-button");
-    textarea.innerText = text;
+    if (!button || button.matches(":disabled, [aria-disabled='true']")) {
+        setBarrageValue(previous, input);
+        return false;
+    }
     button.click();
     return true;
 }

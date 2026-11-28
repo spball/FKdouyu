@@ -1,104 +1,120 @@
-let followListHook;
+const followListRequests = new WeakSet();
+let followListMounted = null;
+
 function initPkg_FollowList() {
-    let intID = setInterval(() => {
-        if (getValidDom([".Header-follow-content", "#js-backpack-enter"])) {
-            followListHook = new DomHook(".Header-follow-content", false, handleFollowList);
-            clearInterval(intID);
-        }
-    }, 1000);
+    waitForDouyuDom(() => document.querySelector(".Follow"), () => {
+        new DomHook(".Follow", true, handleFollowList);
+        handleFollowList();
+    });
 }
 
-function handleFollowList(m) {
-    let active = document.getElementsByClassName("Header-follow-tab is-active")[0].innerText;
-    if (active === "特别关注" || active === "视频动态") {
-        return;
-    }
-    let panel = document.getElementsByClassName("Header-follow-listWrap");
-    if (panel.length == 0) {
-        return;
-    }
-    // panel[0].style.marginTop = "12px";
-    document.getElementsByClassName("Header-follow-listBox")[0].style.display = "none";
-    setNewFollowList(panel[0]);
+function FollowList_getPanel() {
+    const follow = document.querySelector(".Follow");
+    const active = follow?.querySelector(".Header-follow-tab.is-active");
+    const title = active?.textContent.trim();
+    if (title === "特别关注" || title === "视频动态") return null;
+
+    const panel = follow?.querySelector(".Header-follow-listWrap");
+    const original = panel?.querySelector(".Header-follow-listBox");
+    return original ? { panel, original } : null;
 }
-async function setNewFollowList(panel) {
-    let loadInCurrentPage = await GM_getValue("Ex_LoadInCurrentPage", false);
-    let followList = await getFollowList();
-    if (followList.error != "0") {
-        return;
+
+async function handleFollowList() {
+    const view = FollowList_getPanel();
+    if (followListMounted && followListMounted.original !== view?.original) {
+        for (const node of followListMounted.nodes) node.remove();
+        followListMounted.original.style.display = followListMounted.display;
+        followListMounted = null;
     }
-    const FOLLOWLIST_LIMIT = 10; // 关注列表最多显示个数
-    let limit = 0;
-    let html = `
-        <div id="refreshFollowList" style="color: grey; position: absolute; top: 0px; cursor: default; display: flex; align-items: center; justify-content: space-between; width: calc(100% - 10px); padding: 0 5px;">
-            <label style="display: flex; align-items: center; cursor: pointer; color: inherit;">
-                <input type="checkbox" id="loadInCurrentPageCheckbox" ${loadInCurrentPage ? 'checked' : ''} style="margin-right: 5px;">
+    if (!view) return;
+    const { panel, original } = view;
+    if (panel.querySelector("#refreshFollowList") || followListRequests.has(panel)) return;
+    followListRequests.add(panel);
+
+    try {
+        const [response, loadInCurrentPage] = await Promise.all([
+            getFollowList(), GM_getValue("Ex_LoadInCurrentPage", false),
+        ]);
+        const active = FollowList_getPanel();
+        if (!panel.isConnected || active?.panel !== panel || active.original !== original ||
+            Number(response.error) !== 0 || !Array.isArray(response.data?.list)) return;
+
+        const rooms = response.data.list.filter(item =>
+            String(item.show_status) === "1" && String(item.videoLoop) === "0" && /^\d+$/.test(item.room_id)
+        ).slice(0, 10);
+        if (!rooms.length) return;
+
+        const header = document.createElement("div");
+        header.id = "refreshFollowList";
+        header.style.cssText = "color:grey;position:absolute;top:0;cursor:default;display:flex;align-items:center;justify-content:space-between;width:calc(100% - 10px)";
+        header.innerHTML = `
+            <label style="display:flex;align-items:center;cursor:pointer;">
+                <input type="checkbox" id="loadInCurrentPageCheckbox" style="margin-right:5px;">
                 在当前页面加载
             </label>
-            <span>长按弹出同屏播放</span>
-        </div>
-    `;
-    let nowTime = Math.floor(Date.now()/1000);
-    for (let i = 0; i < followList.data.list.length; i++) {
-        let item = followList.data.list[i];
-        if (item.show_status == "1" && item.videoLoop == "0") {
-            // 开播且非录播
-            html += `<li class="DropPaneList FollowList ExFollowListItem" rid="${ item.room_id }"><a><div class="DropPaneList-cover"><div class="LazyLoad is-visible DyImg "><img src="${ String(item.avatar_small).replace("_big","_small") }" alt="${ item.nickname }" class="DyImg-content is-normal "></div></div><div class="DropPaneList-info"><p><span class="DropPaneList-hot"><i></i>${ item.online }</span><span class="DropPaneList-title">${ item.room_name }</span></p><p><span class="DropPaneList-name">${ item.nickname }</span><span class="DropPaneList-time">已播${ formatSeconds(nowTime - Number(item.show_time)) }</span></p></div></a></li>`
-            // html += `<li class="DropPaneList FollowList ExFollowListItem" rid="${ item.room_id }"><a><div class="DropPaneList-cover"><div class="DyImg "><img src="${ String(item.avatar_small).replace("_big","_small") }" alt="${ item.nickname }" class="DyImg-content is-normal "></div></div><div class="DropPaneList-info"><p><span class="DropPaneList-hot"><i></i>${ item.online }</span><span class="DropPaneList-title">${ item.room_name }</span></p><p><span class="DropPaneList-name">${ item.nickname }</span><span class="DropPaneList-time">已播${ formatSeconds(nowTime - Number(item.show_time)) }</span></p></div></a></li>`
-            limit++;
-        }
-        if (limit >= FOLLOWLIST_LIMIT) {
-            break;
-        }
-    }
-    panel.innerHTML += html;
+            <span>长按弹出同屏播放</span>`;
+        const preference = header.querySelector("input");
+        preference.checked = loadInCurrentPage;
+        preference.addEventListener("change", async () => {
+            const enabled = preference.checked;
+            await GM_setValue("Ex_LoadInCurrentPage", enabled);
+            showMessage("【关注列表】已" + (enabled ? "开启" : "关闭") + "当前页加载功能（" +
+                (enabled ? "当前页面直接加载关注的直播间" : "使用新网页打开关注的直播间") + "）", "info");
+        });
 
-    const loadInCurrentPageCheckbox = panel.querySelector('#loadInCurrentPageCheckbox');
-    if (loadInCurrentPageCheckbox) {
-        loadInCurrentPageCheckbox.addEventListener("change", async (e) => {
-            const isChecked = e.target.checked;
-            await GM_setValue("Ex_LoadInCurrentPage", isChecked);
-            showMessage(`【关注列表】已${isChecked ? "开启" : "关闭"}当前页加载功能（${isChecked ? "当前页面直接加载关注的直播间" : "使用新网页打开关注的直播间"}）`, "info");
-        });
-    }
-
-    let followListItems = document.getElementsByClassName("ExFollowListItem");
-    for (let i = 0; i < followListItems.length; i++) {
-        let cclick = new CClick(followListItems[i]);
-        cclick.longClick(() => {
-            createNewVideo(videoPlayerArr.length, followListItems[i].getAttribute("rid"), "Douyu");
-            document.querySelector(".Follow .public-DropMenu").className = "public-DropMenu";
-        });
-        cclick.click(async (event) => {
-            event.preventDefault();
-            const shouldLoadInCurrentPage = await GM_getValue("Ex_LoadInCurrentPage", false);
-            const targetUrl = "https://www.douyu.com/" + followListItems[i].getAttribute("rid");
-            if (shouldLoadInCurrentPage) {
-                window.location.href = targetUrl; // 在当前页加载
-            } else {
-                openPage(targetUrl, true); // 在新页面打开
-            }
-        });
-        followListItems[i].addEventListener("mousedown", (event) => {
-            if (event.button == 1) {
-                // 鼠标中键
-                openPage("https://www.douyu.com/" + followListItems[i].getAttribute("rid"), false);
-            }
-        })
+        const nodes = [header, ...rooms.map(FollowList_createRoom)];
+        followListMounted = { original, nodes, display: original.style.display };
+        panel.append(...nodes);
+        original.style.display = "none";
+    } catch (error) {
+        console.warn("[FKdouyu] 关注列表加载失败", error);
+    } finally {
+        followListRequests.delete(panel);
     }
 }
 
-function getFollowList() {
-    return new Promise(resolve => {
-        fetch("https://www.douyu.com/wgapi/livenc/liveweb/follow/list?sort=1&cid1=0", {
-            method: 'GET',
-            mode: 'no-cors',
-            credentials: 'include',
-            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
-        }).then(res => {
-            return res.json();
-        }).then(ret => {
-            resolve(ret);
-        })
-    })
+function FollowList_createRoom(room) {
+    const id = String(room.room_id);
+    const url = "https://www.douyu.com/" + id;
+    const item = document.createElement("li");
+    item.className = "DropPaneList FollowList ExFollowListItem";
+    item.innerHTML = `
+        <a>
+            <div class="DropPaneList-cover"><div class="LazyLoad is-visible DyImg">
+                <img class="DyImg-content is-normal" alt="">
+            </div></div>
+            <div class="DropPaneList-info">
+                <p><span class="DropPaneList-hot"><i></i></span><span class="DropPaneList-title"></span></p>
+                <p><span class="DropPaneList-name"></span><span class="DropPaneList-time"></span></p>
+            </div>
+        </a>`;
+    const image = item.querySelector("img");
+    const avatar = String(room.avatar_small || "").replace("_big", "_small");
+    if (avatar.startsWith("//") || /^https?:\/\//i.test(avatar)) image.src = avatar;
+    item.querySelector(".DropPaneList-hot").append(String(room.online ?? ""));
+    item.querySelector(".DropPaneList-title").textContent = room.room_name;
+    item.querySelector(".DropPaneList-name").textContent = room.nickname;
+    item.querySelector(".DropPaneList-time").textContent = "已播" + formatSeconds(Date.now() / 1000 - Number(room.show_time));
+
+    const click = new CClick(item);
+    click.longClick(() => {
+        createNewVideo(videoPlayerArr.length, id, "Douyu");
+        document.querySelector(".Follow .public-DropMenu")?.classList.remove("is-hover");
+    });
+    click.click(async () => {
+        if (await GM_getValue("Ex_LoadInCurrentPage", false)) window.location.href = url;
+        else openPage(url, true);
+    });
+    item.addEventListener("mousedown", event => {
+        if (event.button === 1) openPage(url, false);
+    });
+    return item;
+}
+
+async function getFollowList() {
+    const response = await fetch("https://www.douyu.com/wgapi/livenc/liveweb/follow/list?sort=1&cid1=0", {
+        credentials: "include",
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
 }

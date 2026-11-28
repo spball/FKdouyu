@@ -217,11 +217,7 @@ function setBarragePanelFunctions(id) {
         const chatDom = document.getElementsByClassName("ChatSend-txt")[0];
         if (!chatDom) return;
         const value = `@${ id }：${ txt }`;
-        if (chatDom.tagName == "TEXTAREA") {
-            chatDom.value = value;
-        } else {
-            chatDom.innerText = value;
-        }
+        setBarrageValue(value, chatDom);
         chatDom.focus();
     };
 
