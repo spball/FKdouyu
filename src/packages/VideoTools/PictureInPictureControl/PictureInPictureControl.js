@@ -14,6 +14,7 @@ let pipConfig = {
     danmakuVisible: true,
 };
 let pipControlbarHook = null;
+let pipObservedControlbar = null;
 let pipDocObserver = null;
 let pipControlbarSyncRaf = null;
 let pipDocSyncRaf = null;
@@ -26,6 +27,15 @@ let pipKeepAliveCanvas = null;
 let pipVisRecoverHandler = null;
 let pipFrameStallTimer = null;
 let pipFullscreenListenerBound = false;
+let pipLaunchPending = false;
+let pipCleanupTimer = null;
+let pipStopVideoSync = null;
+let pipRestoreSource = null;
+let pipRestorePower = null;
+let pipStopStallFrames = null;
+
+const PIP_NATIVE_TRIGGER = ".icon-7e38e8";
+const PIP_NATIVE_TOOLTIP = ".mantine-Tooltip-tooltip, [class^='tooltip-'], [class*=' tooltip-']";
 
 const PIP_MENU_SVG_NATIVE = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="13" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>`;
 const PIP_MENU_SVG_ENHANCED = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h5.5M7 13h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
@@ -101,43 +111,35 @@ function PictureInPictureControl_initPipUiText(pipWindow) {
 }
 
 function PictureInPictureControl_cleanupEnhancedPip(pipWindow, pipVideo) {
-    if (!window.__pip_is_active__) {
-        return;
-    }
+    if (!pipWindow || window.__pip_window__ !== pipWindow) return;
+
     window.__pip_is_active__ = false;
     window.__pip_window__ = null;
-
-    if (pipWindow?.__pip_keydown_handler__) {
-        pipWindow.document.removeEventListener("keydown", pipWindow.__pip_keydown_handler__);
-        pipWindow.__pip_keydown_handler__ = null;
-    }
-
+    clearInterval(pipCleanupTimer);
+    pipCleanupTimer = null;
+    pipStopVideoSync?.();
+    pipStopVideoSync = null;
     PictureInPictureControl_stopTabAntiFreeze();
     PictureInPictureControl_toggleSourcePagePower(false);
-    PictureInPictureControl_toggleMainVideoVisibility(false);
+    pipRestoreSource?.();
+    pipRestoreSource = null;
     PictureInPictureControl_closePipWebSocket();
     PictureInPictureControl_clearWsDedup();
     window.__pip_track_state__ = [];
-    if (comboCleanerTimer) {
-        clearInterval(comboCleanerTimer);
-        comboCleanerTimer = null;
-    }
+    clearInterval(comboCleanerTimer);
+    comboCleanerTimer = null;
     comboMap.clear();
-    try {
-        if (pipVideo) {
-            pipVideo.srcObject = null;
-        }
-    } catch (e) { }
-    if (pipWindow && !pipWindow.closed) {
-        try {
-            pipWindow.close();
-        } catch (e) { }
+
+    if (pipVideo) {
+        pipVideo.srcObject?.getTracks().forEach(track => track.stop());
+        pipVideo.srcObject = null;
     }
+    if (!pipWindow.closed) pipWindow.close();
 }
 
 function PictureInPictureControl_returnToOpener(pipWindow, exitPip = true) {
     const win = pipWindow || window.__pip_window__;
-    const sourceVideo = win?.__pip_source_video__ || document.getElementById("__video2");
+    const sourceVideo = PictureInPictureControl_getSourceVideo() || win?.__pip_source_video__;
 
     if (exitPip && window.__pip_is_active__) {
         const pipVideo = win?.document?.getElementById("pip-video");
@@ -258,27 +260,31 @@ async function PictureInPictureControl_wakeSourceVideo(video) {
 }
 
 async function PictureInPictureControl_reloadPipVideo(pipWindow, pipVideo) {
-    const sourceVideo = pipWindow?.__pip_source_video__ || document.getElementById("__video2");
-    if (!sourceVideo || !pipVideo) {
-        return false;
-    }
+    const sourceVideo = PictureInPictureControl_getSourceVideo() || pipWindow?.__pip_source_video__;
+    if (!sourceVideo || !pipVideo || window.__pip_window__ !== pipWindow) return false;
 
     await PictureInPictureControl_wakeSourceVideo(sourceVideo);
+    if (window.__pip_window__ !== pipWindow || pipWindow.closed) return false;
 
+    const oldStream = pipVideo.srcObject;
     try {
-        const oldStream = pipVideo.srcObject;
-        if (oldStream) {
-            oldStream.getTracks().forEach((track) => track.stop());
-        }
-    } catch (e) { }
-
-    let stream = null;
-    try {
-        stream = sourceVideo.captureStream();
-    } catch (e) {
+        pipVideo.srcObject = sourceVideo.captureStream();
+    } catch (error) {
+        console.warn("[FKdouyu] 无法刷新画中画媒体流", error);
         return false;
     }
-    pipVideo.srcObject = stream;
+    oldStream?.getTracks().forEach(track => track.stop());
+
+    if (pipWindow.__pip_source_video__ !== sourceVideo) {
+        pipWindow.__pip_source_video__ = sourceVideo;
+        if (pipRestorePower) {
+            PictureInPictureControl_toggleSourcePagePower(false);
+            PictureInPictureControl_toggleSourcePagePower(true);
+        }
+        PictureInPictureControl_dimSourceVideo(sourceVideo);
+        PictureInPictureControl_bindVideoSync(sourceVideo, pipVideo);
+        PictureInPictureControl_startTabAntiFreeze(sourceVideo, pipWindow, pipVideo);
+    }
 
     if (sourceVideo.paused) {
         pipVideo.pause();
@@ -310,6 +316,8 @@ function PictureInPictureControl_startTabAntiFreeze(video, pipWindow, pipVideo) 
 
 function PictureInPictureControl_stopTabAntiFreeze() {
     PictureInPictureControl_stopSourceVideoKeepAlive();
+    pipStopStallFrames?.();
+    pipStopStallFrames = null;
     if (pipVisRecoverHandler) {
         document.removeEventListener("visibilitychange", pipVisRecoverHandler);
         pipVisRecoverHandler = null;
@@ -345,15 +353,14 @@ function PictureInPictureControl_startFrameStallWatch(video, pipWindow, pipVideo
 
     let lastFrameMs = performance.now();
     let recovering = false;
+    pipStopStallFrames?.();
 
     const onFrame = () => {
-        if (!window.__pip_is_active__) {
-            return;
-        }
         lastFrameMs = performance.now();
-        video.requestVideoFrameCallback(onFrame);
+        frameHandle = video.requestVideoFrameCallback(onFrame);
     };
-    video.requestVideoFrameCallback(onFrame);
+    let frameHandle = video.requestVideoFrameCallback(onFrame);
+    pipStopStallFrames = () => video.cancelVideoFrameCallback?.(frameHandle);
 
     const checkStall = () => {
         if (!window.__pip_is_active__) {
@@ -433,16 +440,22 @@ function initPkg_PictureInPictureControl_Dom() {
     PictureInPictureControl_tryBindPipButton();
 }
 
+function PictureInPictureControl_refreshControlbar() {
+    if (document.getElementById("js-player-controlbar") === pipObservedControlbar) return;
+    PictureInPictureControl_hideMenu();
+    PictureInPictureControl_resetControlbarHook();
+    PictureInPictureControl_syncControlbar();
+    PictureInPictureControl_startDocObserver();
+}
+
 function PictureInPictureControl_resetControlbarHook() {
-    if (pipControlbarHook) {
-        pipControlbarHook.closeHook();
-        pipControlbarHook = null;
-    }
     const controlbar = document.getElementById("js-player-controlbar");
-    if (!controlbar) {
-        return;
-    }
-    pipControlbarHook = new DomHook("#js-player-controlbar", true, PictureInPictureControl_onControlbarMutation);
+    if (controlbar === pipObservedControlbar) return;
+    pipControlbarHook?.closeHook();
+    pipObservedControlbar = controlbar;
+    pipControlbarHook = controlbar
+        ? new DomHook("#js-player-controlbar", true, PictureInPictureControl_onControlbarMutation)
+        : null;
 }
 
 function PictureInPictureControl_isPipBindingValid() {
@@ -509,7 +522,7 @@ function PictureInPictureControl_startDocObserver() {
 
 function PictureInPictureControl_isPipTooltipNode(node) {
     return node?.nodeType === 1
-        && node.classList?.contains("mantine-Tooltip-tooltip")
+        && node.matches(PIP_NATIVE_TOOLTIP)
         && (node.textContent || "").trim() === "开启画中画";
 }
 
@@ -559,9 +572,11 @@ function PictureInPictureControl_syncControlbar() {
 
 function PictureInPictureControl_onControlbarMutation(mutations) {
     if (PictureInPictureControl_isPipBindingValid()) {
+        if (pipMenuAnchorBtn === pipNativeTriggerBtn && mutations.some(record => record.addedNodes.length)) {
+            PictureInPictureControl_suppressNativeTooltip(pipNativeTriggerBtn);
+        }
         return;
     }
-    PictureInPictureControl_resetControlbarHook();
     if (pipNativeTriggerBtn && !pipNativeTriggerBtn.isConnected) {
         pipNativeTriggerBtn = null;
     }
@@ -608,7 +623,8 @@ function PictureInPictureControl_nodeMayBePipRelated(node) {
     if (node.nodeType !== 1) {
         return false;
     }
-    if (node.matches?.("button, [role='button']")) {
+    if (node.matches(PIP_NATIVE_TRIGGER) || node.querySelector(PIP_NATIVE_TRIGGER)) return true;
+    if (node.matches("button, [role='button']")) {
         const label = (node.getAttribute("aria-label") || node.title || "").trim();
         if (label.includes("画中画")) {
             return true;
@@ -622,6 +638,9 @@ function PictureInPictureControl_findNativePipButton() {
     if (!bar) {
         return null;
     }
+    const currentButton = bar.querySelector(PIP_NATIVE_TRIGGER);
+    if (currentButton) return currentButton;
+
     const candidates = bar.querySelectorAll("button, [role='button']");
     for (const btn of candidates) {
         const label = (btn.getAttribute("aria-label") || btn.title || "").trim();
@@ -633,7 +652,7 @@ function PictureInPictureControl_findNativePipButton() {
 }
 
 function PictureInPictureControl_findNativePipButtonFromTooltip() {
-    const tooltips = document.querySelectorAll(".mantine-Tooltip-tooltip");
+    const tooltips = document.querySelectorAll(PIP_NATIVE_TOOLTIP);
     for (const tooltip of tooltips) {
         if ((tooltip.textContent || "").trim() !== "开启画中画" || !tooltip.id) {
             continue;
@@ -651,11 +670,10 @@ function PictureInPictureControl_tryBindPipButton() {
     if (!btn) {
         btn = PictureInPictureControl_findNativePipButtonFromTooltip();
     }
-    if (!btn || btn.dataset.exPipBound === "1") {
-        return;
-    }
-    btn.dataset.exPipBound = "1";
+    if (!btn) return;
     pipNativeTriggerBtn = btn;
+    if (btn.dataset.exPipBound === "1") return;
+    btn.dataset.exPipBound = "1";
     btn.addEventListener("mouseenter", PictureInPictureControl_onPipBtnEnter);
     btn.addEventListener("mouseleave", PictureInPictureControl_scheduleHideMenu);
     btn.addEventListener("focus", PictureInPictureControl_onPipBtnEnter);
@@ -801,7 +819,7 @@ function PictureInPictureControl_suppressNativeTooltip(btn) {
             }
         }
     }
-    document.querySelectorAll(".mantine-Tooltip-tooltip").forEach((el) => {
+    document.querySelectorAll(PIP_NATIVE_TOOLTIP).forEach((el) => {
         if ((el.textContent || "").trim() === "开启画中画") {
             PictureInPictureControl_suppressPipTooltipElement(el);
         }
@@ -809,12 +827,12 @@ function PictureInPictureControl_suppressNativeTooltip(btn) {
 }
 
 function PictureInPictureControl_launchNative() {
-    const btn = pipNativeTriggerBtn || PictureInPictureControl_findNativePipButton();
+    const btn = PictureInPictureControl_isPipBindingValid() ? pipNativeTriggerBtn : PictureInPictureControl_findNativePipButton();
     if (btn) {
         btn.click();
         return;
     }
-    const video = document.getElementById("__video2") || document.querySelector(".layout-Player-videoEntity video");
+    const video = PictureInPictureControl_getSourceVideo();
     if (video && typeof video.requestPictureInPicture === "function") {
         video.requestPictureInPicture().catch(() => {
             showMessage("【画中画】无法开启原版画中画", "error");
@@ -824,100 +842,93 @@ function PictureInPictureControl_launchNative() {
     showMessage("【画中画】未找到原版画中画按钮", "error");
 }
 
-function PictureInPictureControl_launchEnhanced() {
-    const video = document.getElementById("__video2");
-    if (!video) {
+function PictureInPictureControl_getSourceVideo() {
+    return document.querySelector("#js-player-video-case video")
+        || document.querySelector(".layout-Player-videoEntity video")
+        || document.getElementById("__video2");
+}
+
+async function PictureInPictureControl_launchEnhanced() {
+    if (pipLaunchPending) return;
+    const existing = window.__pip_window__;
+    if (existing && !existing.closed) {
+        existing.focus();
+        return;
+    }
+
+    const video = PictureInPictureControl_getSourceVideo();
+    if (typeof video?.captureStream !== "function") {
         showMessage("【画中画增强】当前直播间不支持画中画增强功能", "error");
         return;
     }
 
-    if (!window.documentPictureInPicture) {
+    const api = unsafeWindow?.documentPictureInPicture ?? window.documentPictureInPicture;
+    if (typeof api?.requestWindow !== "function") {
         showMessage("【画中画增强】当前浏览器不支持画中画增强功能，建议使用 Chrome 116+ 或 Edge 116+", "error");
         return;
     }
 
-    const saved = localStorage.getItem("ExSave_PipSet");
-    if (saved) {
-        try {
-            const obj = JSON.parse(saved);
-            Object.assign(pipConfig, obj);
-        } catch (e) { }
+    pipLaunchPending = true;
+    try {
+        Object.assign(pipConfig, JSON.parse(localStorage.getItem("ExSave_PipSet")));
+    } catch (error) {
+        console.warn("[FKdouyu] 无法读取画中画设置", error);
     }
-
-    PictureInPictureControl_handle();
-}
-
-function PictureInPictureControl_toggleMainVideoVisibility(hide) {
-    const mainVideo = document.getElementById('__video2');
-    if (!mainVideo) return;
-    
-    if (hide) {
-        mainVideo.style.setProperty('opacity', '0.01', 'important');
-        mainVideo.style.setProperty('pointer-events', 'none', 'important');
-    } else {
-        mainVideo.style.removeProperty('opacity');
-        mainVideo.style.removeProperty('pointer-events');
+    try {
+        await PictureInPictureControl_handle(video, api);
+    } catch (error) {
+        const pipWindow = window.__pip_window__;
+        if (pipWindow) PictureInPictureControl_cleanupEnhancedPip(pipWindow, pipWindow.document.getElementById("pip-video"));
+        console.warn("[FKdouyu] 无法开启增强版画中画", error);
+        showMessage("【画中画增强】无法开启画中画，请检查直播是否正在播放", "error");
+    } finally {
+        pipLaunchPending = false;
     }
 }
 
-// 低功耗模式（仅隐藏视频区与飘屏礼物等，保留右侧弹幕列表）
+function PictureInPictureControl_overrideStyle(element, property, value) {
+    const previous = element.style.getPropertyValue(property);
+    const priority = element.style.getPropertyPriority(property);
+    element.style.setProperty(property, value, "important");
+    return () => element.style.setProperty(property, previous, priority);
+}
+
+function PictureInPictureControl_dimSourceVideo(video) {
+    pipRestoreSource?.();
+    const restoreOpacity = PictureInPictureControl_overrideStyle(video, "opacity", "0.01");
+    const restoreEvents = PictureInPictureControl_overrideStyle(video, "pointer-events", "none");
+    pipRestoreSource = () => {
+        restoreOpacity();
+        restoreEvents();
+    };
+}
+
 function PictureInPictureControl_toggleSourcePagePower(enable) {
-    const powerHogs = [
-        ".layout-Player-video",
-        ".layout-Player-videoEntity",
-        ".room-html5-player",
-        ".DiamondsFansRankList",
-        ".wm-view",
-        ".wm-tabv2",
-        ".comment-37342a",
-        ".DanmuEffectDom",
-        ".layout-Player-asideMainTop"
-    ];
-
-    const freezeWhitelists = [
-        ".ChatSend-txt",
-        ".ChatSend-button"
-    ];
-    /** 旧版低功耗曾隐藏整块播放器/弹幕列表，关闭时需一并恢复 */
-    const legacyRestoreSelectors = [
-        ".layout-Player",
-        ".Barrage-list"
-    ];
-
-    powerHogs.forEach(selector => {
-        const el = document.querySelector(selector);
-        if (!el) return;
-
-        if (enable) {
-            el.style.setProperty('display', 'none', 'important');
-        } else {
-            el.style.removeProperty('display');
-        }
-    });
-
-    freezeWhitelists.forEach(selector => {
-        const el = document.querySelector(selector);
-        if (!el) return;
-
-        if (enable) {
-            el.style.setProperty('opacity', '0.01', 'important');
-            el.style.setProperty('pointer-events', 'none', 'important');
-        } else {
-            el.style.removeProperty('opacity');
-            el.style.removeProperty('pointer-events');
-        }
-    });
-
     if (!enable) {
-        legacyRestoreSelectors.forEach(selector => {
-            const el = document.querySelector(selector);
-            if (el) {
-                el.style.removeProperty('display');
-            }
-        });
+        pipRestorePower?.();
+        pipRestorePower = null;
+        return;
     }
-}
+    if (pipRestorePower) return;
 
+    const restore = [];
+    const powerHogs = [
+        ".layout-Player-video", ".layout-Player-videoEntity", ".room-html5-player",
+        ".DiamondsFansRankList", ".wm-view", ".wm-tabv2", ".comment-37342a",
+        ".DanmuEffectDom", ".layout-Player-asideMainTop",
+    ];
+    const sourceVideo = window.__pip_window__?.__pip_source_video__;
+    for (const element of document.querySelectorAll(powerHogs.join(","))) {
+        // 采集视频流期间保留源播放器的布局，避免浏览器停止解码。
+        const property = element.contains(sourceVideo) ? "opacity" : "display";
+        restore.push(PictureInPictureControl_overrideStyle(element, property, property === "opacity" ? "0" : "none"));
+    }
+    for (const element of document.querySelectorAll(".ChatSend-txt, .ChatSend-button")) {
+        restore.push(PictureInPictureControl_overrideStyle(element, "opacity", "0.01"));
+        restore.push(PictureInPictureControl_overrideStyle(element, "pointer-events", "none"));
+    }
+    pipRestorePower = () => restore.forEach(restoreStyle => restoreStyle());
+}
 
 function PictureInPictureControl_closePipWebSocket() {
     if (!pip_ws_instance) {
@@ -931,22 +942,20 @@ function PictureInPictureControl_closePipWebSocket() {
     } catch (e) { }
 }
 
-async function PictureInPictureControl_handle() {
-    const video = document.getElementById('__video2');
-
+async function PictureInPictureControl_handle(video, api) {
     PictureInPictureControl_closePipWebSocket();
     PictureInPictureControl_clearWsDedup();
     window.__pip_track_state__ = [];
 
-    const pipWindow = await documentPictureInPicture.requestWindow({
+    const pipWindow = await api.requestWindow({
         width: 670,
         height: 380,
         disallowReturnToOpener: true,
         preferInitialWindowPlacement: true
     });
 
-    pipWindow.document.body.innerHTML = PictureInPictureControl_getTemplate();
     window.__pip_window__ = pipWindow;
+    pipWindow.document.body.innerHTML = PictureInPictureControl_getTemplate();
     pipWindow.__pip_source_video__ = video;
 
     const pipVideo = pipWindow.document.getElementById("pip-video");
@@ -963,16 +972,15 @@ async function PictureInPictureControl_handle() {
     PictureInPictureControl_applyDanmakuStyle(pipWindow);
     PictureInPictureControl_initPipUiText(pipWindow);
 
-    // 先恢复可能被上次异常关闭遗留的隐藏样式，再按配置决定是否低功耗
-    PictureInPictureControl_toggleSourcePagePower(false);
-    PictureInPictureControl_toggleMainVideoVisibility(true);
-
-    if (pipConfig.lowPowerMode === true) {
-        PictureInPictureControl_toggleSourcePagePower(true);
-    }
-
+    PictureInPictureControl_bindCleanup(pipWindow, pipVideo);
     pipVideo.srcObject = video.captureStream();
-    await pipVideo.play().catch(() => { });
+    PictureInPictureControl_dimSourceVideo(video);
+    if (pipConfig.lowPowerMode === true) PictureInPictureControl_toggleSourcePagePower(true);
+    pipVideo.play().catch(error => {
+        if (window.__pip_window__ === pipWindow && error.name !== "AbortError") {
+            console.warn("[FKdouyu] 画中画视频播放失败", error);
+        }
+    });
 
     if (dmToggleBtn) {
         dmToggleBtn.addEventListener("click", (e) => {
@@ -1033,7 +1041,6 @@ async function PictureInPictureControl_handle() {
         PictureInPictureControl_openPipInputPanel(pipWindow);
     };
     pipWindow.document.addEventListener("keydown", onPipKeydown);
-    pipWindow.__pip_keydown_handler__ = onPipKeydown;
 
     mainView.addEventListener("click", () => {
         if (inputPanel.classList.contains("active")) {
@@ -1057,28 +1064,29 @@ async function PictureInPictureControl_handle() {
         PictureInPictureControl_handleComboAndRender(msg, pipWindow, danmakuLayer);
     });
 
-    PictureInPictureControl_bindCleanup(video, pipWindow, pipVideo);
 }
 
 function PictureInPictureControl_bindVideoSync(video, pipVideo) {
+    pipStopVideoSync?.();
+
     function syncVideo() {
         if (video.paused) pipVideo.pause();
         else pipVideo.play().catch(() => { });
     }
+
     video.addEventListener("play", syncVideo);
     video.addEventListener("pause", syncVideo);
+    pipStopVideoSync = () => {
+        video.removeEventListener("play", syncVideo);
+        video.removeEventListener("pause", syncVideo);
+    };
 }
 
-function PictureInPictureControl_bindCleanup(video, pipWindow, pipVideo) {
+function PictureInPictureControl_bindCleanup(pipWindow, pipVideo) {
     window.__pip_is_active__ = true;
-
     const cleanup = () => PictureInPictureControl_cleanupEnhancedPip(pipWindow, pipVideo);
-
-    pipWindow.addEventListener("pagehide", cleanup);
-    const timer = setInterval(() => {
-        if (pipWindow.closed) {
-            clearInterval(timer);
-            cleanup();
-        }
+    pipWindow.addEventListener("pagehide", cleanup, { once: true });
+    pipCleanupTimer = setInterval(() => {
+        if (pipWindow.closed) cleanup();
     }, 2000);
 }

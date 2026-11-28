@@ -2,7 +2,7 @@
 // @name         FKdouyu
 // @namespace    https://github.com/spball/FKdouyu
 // @icon         data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB3aWR0aD0iMTA4cHgiIGhlaWdodD0iMTA4cHgiIHZpZXdCb3g9IjAgMCAxMDggMTA4IiB2ZXJzaW9uPSIxLjEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgogICAgPHRpdGxlPueyvueBteeQgzwvdGl0bGU+CiAgICA8ZyBpZD0i6aG16Z2iLTEiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIiBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPgogICAgICAgIDxnIGlkPSLnsr7ngbXnkIMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODMwNzY5LCAwLjgzMDc2OSkiIGZpbGwtcnVsZT0ibm9uemVybyI+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDEwNi4zMzg0NjEgQzIzLjgyNzY5MjIsMTA2LjMzODQ2MSAwLDgyLjUxMDc2OTIgMCw1My4xNjkyMzA3IEMwLDUxLjAwMzA3NjkgMS43NzIzMDc3NSw0OS4yMzA3NjkyIDMuOTM4NDYxNSw0OS4yMzA3NjkyIEwzMy40NzY5MjMsNDkuMjMwNzY5MiBDMzUuNjQzMDc2OSw0OS4yMzA3NjkyIDM3LjQxNTM4NDUsNTEuMDAzMDc3IDM3LjQxNTM4NDYsNTMuMTY5MjMwNyBDMzcuNDE1Mzg0Niw2MS44MzM4NDYxIDQ0LjUwNDYxNTQsNjguOTIzMDc2OSA1My4xNjkyMzA3LDY4LjkyMzA3NjkgQzYxLjgzMzg0NjEsNjguOTIzMDc2OSA2OC45MjMwNzY5LDYxLjgzMzg0NjEgNjguOTIzMDc2OSw1My4xNjkyMzA3IEM2OC45MjMwNzY5LDUxLjAwMzA3NjkgNzAuNjk1Mzg0Niw0OS4yMzA3NjkyIDcyLjg2MTUzODUsNDkuMjMwNzY5MiBMMTAyLjQsNDkuMjMwNzY5MiBDMTA0LjU2NjE1NCw0OS4yMzA3NjkyIDEwNi4zMzg0NjEsNTEuMDAzMDc3IDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw4Mi41MTA3NjkyIDgyLjUxMDc2OTIsMTA2LjMzODQ2MSA1My4xNjkyMzA3LDEwNi4zMzg0NjEgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iIzMzMzYzQSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNOC4wNzM4NDYxMiw1Ny4xMDc2OTIyIEMxMC4wNDMwNzY5LDgwLjI0NjE1MzcgMjkuNTM4NDYxNSw5OC40NjE1Mzg1IDUzLjE2OTIzMDcsOTguNDYxNTM4NSBDNzYuOCw5OC40NjE1Mzg1IDk2LjI5NTM4NDYsODAuMjQ2MTUzOSA5OC4yNjQ2MTU0LDU3LjEwNzY5MjIgTDc2LjUwNDYxNTQsNTcuMTA3NjkyMiBDNzQuNjMzODQ2MSw2OC4yMzM4NDYxIDY0Ljg4NjE1MzksNzYuOCA1My4xNjkyMzA3LDc2LjggQzQxLjQ1MjMwNzYsNzYuOCAzMS43MDQ2MTU0LDY4LjIzMzg0NjEgMjkuODMzODQ2MSw1Ny4xMDc2OTIyIEw4LjA3Mzg0NjEyLDU3LjEwNzY5MjIgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwOCwzLjkzODQ2MTUgQzI1Ljk5Mzg0NjEsMy45Mzg0NjE1IDMuOTM4NDYxNSwyNS45OTM4NDYxIDMuOTM4NDYxNSw1My4xNjkyMzA3IEwzMy40NzY5MjMsNTMuMTY5MjMwNyBDMzMuNDc2OTIzLDQyLjMzODQ2MTUgNDIuMzM4NDYxNSwzMy40NzY5MjMgNTMuMTY5MjMwOCwzMy40NzY5MjMgQzY0LDMzLjQ3NjkyMyA3Mi44NjE1Mzg1LDQyLjMzODQ2MTUgNzIuODYxNTM4NSw1My4xNjkyMzA3IEwxMDIuNCw1My4xNjkyMzA3IEMxMDIuNCwyNS45OTM4NDYxIDgwLjM0NDYxNTQsMy45Mzg0NjE1IDUzLjE2OTIzMDgsMy45Mzg0NjE1IFoiIGlkPSLot6/lvoQiIGZpbGw9IiNENjA5MDkiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTEwMi40LDU3LjEwNzY5MjIgTDcyLjg2MTUzODUsNTcuMTA3NjkyMiBDNzAuNjk1Mzg0Niw1Ny4xMDc2OTIyIDY4LjkyMzA3Nyw1NS4zMzUzODQ1IDY4LjkyMzA3NjksNTMuMTY5MjMwNyBDNjguOTIzMDc2OSw0NC41MDQ2MTU0IDYxLjgzMzg0NjEsMzcuNDE1Mzg0NiA1My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDU1LjMzNTM4NDYgMzUuNjQzMDc2OSw1Ny4xMDc2OTIyIDMzLjQ3NjkyMyw1Ny4xMDc2OTIyIEwzLjkzODQ2MTUsNTcuMTA3NjkyMiBDMS43NzIzMDc2Miw1Ny4xMDc2OTIyIDAsNTUuMzM1Mzg0NSAwLDUzLjE2OTIzMDcgQzAsMjMuODI3NjkyMiAyMy44Mjc2OTIzLDAgNTMuMTY5MjMwNywwIEM4Mi41MTA3NjkyLDAgMTA2LjMzODQ2MSwyMy44Mjc2OTIyIDEwNi4zMzg0NjEsNTMuMTY5MjMwNyBDMTA2LjMzODQ2MSw1NS4zMzUzODQ2IDEwNC41NjYxNTQsNTcuMTA3NjkyMiAxMDIuNCw1Ny4xMDc2OTIyIFoiIGlkPSLot6/lvoQiIGZpbGw9IiMzMzM2M0EiPjwvcGF0aD4KICAgICAgICAgICAgPHBhdGggZD0iTTc2LjUwNDYxNTQsNDkuMjMwNzY5MyBMOTguMzYzMDc2OSw0OS4yMzA3NjkzIEM5Ni4yOTUzODQ2LDI2LjA5MjMwNzYgNzYuOCw3Ljg3NjkyMyA1My4xNjkyMzA3LDcuODc2OTIzIEMyOS41Mzg0NjE1LDcuODc2OTIzIDEwLjA0MzA3NjksMjYuMDkyMzA3NiA4LjA3Mzg0NjEyLDQ5LjIzMDc2OTMgTDI5LjkzMjMwNzYsNDkuMjMwNzY5MyBDMzEuNzA0NjE1NCwzOC4xMDQ2MTU0IDQxLjQ1MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY0Ljg4NjE1MzksMjkuNTM4NDYxNSA3NC42MzM4NDYxLDM4LjEwNDYxNTQgNzYuNTA0NjE1NCw0OS4yMzA3NjkzIEw3Ni41MDQ2MTU0LDQ5LjIzMDc2OTMgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0Q2MDkwOSI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNTMuMTY5MjMwNyw3Ni44IEM0MC4xNzIzMDc2LDc2LjggMjkuNTM4NDYxNSw2Ni4xNjYxNTM5IDI5LjUzODQ2MTUsNTMuMTY5MjMwNyBDMjkuNTM4NDYxNSw0MC4xNzIzMDc2IDQwLjE3MjMwNzYsMjkuNTM4NDYxNSA1My4xNjkyMzA3LDI5LjUzODQ2MTUgQzY2LjE2NjE1MzksMjkuNTM4NDYxNSA3Ni44LDQwLjE3MjMwNzYgNzYuOCw1My4xNjkyMzA3IEM3Ni44LDY2LjE2NjE1MzkgNjYuMTY2MTUzOSw3Ni44IDUzLjE2OTIzMDcsNzYuOCBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgICAgIDxwYXRoIGQ9Ik01My4xNjkyMzA3LDM3LjQxNTM4NDYgQzQ0LjUwNDYxNTQsMzcuNDE1Mzg0NiAzNy40MTUzODQ2LDQ0LjUwNDYxNTQgMzcuNDE1Mzg0Niw1My4xNjkyMzA3IEMzNy40MTUzODQ2LDYxLjgzMzg0NjEgNDQuNTA0NjE1NCw2OC45MjMwNzY5IDUzLjE2OTIzMDcsNjguOTIzMDc2OSBDNjEuODMzODQ2MSw2OC45MjMwNzY5IDY4LjkyMzA3NjksNjEuODMzODQ2MSA2OC45MjMwNzY5LDUzLjE2OTIzMDcgQzY4LjkyMzA3NjksNDQuNTA0NjE1NCA2MS44MzM4NDYxLDM3LjQxNTM4NDYgNTMuMTY5MjMwNywzNy40MTUzODQ2IEw1My4xNjkyMzA3LDM3LjQxNTM4NDYgWiIgaWQ9Iui3r+W+hCIgZmlsbD0iI0ZGRkZGRiI+PC9wYXRoPgogICAgICAgICAgICA8cGF0aCBkPSJNNDMuMzIzMDc2OSw1My4xNjkyMzA3IEM0My4zMjMwNzY5LDU4LjYwNzExMTQgNDcuNzMxMzUwMSw2My4wMTUzODQ2IDUzLjE2OTIzMDcsNjMuMDE1Mzg0NiBDNTguNjA3MTExNCw2My4wMTUzODQ2IDYzLjAxNTM4NDYsNTguNjA3MTExNCA2My4wMTUzODQ2LDUzLjE2OTIzMDcgQzYzLjAxNTM4NDYsNDcuNzMxMzUwMSA1OC42MDcxMTE0LDQzLjMyMzA3NjkgNTMuMTY5MjMwNyw0My4zMjMwNzY5IEM0Ny43MzEzNTAxLDQzLjMyMzA3NjkgNDMuMzIzMDc2OSw0Ny43MzEzNTAxIDQzLjMyMzA3NjksNTMuMTY5MjMwNyBaIiBpZD0i6Lev5b6EIiBmaWxsPSIjMzMzNjNBIj48L3BhdGg+CiAgICAgICAgPC9nPgogICAgPC9nPgo8L3N2Zz4=
-// @version      2026.11.28.01
+// @version      2026.11.28.02
 // @description  斗鱼直播间增强脚本
 // @author       小淳
 // @match			*://*.douyu.com/0*
@@ -5388,7 +5388,7 @@ function initStyles() {
     document.head.appendChild(style));
 }
 
-let curVersion = "2026.11.28.01", gifWorkerSource = '// gif.worker.js 0.2.0 - https://github.com/jnordberg/gif.js\n(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module \'"+o+"\'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){var NeuQuant=require("./TypedNeuQuant.js");var LZWEncoder=require("./LZWEncoder.js");function ByteArray(){this.page=-1;this.pages=[];this.newPage()}ByteArray.pageSize=4096;ByteArray.charMap={};for(var i=0;i<256;i++)ByteArray.charMap[i]=String.fromCharCode(i);ByteArray.prototype.newPage=function(){this.pages[++this.page]=new Uint8Array(ByteArray.pageSize);this.cursor=0};ByteArray.prototype.getData=function(){var rv="";for(var p=0;p<this.pages.length;p++){for(var i=0;i<ByteArray.pageSize;i++){rv+=ByteArray.charMap[this.pages[p][i]]}}return rv};ByteArray.prototype.writeByte=function(val){if(this.cursor>=ByteArray.pageSize)this.newPage();this.pages[this.page][this.cursor++]=val};ByteArray.prototype.writeUTFBytes=function(string){for(var l=string.length,i=0;i<l;i++)this.writeByte(string.charCodeAt(i))};ByteArray.prototype.writeBytes=function(array,offset,length){for(var l=length||array.length,i=offset||0;i<l;i++)this.writeByte(array[i])};function GIFEncoder(width,height){this.width=~~width;this.height=~~height;this.transparent=null;this.transIndex=0;this.repeat=-1;this.delay=0;this.image=null;this.pixels=null;this.indexedPixels=null;this.colorDepth=null;this.colorTab=null;this.neuQuant=null;this.usedEntry=new Array;this.palSize=7;this.dispose=-1;this.firstFrame=true;this.sample=10;this.dither=false;this.globalPalette=false;this.out=new ByteArray}GIFEncoder.prototype.setDelay=function(milliseconds){this.delay=Math.round(milliseconds/10)};GIFEncoder.prototype.setFrameRate=function(fps){this.delay=Math.round(100/fps)};GIFEncoder.prototype.setDispose=function(disposalCode){if(disposalCode>=0)this.dispose=disposalCode};GIFEncoder.prototype.setRepeat=function(repeat){this.repeat=repeat};GIFEncoder.prototype.setTransparent=function(color){this.transparent=color};GIFEncoder.prototype.addFrame=function(imageData){this.image=imageData;this.colorTab=this.globalPalette&&this.globalPalette.slice?this.globalPalette:null;this.getImagePixels();this.analyzePixels();if(this.globalPalette===true)this.globalPalette=this.colorTab;if(this.firstFrame){this.writeLSD();this.writePalette();if(this.repeat>=0){this.writeNetscapeExt()}}this.writeGraphicCtrlExt();this.writeImageDesc();if(!this.firstFrame&&!this.globalPalette)this.writePalette();this.writePixels();this.firstFrame=false};GIFEncoder.prototype.finish=function(){this.out.writeByte(59)};GIFEncoder.prototype.setQuality=function(quality){if(quality<1)quality=1;this.sample=quality};GIFEncoder.prototype.setDither=function(dither){if(dither===true)dither="FloydSteinberg";this.dither=dither};GIFEncoder.prototype.setGlobalPalette=function(palette){this.globalPalette=palette};GIFEncoder.prototype.getGlobalPalette=function(){return this.globalPalette&&this.globalPalette.slice&&this.globalPalette.slice(0)||this.globalPalette};GIFEncoder.prototype.writeHeader=function(){this.out.writeUTFBytes("GIF89a")};GIFEncoder.prototype.analyzePixels=function(){if(!this.colorTab){this.neuQuant=new NeuQuant(this.pixels,this.sample);this.neuQuant.buildColormap();this.colorTab=this.neuQuant.getColormap()}if(this.dither){this.ditherPixels(this.dither.replace("-serpentine",""),this.dither.match(/-serpentine/)!==null)}else{this.indexPixels()}this.pixels=null;this.colorDepth=8;this.palSize=7;if(this.transparent!==null){this.transIndex=this.findClosest(this.transparent,true)}};GIFEncoder.prototype.indexPixels=function(imgq){var nPix=this.pixels.length/3;this.indexedPixels=new Uint8Array(nPix);var k=0;for(var j=0;j<nPix;j++){var index=this.findClosestRGB(this.pixels[k++]&255,this.pixels[k++]&255,this.pixels[k++]&255);this.usedEntry[index]=true;this.indexedPixels[j]=index}};GIFEncoder.prototype.ditherPixels=function(kernel,serpentine){var kernels={FalseFloydSteinberg:[[3/8,1,0],[3/8,0,1],[2/8,1,1]],FloydSteinberg:[[7/16,1,0],[3/16,-1,1],[5/16,0,1],[1/16,1,1]],Stucki:[[8/42,1,0],[4/42,2,0],[2/42,-2,1],[4/42,-1,1],[8/42,0,1],[4/42,1,1],[2/42,2,1],[1/42,-2,2],[2/42,-1,2],[4/42,0,2],[2/42,1,2],[1/42,2,2]],Atkinson:[[1/8,1,0],[1/8,2,0],[1/8,-1,1],[1/8,0,1],[1/8,1,1],[1/8,0,2]]};if(!kernel||!kernels[kernel]){throw"Unknown dithering kernel: "+kernel}var ds=kernels[kernel];var index=0,height=this.height,width=this.width,data=this.pixels;var direction=serpentine?-1:1;this.indexedPixels=new Uint8Array(this.pixels.length/3);for(var y=0;y<height;y++){if(serpentine)direction=direction*-1;for(var x=direction==1?0:width-1,xend=direction==1?width:0;x!==xend;x+=direction){index=y*width+x;var idx=index*3;var r1=data[idx];var g1=data[idx+1];var b1=data[idx+2];idx=this.findClosestRGB(r1,g1,b1);this.usedEntry[idx]=true;this.indexedPixels[index]=idx;idx*=3;var r2=this.colorTab[idx];var g2=this.colorTab[idx+1];var b2=this.colorTab[idx+2];var er=r1-r2;var eg=g1-g2;var eb=b1-b2;for(var i=direction==1?0:ds.length-1,end=direction==1?ds.length:0;i!==end;i+=direction){var x1=ds[i][1];var y1=ds[i][2];if(x1+x>=0&&x1+x<width&&y1+y>=0&&y1+y<height){var d=ds[i][0];idx=index+x1+y1*width;idx*=3;data[idx]=Math.max(0,Math.min(255,data[idx]+er*d));data[idx+1]=Math.max(0,Math.min(255,data[idx+1]+eg*d));data[idx+2]=Math.max(0,Math.min(255,data[idx+2]+eb*d))}}}}};GIFEncoder.prototype.findClosest=function(c,used){return this.findClosestRGB((c&16711680)>>16,(c&65280)>>8,c&255,used)};GIFEncoder.prototype.findClosestRGB=function(r,g,b,used){if(this.colorTab===null)return-1;if(this.neuQuant&&!used){return this.neuQuant.lookupRGB(r,g,b)}var c=b|g<<8|r<<16;var minpos=0;var dmin=256*256*256;var len=this.colorTab.length;for(var i=0,index=0;i<len;index++){var dr=r-(this.colorTab[i++]&255);var dg=g-(this.colorTab[i++]&255);var db=b-(this.colorTab[i++]&255);var d=dr*dr+dg*dg+db*db;if((!used||this.usedEntry[index])&&d<dmin){dmin=d;minpos=index}}return minpos};GIFEncoder.prototype.getImagePixels=function(){var w=this.width;var h=this.height;this.pixels=new Uint8Array(w*h*3);var data=this.image;var srcPos=0;var count=0;for(var i=0;i<h;i++){for(var j=0;j<w;j++){this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];srcPos++}}};GIFEncoder.prototype.writeGraphicCtrlExt=function(){this.out.writeByte(33);this.out.writeByte(249);this.out.writeByte(4);var transp,disp;if(this.transparent===null){transp=0;disp=0}else{transp=1;disp=2}if(this.dispose>=0){disp=dispose&7}disp<<=2;this.out.writeByte(0|disp|0|transp);this.writeShort(this.delay);this.out.writeByte(this.transIndex);this.out.writeByte(0)};GIFEncoder.prototype.writeImageDesc=function(){this.out.writeByte(44);this.writeShort(0);this.writeShort(0);this.writeShort(this.width);this.writeShort(this.height);if(this.firstFrame||this.globalPalette){this.out.writeByte(0)}else{this.out.writeByte(128|0|0|0|this.palSize)}};GIFEncoder.prototype.writeLSD=function(){this.writeShort(this.width);this.writeShort(this.height);this.out.writeByte(128|112|0|this.palSize);this.out.writeByte(0);this.out.writeByte(0)};GIFEncoder.prototype.writeNetscapeExt=function(){this.out.writeByte(33);this.out.writeByte(255);this.out.writeByte(11);this.out.writeUTFBytes("NETSCAPE2.0");this.out.writeByte(3);this.out.writeByte(1);this.writeShort(this.repeat);this.out.writeByte(0)};GIFEncoder.prototype.writePalette=function(){this.out.writeBytes(this.colorTab);var n=3*256-this.colorTab.length;for(var i=0;i<n;i++)this.out.writeByte(0)};GIFEncoder.prototype.writeShort=function(pValue){this.out.writeByte(pValue&255);this.out.writeByte(pValue>>8&255)};GIFEncoder.prototype.writePixels=function(){var enc=new LZWEncoder(this.width,this.height,this.indexedPixels,this.colorDepth);enc.encode(this.out)};GIFEncoder.prototype.stream=function(){return this.out};module.exports=GIFEncoder},{"./LZWEncoder.js":2,"./TypedNeuQuant.js":3}],2:[function(require,module,exports){var EOF=-1;var BITS=12;var HSIZE=5003;var masks=[0,1,3,7,15,31,63,127,255,511,1023,2047,4095,8191,16383,32767,65535];function LZWEncoder(width,height,pixels,colorDepth){var initCodeSize=Math.max(2,colorDepth);var accum=new Uint8Array(256);var htab=new Int32Array(HSIZE);var codetab=new Int32Array(HSIZE);var cur_accum,cur_bits=0;var a_count;var free_ent=0;var maxcode;var clear_flg=false;var g_init_bits,ClearCode,EOFCode;function char_out(c,outs){accum[a_count++]=c;if(a_count>=254)flush_char(outs)}function cl_block(outs){cl_hash(HSIZE);free_ent=ClearCode+2;clear_flg=true;output(ClearCode,outs)}function cl_hash(hsize){for(var i=0;i<hsize;++i)htab[i]=-1}function compress(init_bits,outs){var fcode,c,i,ent,disp,hsize_reg,hshift;g_init_bits=init_bits;clear_flg=false;n_bits=g_init_bits;maxcode=MAXCODE(n_bits);ClearCode=1<<init_bits-1;EOFCode=ClearCode+1;free_ent=ClearCode+2;a_count=0;ent=nextPixel();hshift=0;for(fcode=HSIZE;fcode<65536;fcode*=2)++hshift;hshift=8-hshift;hsize_reg=HSIZE;cl_hash(hsize_reg);output(ClearCode,outs);outer_loop:while((c=nextPixel())!=EOF){fcode=(c<<BITS)+ent;i=c<<hshift^ent;if(htab[i]===fcode){ent=codetab[i];continue}else if(htab[i]>=0){disp=hsize_reg-i;if(i===0)disp=1;do{if((i-=disp)<0)i+=hsize_reg;if(htab[i]===fcode){ent=codetab[i];continue outer_loop}}while(htab[i]>=0)}output(ent,outs);ent=c;if(free_ent<1<<BITS){codetab[i]=free_ent++;htab[i]=fcode}else{cl_block(outs)}}output(ent,outs);output(EOFCode,outs)}function encode(outs){outs.writeByte(initCodeSize);remaining=width*height;curPixel=0;compress(initCodeSize+1,outs);outs.writeByte(0)}function flush_char(outs){if(a_count>0){outs.writeByte(a_count);outs.writeBytes(accum,0,a_count);a_count=0}}function MAXCODE(n_bits){return(1<<n_bits)-1}function nextPixel(){if(remaining===0)return EOF;--remaining;var pix=pixels[curPixel++];return pix&255}function output(code,outs){cur_accum&=masks[cur_bits];if(cur_bits>0)cur_accum|=code<<cur_bits;else cur_accum=code;cur_bits+=n_bits;while(cur_bits>=8){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}if(free_ent>maxcode||clear_flg){if(clear_flg){maxcode=MAXCODE(n_bits=g_init_bits);clear_flg=false}else{++n_bits;if(n_bits==BITS)maxcode=1<<BITS;else maxcode=MAXCODE(n_bits)}}if(code==EOFCode){while(cur_bits>0){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}flush_char(outs)}}this.encode=encode}module.exports=LZWEncoder},{}],3:[function(require,module,exports){var ncycles=100;var netsize=256;var maxnetpos=netsize-1;var netbiasshift=4;var intbiasshift=16;var intbias=1<<intbiasshift;var gammashift=10;var gamma=1<<gammashift;var betashift=10;var beta=intbias>>betashift;var betagamma=intbias<<gammashift-betashift;var initrad=netsize>>3;var radiusbiasshift=6;var radiusbias=1<<radiusbiasshift;var initradius=initrad*radiusbias;var radiusdec=30;var alphabiasshift=10;var initalpha=1<<alphabiasshift;var alphadec;var radbiasshift=8;var radbias=1<<radbiasshift;var alpharadbshift=alphabiasshift+radbiasshift;var alpharadbias=1<<alpharadbshift;var prime1=499;var prime2=491;var prime3=487;var prime4=503;var minpicturebytes=3*prime4;function NeuQuant(pixels,samplefac){var network;var netindex;var bias;var freq;var radpower;function init(){network=[];netindex=new Int32Array(256);bias=new Int32Array(netsize);freq=new Int32Array(netsize);radpower=new Int32Array(netsize>>3);var i,v;for(i=0;i<netsize;i++){v=(i<<netbiasshift+8)/netsize;network[i]=new Float64Array([v,v,v,0]);freq[i]=intbias/netsize;bias[i]=0}}function unbiasnet(){for(var i=0;i<netsize;i++){network[i][0]>>=netbiasshift;network[i][1]>>=netbiasshift;network[i][2]>>=netbiasshift;network[i][3]=i}}function altersingle(alpha,i,b,g,r){network[i][0]-=alpha*(network[i][0]-b)/initalpha;network[i][1]-=alpha*(network[i][1]-g)/initalpha;network[i][2]-=alpha*(network[i][2]-r)/initalpha}function alterneigh(radius,i,b,g,r){var lo=Math.abs(i-radius);var hi=Math.min(i+radius,netsize);var j=i+1;var k=i-1;var m=1;var p,a;while(j<hi||k>lo){a=radpower[m++];if(j<hi){p=network[j++];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}if(k>lo){p=network[k--];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}}}function contest(b,g,r){var bestd=~(1<<31);var bestbiasd=bestd;var bestpos=-1;var bestbiaspos=bestpos;var i,n,dist,biasdist,betafreq;for(i=0;i<netsize;i++){n=network[i];dist=Math.abs(n[0]-b)+Math.abs(n[1]-g)+Math.abs(n[2]-r);if(dist<bestd){bestd=dist;bestpos=i}biasdist=dist-(bias[i]>>intbiasshift-netbiasshift);if(biasdist<bestbiasd){bestbiasd=biasdist;bestbiaspos=i}betafreq=freq[i]>>betashift;freq[i]-=betafreq;bias[i]+=betafreq<<gammashift}freq[bestpos]+=beta;bias[bestpos]-=betagamma;return bestbiaspos}function inxbuild(){var i,j,p,q,smallpos,smallval,previouscol=0,startpos=0;for(i=0;i<netsize;i++){p=network[i];smallpos=i;smallval=p[1];for(j=i+1;j<netsize;j++){q=network[j];if(q[1]<smallval){smallpos=j;smallval=q[1]}}q=network[smallpos];if(i!=smallpos){j=q[0];q[0]=p[0];p[0]=j;j=q[1];q[1]=p[1];p[1]=j;j=q[2];q[2]=p[2];p[2]=j;j=q[3];q[3]=p[3];p[3]=j}if(smallval!=previouscol){netindex[previouscol]=startpos+i>>1;for(j=previouscol+1;j<smallval;j++)netindex[j]=i;previouscol=smallval;startpos=i}}netindex[previouscol]=startpos+maxnetpos>>1;for(j=previouscol+1;j<256;j++)netindex[j]=maxnetpos}function inxsearch(b,g,r){var a,p,dist;var bestd=1e3;var best=-1;var i=netindex[g];var j=i-1;while(i<netsize||j>=0){if(i<netsize){p=network[i];dist=p[1]-g;if(dist>=bestd)i=netsize;else{i++;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}if(j>=0){p=network[j];dist=g-p[1];if(dist>=bestd)j=-1;else{j--;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}}return best}function learn(){var i;var lengthcount=pixels.length;var alphadec=30+(samplefac-1)/3;var samplepixels=lengthcount/(3*samplefac);var delta=~~(samplepixels/ncycles);var alpha=initalpha;var radius=initradius;var rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(i=0;i<rad;i++)radpower[i]=alpha*((rad*rad-i*i)*radbias/(rad*rad));var step;if(lengthcount<minpicturebytes){samplefac=1;step=3}else if(lengthcount%prime1!==0){step=3*prime1}else if(lengthcount%prime2!==0){step=3*prime2}else if(lengthcount%prime3!==0){step=3*prime3}else{step=3*prime4}var b,g,r,j;var pix=0;i=0;while(i<samplepixels){b=(pixels[pix]&255)<<netbiasshift;g=(pixels[pix+1]&255)<<netbiasshift;r=(pixels[pix+2]&255)<<netbiasshift;j=contest(b,g,r);altersingle(alpha,j,b,g,r);if(rad!==0)alterneigh(rad,j,b,g,r);pix+=step;if(pix>=lengthcount)pix-=lengthcount;i++;if(delta===0)delta=1;if(i%delta===0){alpha-=alpha/alphadec;radius-=radius/radiusdec;rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(j=0;j<rad;j++)radpower[j]=alpha*((rad*rad-j*j)*radbias/(rad*rad))}}}function buildColormap(){init();learn();unbiasnet();inxbuild()}this.buildColormap=buildColormap;function getColormap(){var map=[];var index=[];for(var i=0;i<netsize;i++)index[network[i][3]]=i;var k=0;for(var l=0;l<netsize;l++){var j=index[l];map[k++]=network[j][0];map[k++]=network[j][1];map[k++]=network[j][2]}return map}this.getColormap=getColormap;this.lookupRGB=inxsearch}module.exports=NeuQuant},{}],4:[function(require,module,exports){var GIFEncoder,renderFrame;GIFEncoder=require("./GIFEncoder.js");renderFrame=function(frame){var encoder,page,stream,transfer;encoder=new GIFEncoder(frame.width,frame.height);if(frame.index===0){encoder.writeHeader()}else{encoder.firstFrame=false}encoder.setTransparent(frame.transparent);encoder.setRepeat(frame.repeat);encoder.setDelay(frame.delay);encoder.setQuality(frame.quality);encoder.setDither(frame.dither);encoder.setGlobalPalette(frame.globalPalette);encoder.addFrame(frame.data);if(frame.last){encoder.finish()}if(frame.globalPalette===true){frame.globalPalette=encoder.getGlobalPalette()}stream=encoder.stream();frame.data=stream.pages;frame.cursor=stream.cursor;frame.pageSize=stream.constructor.pageSize;if(frame.canTransfer){transfer=function(){var i,len,ref,results;ref=frame.data;results=[];for(i=0,len=ref.length;i<len;i++){page=ref[i];results.push(page.buffer)}return results}();return self.postMessage(frame,transfer)}else{return self.postMessage(frame)}};self.onmessage=function(event){return renderFrame(event.data)}},{"./GIFEncoder.js":1}]},{},[4]);\n\n';
+let curVersion = "2026.11.28.02", gifWorkerSource = '// gif.worker.js 0.2.0 - https://github.com/jnordberg/gif.js\n(function e(t,n,r){function s(o,u){if(!n[o]){if(!t[o]){var a=typeof require=="function"&&require;if(!u&&a)return a(o,!0);if(i)return i(o,!0);var f=new Error("Cannot find module \'"+o+"\'");throw f.code="MODULE_NOT_FOUND",f}var l=n[o]={exports:{}};t[o][0].call(l.exports,function(e){var n=t[o][1][e];return s(n?n:e)},l,l.exports,e,t,n,r)}return n[o].exports}var i=typeof require=="function"&&require;for(var o=0;o<r.length;o++)s(r[o]);return s})({1:[function(require,module,exports){var NeuQuant=require("./TypedNeuQuant.js");var LZWEncoder=require("./LZWEncoder.js");function ByteArray(){this.page=-1;this.pages=[];this.newPage()}ByteArray.pageSize=4096;ByteArray.charMap={};for(var i=0;i<256;i++)ByteArray.charMap[i]=String.fromCharCode(i);ByteArray.prototype.newPage=function(){this.pages[++this.page]=new Uint8Array(ByteArray.pageSize);this.cursor=0};ByteArray.prototype.getData=function(){var rv="";for(var p=0;p<this.pages.length;p++){for(var i=0;i<ByteArray.pageSize;i++){rv+=ByteArray.charMap[this.pages[p][i]]}}return rv};ByteArray.prototype.writeByte=function(val){if(this.cursor>=ByteArray.pageSize)this.newPage();this.pages[this.page][this.cursor++]=val};ByteArray.prototype.writeUTFBytes=function(string){for(var l=string.length,i=0;i<l;i++)this.writeByte(string.charCodeAt(i))};ByteArray.prototype.writeBytes=function(array,offset,length){for(var l=length||array.length,i=offset||0;i<l;i++)this.writeByte(array[i])};function GIFEncoder(width,height){this.width=~~width;this.height=~~height;this.transparent=null;this.transIndex=0;this.repeat=-1;this.delay=0;this.image=null;this.pixels=null;this.indexedPixels=null;this.colorDepth=null;this.colorTab=null;this.neuQuant=null;this.usedEntry=new Array;this.palSize=7;this.dispose=-1;this.firstFrame=true;this.sample=10;this.dither=false;this.globalPalette=false;this.out=new ByteArray}GIFEncoder.prototype.setDelay=function(milliseconds){this.delay=Math.round(milliseconds/10)};GIFEncoder.prototype.setFrameRate=function(fps){this.delay=Math.round(100/fps)};GIFEncoder.prototype.setDispose=function(disposalCode){if(disposalCode>=0)this.dispose=disposalCode};GIFEncoder.prototype.setRepeat=function(repeat){this.repeat=repeat};GIFEncoder.prototype.setTransparent=function(color){this.transparent=color};GIFEncoder.prototype.addFrame=function(imageData){this.image=imageData;this.colorTab=this.globalPalette&&this.globalPalette.slice?this.globalPalette:null;this.getImagePixels();this.analyzePixels();if(this.globalPalette===true)this.globalPalette=this.colorTab;if(this.firstFrame){this.writeLSD();this.writePalette();if(this.repeat>=0){this.writeNetscapeExt()}}this.writeGraphicCtrlExt();this.writeImageDesc();if(!this.firstFrame&&!this.globalPalette)this.writePalette();this.writePixels();this.firstFrame=false};GIFEncoder.prototype.finish=function(){this.out.writeByte(59)};GIFEncoder.prototype.setQuality=function(quality){if(quality<1)quality=1;this.sample=quality};GIFEncoder.prototype.setDither=function(dither){if(dither===true)dither="FloydSteinberg";this.dither=dither};GIFEncoder.prototype.setGlobalPalette=function(palette){this.globalPalette=palette};GIFEncoder.prototype.getGlobalPalette=function(){return this.globalPalette&&this.globalPalette.slice&&this.globalPalette.slice(0)||this.globalPalette};GIFEncoder.prototype.writeHeader=function(){this.out.writeUTFBytes("GIF89a")};GIFEncoder.prototype.analyzePixels=function(){if(!this.colorTab){this.neuQuant=new NeuQuant(this.pixels,this.sample);this.neuQuant.buildColormap();this.colorTab=this.neuQuant.getColormap()}if(this.dither){this.ditherPixels(this.dither.replace("-serpentine",""),this.dither.match(/-serpentine/)!==null)}else{this.indexPixels()}this.pixels=null;this.colorDepth=8;this.palSize=7;if(this.transparent!==null){this.transIndex=this.findClosest(this.transparent,true)}};GIFEncoder.prototype.indexPixels=function(imgq){var nPix=this.pixels.length/3;this.indexedPixels=new Uint8Array(nPix);var k=0;for(var j=0;j<nPix;j++){var index=this.findClosestRGB(this.pixels[k++]&255,this.pixels[k++]&255,this.pixels[k++]&255);this.usedEntry[index]=true;this.indexedPixels[j]=index}};GIFEncoder.prototype.ditherPixels=function(kernel,serpentine){var kernels={FalseFloydSteinberg:[[3/8,1,0],[3/8,0,1],[2/8,1,1]],FloydSteinberg:[[7/16,1,0],[3/16,-1,1],[5/16,0,1],[1/16,1,1]],Stucki:[[8/42,1,0],[4/42,2,0],[2/42,-2,1],[4/42,-1,1],[8/42,0,1],[4/42,1,1],[2/42,2,1],[1/42,-2,2],[2/42,-1,2],[4/42,0,2],[2/42,1,2],[1/42,2,2]],Atkinson:[[1/8,1,0],[1/8,2,0],[1/8,-1,1],[1/8,0,1],[1/8,1,1],[1/8,0,2]]};if(!kernel||!kernels[kernel]){throw"Unknown dithering kernel: "+kernel}var ds=kernels[kernel];var index=0,height=this.height,width=this.width,data=this.pixels;var direction=serpentine?-1:1;this.indexedPixels=new Uint8Array(this.pixels.length/3);for(var y=0;y<height;y++){if(serpentine)direction=direction*-1;for(var x=direction==1?0:width-1,xend=direction==1?width:0;x!==xend;x+=direction){index=y*width+x;var idx=index*3;var r1=data[idx];var g1=data[idx+1];var b1=data[idx+2];idx=this.findClosestRGB(r1,g1,b1);this.usedEntry[idx]=true;this.indexedPixels[index]=idx;idx*=3;var r2=this.colorTab[idx];var g2=this.colorTab[idx+1];var b2=this.colorTab[idx+2];var er=r1-r2;var eg=g1-g2;var eb=b1-b2;for(var i=direction==1?0:ds.length-1,end=direction==1?ds.length:0;i!==end;i+=direction){var x1=ds[i][1];var y1=ds[i][2];if(x1+x>=0&&x1+x<width&&y1+y>=0&&y1+y<height){var d=ds[i][0];idx=index+x1+y1*width;idx*=3;data[idx]=Math.max(0,Math.min(255,data[idx]+er*d));data[idx+1]=Math.max(0,Math.min(255,data[idx+1]+eg*d));data[idx+2]=Math.max(0,Math.min(255,data[idx+2]+eb*d))}}}}};GIFEncoder.prototype.findClosest=function(c,used){return this.findClosestRGB((c&16711680)>>16,(c&65280)>>8,c&255,used)};GIFEncoder.prototype.findClosestRGB=function(r,g,b,used){if(this.colorTab===null)return-1;if(this.neuQuant&&!used){return this.neuQuant.lookupRGB(r,g,b)}var c=b|g<<8|r<<16;var minpos=0;var dmin=256*256*256;var len=this.colorTab.length;for(var i=0,index=0;i<len;index++){var dr=r-(this.colorTab[i++]&255);var dg=g-(this.colorTab[i++]&255);var db=b-(this.colorTab[i++]&255);var d=dr*dr+dg*dg+db*db;if((!used||this.usedEntry[index])&&d<dmin){dmin=d;minpos=index}}return minpos};GIFEncoder.prototype.getImagePixels=function(){var w=this.width;var h=this.height;this.pixels=new Uint8Array(w*h*3);var data=this.image;var srcPos=0;var count=0;for(var i=0;i<h;i++){for(var j=0;j<w;j++){this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];this.pixels[count++]=data[srcPos++];srcPos++}}};GIFEncoder.prototype.writeGraphicCtrlExt=function(){this.out.writeByte(33);this.out.writeByte(249);this.out.writeByte(4);var transp,disp;if(this.transparent===null){transp=0;disp=0}else{transp=1;disp=2}if(this.dispose>=0){disp=dispose&7}disp<<=2;this.out.writeByte(0|disp|0|transp);this.writeShort(this.delay);this.out.writeByte(this.transIndex);this.out.writeByte(0)};GIFEncoder.prototype.writeImageDesc=function(){this.out.writeByte(44);this.writeShort(0);this.writeShort(0);this.writeShort(this.width);this.writeShort(this.height);if(this.firstFrame||this.globalPalette){this.out.writeByte(0)}else{this.out.writeByte(128|0|0|0|this.palSize)}};GIFEncoder.prototype.writeLSD=function(){this.writeShort(this.width);this.writeShort(this.height);this.out.writeByte(128|112|0|this.palSize);this.out.writeByte(0);this.out.writeByte(0)};GIFEncoder.prototype.writeNetscapeExt=function(){this.out.writeByte(33);this.out.writeByte(255);this.out.writeByte(11);this.out.writeUTFBytes("NETSCAPE2.0");this.out.writeByte(3);this.out.writeByte(1);this.writeShort(this.repeat);this.out.writeByte(0)};GIFEncoder.prototype.writePalette=function(){this.out.writeBytes(this.colorTab);var n=3*256-this.colorTab.length;for(var i=0;i<n;i++)this.out.writeByte(0)};GIFEncoder.prototype.writeShort=function(pValue){this.out.writeByte(pValue&255);this.out.writeByte(pValue>>8&255)};GIFEncoder.prototype.writePixels=function(){var enc=new LZWEncoder(this.width,this.height,this.indexedPixels,this.colorDepth);enc.encode(this.out)};GIFEncoder.prototype.stream=function(){return this.out};module.exports=GIFEncoder},{"./LZWEncoder.js":2,"./TypedNeuQuant.js":3}],2:[function(require,module,exports){var EOF=-1;var BITS=12;var HSIZE=5003;var masks=[0,1,3,7,15,31,63,127,255,511,1023,2047,4095,8191,16383,32767,65535];function LZWEncoder(width,height,pixels,colorDepth){var initCodeSize=Math.max(2,colorDepth);var accum=new Uint8Array(256);var htab=new Int32Array(HSIZE);var codetab=new Int32Array(HSIZE);var cur_accum,cur_bits=0;var a_count;var free_ent=0;var maxcode;var clear_flg=false;var g_init_bits,ClearCode,EOFCode;function char_out(c,outs){accum[a_count++]=c;if(a_count>=254)flush_char(outs)}function cl_block(outs){cl_hash(HSIZE);free_ent=ClearCode+2;clear_flg=true;output(ClearCode,outs)}function cl_hash(hsize){for(var i=0;i<hsize;++i)htab[i]=-1}function compress(init_bits,outs){var fcode,c,i,ent,disp,hsize_reg,hshift;g_init_bits=init_bits;clear_flg=false;n_bits=g_init_bits;maxcode=MAXCODE(n_bits);ClearCode=1<<init_bits-1;EOFCode=ClearCode+1;free_ent=ClearCode+2;a_count=0;ent=nextPixel();hshift=0;for(fcode=HSIZE;fcode<65536;fcode*=2)++hshift;hshift=8-hshift;hsize_reg=HSIZE;cl_hash(hsize_reg);output(ClearCode,outs);outer_loop:while((c=nextPixel())!=EOF){fcode=(c<<BITS)+ent;i=c<<hshift^ent;if(htab[i]===fcode){ent=codetab[i];continue}else if(htab[i]>=0){disp=hsize_reg-i;if(i===0)disp=1;do{if((i-=disp)<0)i+=hsize_reg;if(htab[i]===fcode){ent=codetab[i];continue outer_loop}}while(htab[i]>=0)}output(ent,outs);ent=c;if(free_ent<1<<BITS){codetab[i]=free_ent++;htab[i]=fcode}else{cl_block(outs)}}output(ent,outs);output(EOFCode,outs)}function encode(outs){outs.writeByte(initCodeSize);remaining=width*height;curPixel=0;compress(initCodeSize+1,outs);outs.writeByte(0)}function flush_char(outs){if(a_count>0){outs.writeByte(a_count);outs.writeBytes(accum,0,a_count);a_count=0}}function MAXCODE(n_bits){return(1<<n_bits)-1}function nextPixel(){if(remaining===0)return EOF;--remaining;var pix=pixels[curPixel++];return pix&255}function output(code,outs){cur_accum&=masks[cur_bits];if(cur_bits>0)cur_accum|=code<<cur_bits;else cur_accum=code;cur_bits+=n_bits;while(cur_bits>=8){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}if(free_ent>maxcode||clear_flg){if(clear_flg){maxcode=MAXCODE(n_bits=g_init_bits);clear_flg=false}else{++n_bits;if(n_bits==BITS)maxcode=1<<BITS;else maxcode=MAXCODE(n_bits)}}if(code==EOFCode){while(cur_bits>0){char_out(cur_accum&255,outs);cur_accum>>=8;cur_bits-=8}flush_char(outs)}}this.encode=encode}module.exports=LZWEncoder},{}],3:[function(require,module,exports){var ncycles=100;var netsize=256;var maxnetpos=netsize-1;var netbiasshift=4;var intbiasshift=16;var intbias=1<<intbiasshift;var gammashift=10;var gamma=1<<gammashift;var betashift=10;var beta=intbias>>betashift;var betagamma=intbias<<gammashift-betashift;var initrad=netsize>>3;var radiusbiasshift=6;var radiusbias=1<<radiusbiasshift;var initradius=initrad*radiusbias;var radiusdec=30;var alphabiasshift=10;var initalpha=1<<alphabiasshift;var alphadec;var radbiasshift=8;var radbias=1<<radbiasshift;var alpharadbshift=alphabiasshift+radbiasshift;var alpharadbias=1<<alpharadbshift;var prime1=499;var prime2=491;var prime3=487;var prime4=503;var minpicturebytes=3*prime4;function NeuQuant(pixels,samplefac){var network;var netindex;var bias;var freq;var radpower;function init(){network=[];netindex=new Int32Array(256);bias=new Int32Array(netsize);freq=new Int32Array(netsize);radpower=new Int32Array(netsize>>3);var i,v;for(i=0;i<netsize;i++){v=(i<<netbiasshift+8)/netsize;network[i]=new Float64Array([v,v,v,0]);freq[i]=intbias/netsize;bias[i]=0}}function unbiasnet(){for(var i=0;i<netsize;i++){network[i][0]>>=netbiasshift;network[i][1]>>=netbiasshift;network[i][2]>>=netbiasshift;network[i][3]=i}}function altersingle(alpha,i,b,g,r){network[i][0]-=alpha*(network[i][0]-b)/initalpha;network[i][1]-=alpha*(network[i][1]-g)/initalpha;network[i][2]-=alpha*(network[i][2]-r)/initalpha}function alterneigh(radius,i,b,g,r){var lo=Math.abs(i-radius);var hi=Math.min(i+radius,netsize);var j=i+1;var k=i-1;var m=1;var p,a;while(j<hi||k>lo){a=radpower[m++];if(j<hi){p=network[j++];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}if(k>lo){p=network[k--];p[0]-=a*(p[0]-b)/alpharadbias;p[1]-=a*(p[1]-g)/alpharadbias;p[2]-=a*(p[2]-r)/alpharadbias}}}function contest(b,g,r){var bestd=~(1<<31);var bestbiasd=bestd;var bestpos=-1;var bestbiaspos=bestpos;var i,n,dist,biasdist,betafreq;for(i=0;i<netsize;i++){n=network[i];dist=Math.abs(n[0]-b)+Math.abs(n[1]-g)+Math.abs(n[2]-r);if(dist<bestd){bestd=dist;bestpos=i}biasdist=dist-(bias[i]>>intbiasshift-netbiasshift);if(biasdist<bestbiasd){bestbiasd=biasdist;bestbiaspos=i}betafreq=freq[i]>>betashift;freq[i]-=betafreq;bias[i]+=betafreq<<gammashift}freq[bestpos]+=beta;bias[bestpos]-=betagamma;return bestbiaspos}function inxbuild(){var i,j,p,q,smallpos,smallval,previouscol=0,startpos=0;for(i=0;i<netsize;i++){p=network[i];smallpos=i;smallval=p[1];for(j=i+1;j<netsize;j++){q=network[j];if(q[1]<smallval){smallpos=j;smallval=q[1]}}q=network[smallpos];if(i!=smallpos){j=q[0];q[0]=p[0];p[0]=j;j=q[1];q[1]=p[1];p[1]=j;j=q[2];q[2]=p[2];p[2]=j;j=q[3];q[3]=p[3];p[3]=j}if(smallval!=previouscol){netindex[previouscol]=startpos+i>>1;for(j=previouscol+1;j<smallval;j++)netindex[j]=i;previouscol=smallval;startpos=i}}netindex[previouscol]=startpos+maxnetpos>>1;for(j=previouscol+1;j<256;j++)netindex[j]=maxnetpos}function inxsearch(b,g,r){var a,p,dist;var bestd=1e3;var best=-1;var i=netindex[g];var j=i-1;while(i<netsize||j>=0){if(i<netsize){p=network[i];dist=p[1]-g;if(dist>=bestd)i=netsize;else{i++;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}if(j>=0){p=network[j];dist=g-p[1];if(dist>=bestd)j=-1;else{j--;if(dist<0)dist=-dist;a=p[0]-b;if(a<0)a=-a;dist+=a;if(dist<bestd){a=p[2]-r;if(a<0)a=-a;dist+=a;if(dist<bestd){bestd=dist;best=p[3]}}}}}return best}function learn(){var i;var lengthcount=pixels.length;var alphadec=30+(samplefac-1)/3;var samplepixels=lengthcount/(3*samplefac);var delta=~~(samplepixels/ncycles);var alpha=initalpha;var radius=initradius;var rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(i=0;i<rad;i++)radpower[i]=alpha*((rad*rad-i*i)*radbias/(rad*rad));var step;if(lengthcount<minpicturebytes){samplefac=1;step=3}else if(lengthcount%prime1!==0){step=3*prime1}else if(lengthcount%prime2!==0){step=3*prime2}else if(lengthcount%prime3!==0){step=3*prime3}else{step=3*prime4}var b,g,r,j;var pix=0;i=0;while(i<samplepixels){b=(pixels[pix]&255)<<netbiasshift;g=(pixels[pix+1]&255)<<netbiasshift;r=(pixels[pix+2]&255)<<netbiasshift;j=contest(b,g,r);altersingle(alpha,j,b,g,r);if(rad!==0)alterneigh(rad,j,b,g,r);pix+=step;if(pix>=lengthcount)pix-=lengthcount;i++;if(delta===0)delta=1;if(i%delta===0){alpha-=alpha/alphadec;radius-=radius/radiusdec;rad=radius>>radiusbiasshift;if(rad<=1)rad=0;for(j=0;j<rad;j++)radpower[j]=alpha*((rad*rad-j*j)*radbias/(rad*rad))}}}function buildColormap(){init();learn();unbiasnet();inxbuild()}this.buildColormap=buildColormap;function getColormap(){var map=[];var index=[];for(var i=0;i<netsize;i++)index[network[i][3]]=i;var k=0;for(var l=0;l<netsize;l++){var j=index[l];map[k++]=network[j][0];map[k++]=network[j][1];map[k++]=network[j][2]}return map}this.getColormap=getColormap;this.lookupRGB=inxsearch}module.exports=NeuQuant},{}],4:[function(require,module,exports){var GIFEncoder,renderFrame;GIFEncoder=require("./GIFEncoder.js");renderFrame=function(frame){var encoder,page,stream,transfer;encoder=new GIFEncoder(frame.width,frame.height);if(frame.index===0){encoder.writeHeader()}else{encoder.firstFrame=false}encoder.setTransparent(frame.transparent);encoder.setRepeat(frame.repeat);encoder.setDelay(frame.delay);encoder.setQuality(frame.quality);encoder.setDither(frame.dither);encoder.setGlobalPalette(frame.globalPalette);encoder.addFrame(frame.data);if(frame.last){encoder.finish()}if(frame.globalPalette===true){frame.globalPalette=encoder.getGlobalPalette()}stream=encoder.stream();frame.data=stream.pages;frame.cursor=stream.cursor;frame.pageSize=stream.constructor.pageSize;if(frame.canTransfer){transfer=function(){var i,len,ref,results;ref=frame.data;results=[];for(i=0,len=ref.length;i<len;i++){page=ref[i];results.push(page.buffer)}return results}();return self.postMessage(frame,transfer)}else{return self.postMessage(frame)}};self.onmessage=function(event){return renderFrame(event.data)}},{"./GIFEncoder.js":1}]},{},[4]);\n\n';
 
 var url = document.getElementsByTagName("html")[0].innerHTML, urlLen = "$ROOM.room_id =".length, ridPos = url.indexOf("$ROOM.room_id ="), rid = "", my_uid = (0 < ridPos ? rid = (rid = url.substring(ridPos + urlLen, url.indexOf(";", ridPos + urlLen))) && rid.trim() : (rid = getStrMiddle(url, "roomID:", ",")) ? rid = rid.trim() : (ridPos = document.querySelector('link[rel="canonical"]')) && (rid = ridPos.getAttribute("href").split("/").pop().trim()), 
 url = null, getCookieValue("acf_uid")), myName = "", dyToken = getCookieValue("acf_uid") + "_" + getCookieValue("acf_biz") + "_" + getCookieValue("acf_stk") + "_" + getCookieValue("acf_ct") + "_" + getCookieValue("acf_ltkid"), exPanelTimer = null;
@@ -11188,7 +11188,7 @@ let icon_pipcontrol_set = '<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEU
     filterRobotDanmaku: !0,
     opacity: 1,
     danmakuVisible: !0
-}, pipControlbarHook = null, pipDocObserver = null, pipControlbarSyncRaf = null, pipDocSyncRaf = null, pipNativeTriggerBtn = null, pipMenuHideTimer = null, pipMenuAnchorBtn = null, pipKeepAliveVideo = null, pipKeepAliveHandle = null, pipKeepAliveCanvas = null, pipVisRecoverHandler = null, pipFrameStallTimer = null, pipFullscreenListenerBound = !1, PIP_MENU_SVG_NATIVE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="13" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>', PIP_MENU_SVG_ENHANCED = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h5.5M7 13h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>', PIP_BTN_SVG_RELOAD = '<svg width="24" height="24" viewBox="0 0 1024 1024" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M513.34 831.74C337.03 831.74 193.6 688.31 193.6 512c0-71.09 23.31-138.85 65.53-194.03v51.61c0 17.67 14.33 32 32 32s32-14.33 32-32V239.45c0-5.87-1.59-11.36-4.34-16.09-0.06-0.1-0.11-0.2-0.17-0.3-0.16-0.28-0.34-0.55-0.51-0.82-0.13-0.2-0.26-0.41-0.39-0.61-0.08-0.13-0.17-0.25-0.26-0.37a35.5 35.5 0 0 0-1.58-2.13c-6.81-8.35-16.96-12.35-26.95-11.69h-130c-17.67 0-32 14.33-32 32s14.33 32 32 32h55.35C159.8 339 129.6 423.35 129.6 512c0 51.79 10.15 102.05 30.17 149.38 19.33 45.7 46.99 86.74 82.23 121.97 35.23 35.23 76.27 62.9 121.97 82.23 47.33 20.02 97.59 30.17 149.38 30.17 17.67 0 32-14.33 32-32s-14.34-32.01-32.01-32.01zM855.38 762.3h-51.23c19.81-23 36.93-48.3 50.75-75.22 27.6-53.74 42.18-114.28 42.18-175.08 0-51.79-10.15-102.05-30.17-149.38-19.33-45.7-46.99-86.73-82.23-121.97-35.23-35.23-76.27-62.9-121.97-82.23-47.33-20.02-97.59-30.17-149.38-30.17-17.67 0-32 14.33-32 32s14.33 32 32 32c176.31 0 319.74 143.44 319.74 319.74 0 78.31-27.68 151.61-77.6 209.05l0.24-56.04c0.08-17.67-14.19-32.06-31.86-32.14h-0.14c-17.61 0-31.92 14.24-32 31.86l-0.55 129.43a31.988 31.988 0 0 0 9.32 22.71 31.68 31.68 0 0 0 5.33 4.3c0.02 0.01 0.04 0.02 0.06 0.04 0.48 0.31 0.97 0.61 1.47 0.89l0.15 0.09c0.5 0.28 1 0.54 1.51 0.8 0.03 0.01 0.05 0.03 0.08 0.04 1.64 0.8 3.34 1.46 5.1 1.98 0.01 0 0.02 0.01 0.03 0.01 0.55 0.16 1.1 0.3 1.66 0.43 0.07 0.02 0.15 0.03 0.22 0.05 0.5 0.11 1 0.21 1.5 0.3 0.1 0.02 0.2 0.04 0.3 0.05 0.48 0.08 0.96 0.15 1.44 0.21 0.11 0.01 0.23 0.03 0.34 0.04 0.48 0.05 0.95 0.09 1.43 0.12l0.34 0.03c0.53 0.03 1.07 0.04 1.61 0.05h132.31c17.67 0 32-14.33 32-32s-14.31-31.99-31.98-31.99z"/></svg>';
+}, pipControlbarHook = null, pipObservedControlbar = null, pipDocObserver = null, pipControlbarSyncRaf = null, pipDocSyncRaf = null, pipNativeTriggerBtn = null, pipMenuHideTimer = null, pipMenuAnchorBtn = null, pipKeepAliveVideo = null, pipKeepAliveHandle = null, pipKeepAliveCanvas = null, pipVisRecoverHandler = null, pipFrameStallTimer = null, pipFullscreenListenerBound = !1, pipLaunchPending = !1, pipCleanupTimer = null, pipStopVideoSync = null, pipRestoreSource = null, pipRestorePower = null, pipStopStallFrames = null, PIP_NATIVE_TRIGGER = ".icon-7e38e8", PIP_NATIVE_TOOLTIP = ".mantine-Tooltip-tooltip, [class^='tooltip-'], [class*=' tooltip-']", PIP_MENU_SVG_NATIVE = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="13" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>', PIP_MENU_SVG_ENHANCED = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 10h5.5M7 13h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>', PIP_BTN_SVG_RELOAD = '<svg width="24" height="24" viewBox="0 0 1024 1024" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path fill="#fff" d="M513.34 831.74C337.03 831.74 193.6 688.31 193.6 512c0-71.09 23.31-138.85 65.53-194.03v51.61c0 17.67 14.33 32 32 32s32-14.33 32-32V239.45c0-5.87-1.59-11.36-4.34-16.09-0.06-0.1-0.11-0.2-0.17-0.3-0.16-0.28-0.34-0.55-0.51-0.82-0.13-0.2-0.26-0.41-0.39-0.61-0.08-0.13-0.17-0.25-0.26-0.37a35.5 35.5 0 0 0-1.58-2.13c-6.81-8.35-16.96-12.35-26.95-11.69h-130c-17.67 0-32 14.33-32 32s14.33 32 32 32h55.35C159.8 339 129.6 423.35 129.6 512c0 51.79 10.15 102.05 30.17 149.38 19.33 45.7 46.99 86.74 82.23 121.97 35.23 35.23 76.27 62.9 121.97 82.23 47.33 20.02 97.59 30.17 149.38 30.17 17.67 0 32-14.33 32-32s-14.34-32.01-32.01-32.01zM855.38 762.3h-51.23c19.81-23 36.93-48.3 50.75-75.22 27.6-53.74 42.18-114.28 42.18-175.08 0-51.79-10.15-102.05-30.17-149.38-19.33-45.7-46.99-86.73-82.23-121.97-35.23-35.23-76.27-62.9-121.97-82.23-47.33-20.02-97.59-30.17-149.38-30.17-17.67 0-32 14.33-32 32s14.33 32 32 32c176.31 0 319.74 143.44 319.74 319.74 0 78.31-27.68 151.61-77.6 209.05l0.24-56.04c0.08-17.67-14.19-32.06-31.86-32.14h-0.14c-17.61 0-31.92 14.24-32 31.86l-0.55 129.43a31.988 31.988 0 0 0 9.32 22.71 31.68 31.68 0 0 0 5.33 4.3c0.02 0.01 0.04 0.02 0.06 0.04 0.48 0.31 0.97 0.61 1.47 0.89l0.15 0.09c0.5 0.28 1 0.54 1.51 0.8 0.03 0.01 0.05 0.03 0.08 0.04 1.64 0.8 3.34 1.46 5.1 1.98 0.01 0 0.02 0.01 0.03 0.01 0.55 0.16 1.1 0.3 1.66 0.43 0.07 0.02 0.15 0.03 0.22 0.05 0.5 0.11 1 0.21 1.5 0.3 0.1 0.02 0.2 0.04 0.3 0.05 0.48 0.08 0.96 0.15 1.44 0.21 0.11 0.01 0.23 0.03 0.34 0.04 0.48 0.05 0.95 0.09 1.43 0.12l0.34 0.03c0.53 0.03 1.07 0.04 1.61 0.05h132.31c17.67 0 32-14.33 32-32s-14.31-31.99-31.98-31.99z"/></svg>';
 
 function PictureInPictureControl_applyDanmakuStyle(pipWindow) {
     pipWindow = pipWindow || window.__pip_window__;
@@ -11208,24 +11208,18 @@ function PictureInPictureControl_updateDanmakuToggleBtn(pipWindow) {
 }
 
 function PictureInPictureControl_cleanupEnhancedPip(pipWindow, pipVideo) {
-    if (window.__pip_is_active__) {
-        window.__pip_is_active__ = !1, window.__pip_window__ = null, pipWindow?.__pip_keydown_handler__ && (pipWindow.document.removeEventListener("keydown", pipWindow.__pip_keydown_handler__), 
-        pipWindow.__pip_keydown_handler__ = null), PictureInPictureControl_stopTabAntiFreeze(), 
-        PictureInPictureControl_toggleSourcePagePower(!1), PictureInPictureControl_toggleMainVideoVisibility(!1), 
-        PictureInPictureControl_closePipWebSocket(), void pipWsPacketDedup.clear(), 
-        window.__pip_track_state__ = [], comboCleanerTimer && (clearInterval(comboCleanerTimer), 
-        comboCleanerTimer = null), comboMap.clear();
-        try {
-            pipVideo && (pipVideo.srcObject = null);
-        } catch (e) {}
-        if (pipWindow && !pipWindow.closed) try {
-            pipWindow.close();
-        } catch (e) {}
-    }
+    pipWindow && window.__pip_window__ === pipWindow && (window.__pip_is_active__ = !1, 
+    window.__pip_window__ = null, clearInterval(pipCleanupTimer), pipCleanupTimer = null, 
+    pipStopVideoSync?.(), pipStopVideoSync = null, PictureInPictureControl_stopTabAntiFreeze(), 
+    PictureInPictureControl_toggleSourcePagePower(!1), pipRestoreSource?.(), pipRestoreSource = null, 
+    PictureInPictureControl_closePipWebSocket(), void pipWsPacketDedup.clear(), 
+    window.__pip_track_state__ = [], clearInterval(comboCleanerTimer), comboCleanerTimer = null, 
+    comboMap.clear(), pipVideo && (pipVideo.srcObject?.getTracks().forEach(track => track.stop()), 
+    pipVideo.srcObject = null), pipWindow.closed || pipWindow.close());
 }
 
 function PictureInPictureControl_returnToOpener(pipWindow, exitPip = !0) {
-    var pipVideo, pipWindow = pipWindow || window.__pip_window__, sourceVideo = pipWindow?.__pip_source_video__ || document.getElementById("__video2");
+    var pipVideo, pipWindow = pipWindow || window.__pip_window__, sourceVideo = PictureInPictureControl_getSourceVideo() || pipWindow?.__pip_source_video__;
     exitPip && window.__pip_is_active__ && (pipVideo = pipWindow?.document?.getElementById("pip-video"), 
     PictureInPictureControl_cleanupEnhancedPip(pipWindow, pipVideo));
     try {
@@ -11276,20 +11270,20 @@ async function PictureInPictureControl_wakeSourceVideo(video) {
 }
 
 async function PictureInPictureControl_reloadPipVideo(pipWindow, pipVideo) {
-    var sourceVideo = pipWindow?.__pip_source_video__ || document.getElementById("__video2");
-    if (!sourceVideo || !pipVideo) return !1;
-    await PictureInPictureControl_wakeSourceVideo(sourceVideo);
+    var sourceVideo = PictureInPictureControl_getSourceVideo() || pipWindow?.__pip_source_video__;
+    if (!sourceVideo || !pipVideo || window.__pip_window__ !== pipWindow) return !1;
+    if (await PictureInPictureControl_wakeSourceVideo(sourceVideo), window.__pip_window__ !== pipWindow || pipWindow.closed) return !1;
+    var oldStream = pipVideo.srcObject;
     try {
-        var oldStream = pipVideo.srcObject;
-        oldStream && oldStream.getTracks().forEach(track => track.stop());
-    } catch (e) {}
-    let stream = null;
-    try {
-        stream = sourceVideo.captureStream();
-    } catch (e) {
-        return !1;
+        pipVideo.srcObject = sourceVideo.captureStream();
+    } catch (error) {
+        return console.warn("[FKdouyu] 无法刷新画中画媒体流", error), !1;
     }
-    pipVideo.srcObject = stream, sourceVideo.paused ? pipVideo.pause() : await pipVideo.play().catch(() => {});
+    oldStream?.getTracks().forEach(track => track.stop()), pipWindow.__pip_source_video__ !== sourceVideo && (pipWindow.__pip_source_video__ = sourceVideo, 
+    pipRestorePower && (PictureInPictureControl_toggleSourcePagePower(!1), PictureInPictureControl_toggleSourcePagePower(!0)), 
+    PictureInPictureControl_dimSourceVideo(sourceVideo), PictureInPictureControl_bindVideoSync(sourceVideo, pipVideo), 
+    PictureInPictureControl_startTabAntiFreeze(sourceVideo, pipWindow, pipVideo)), 
+    sourceVideo.paused ? pipVideo.pause() : await pipVideo.play().catch(() => {});
     try {
         pipWindow && !pipWindow.closed && pipWindow.focus();
     } catch (e) {}
@@ -11320,23 +11314,25 @@ function PictureInPictureControl_startTabAntiFreeze(video, pipWindow, pipVideo) 
         }, document.addEventListener("visibilitychange", pipVisRecoverHandler);
     })(pipWindow, pipVideo), ((video, pipWindow, pipVideo) => {
         if (pipFrameStallTimer && (clearTimeout(pipFrameStallTimer), pipFrameStallTimer = null), 
-        "function" == typeof video.requestVideoFrameCallback) {
-            let lastFrameMs = performance.now(), recovering = !1, onFrame = () => {
-                window.__pip_is_active__ && (lastFrameMs = performance.now(), video.requestVideoFrameCallback(onFrame));
-            }, checkStall = (video.requestVideoFrameCallback(onFrame), () => {
-                window.__pip_is_active__ && (pipFrameStallTimer = setTimeout(checkStall, 2500), 
-                recovering || video.paused || video.readyState < 2 || performance.now() - lastFrameMs < 4500 || (recovering = !0, 
-                PictureInPictureControl_reloadPipVideo(pipWindow, pipVideo).finally(() => {
-                    lastFrameMs = performance.now(), recovering = !1;
-                })));
-            });
-            pipFrameStallTimer = setTimeout(checkStall, 2500);
-        }
+        "function" != typeof video.requestVideoFrameCallback) return;
+        let lastFrameMs = performance.now(), recovering = !1, onFrame = (pipStopStallFrames?.(), 
+        () => {
+            lastFrameMs = performance.now(), frameHandle = video.requestVideoFrameCallback(onFrame);
+        }), frameHandle = video.requestVideoFrameCallback(onFrame), checkStall = (pipStopStallFrames = () => video.cancelVideoFrameCallback?.(frameHandle), 
+        () => {
+            window.__pip_is_active__ && (pipFrameStallTimer = setTimeout(checkStall, 2500), 
+            recovering || video.paused || video.readyState < 2 || performance.now() - lastFrameMs < 4500 || (recovering = !0, 
+            PictureInPictureControl_reloadPipVideo(pipWindow, pipVideo).finally(() => {
+                lastFrameMs = performance.now(), recovering = !1;
+            })));
+        });
+        pipFrameStallTimer = setTimeout(checkStall, 2500);
     })(video, pipWindow, pipVideo));
 }
 
 function PictureInPictureControl_stopTabAntiFreeze() {
-    PictureInPictureControl_stopSourceVideoKeepAlive(), pipVisRecoverHandler && (document.removeEventListener("visibilitychange", pipVisRecoverHandler), 
+    PictureInPictureControl_stopSourceVideoKeepAlive(), pipStopStallFrames?.(), 
+    pipStopStallFrames = null, pipVisRecoverHandler && (document.removeEventListener("visibilitychange", pipVisRecoverHandler), 
     pipVisRecoverHandler = null), pipFrameStallTimer && (clearTimeout(pipFrameStallTimer), 
     pipFrameStallTimer = null);
 }
@@ -11358,8 +11354,9 @@ function initPkg_PictureInPictureControl() {
 }
 
 function PictureInPictureControl_resetControlbarHook() {
-    pipControlbarHook && (pipControlbarHook.closeHook(), pipControlbarHook = null), 
-    document.getElementById("js-player-controlbar") && (pipControlbarHook = new DomHook("#js-player-controlbar", !0, PictureInPictureControl_onControlbarMutation));
+    var controlbar = document.getElementById("js-player-controlbar");
+    controlbar === pipObservedControlbar || (pipControlbarHook?.closeHook(), pipObservedControlbar = controlbar, 
+    pipControlbarHook = controlbar ? new DomHook("#js-player-controlbar", !0, PictureInPictureControl_onControlbarMutation) : null);
 }
 
 function PictureInPictureControl_isPipBindingValid() {
@@ -11400,7 +11397,7 @@ function PictureInPictureControl_startDocObserver() {
 }
 
 function PictureInPictureControl_isPipTooltipNode(node) {
-    return 1 === node?.nodeType && node.classList?.contains("mantine-Tooltip-tooltip") && "开启画中画" === (node.textContent || "").trim();
+    return 1 === node?.nodeType && node.matches(PIP_NATIVE_TOOLTIP) && "开启画中画" === (node.textContent || "").trim();
 }
 
 function PictureInPictureControl_scheduleDocSync() {
@@ -11410,12 +11407,18 @@ function PictureInPictureControl_scheduleDocSync() {
     }));
 }
 
+function PictureInPictureControl_syncControlbar() {
+    PictureInPictureControl_isPipBindingValid() ? (PictureInPictureControl_stopDocObserver(), 
+    void 0) : (pipNativeTriggerBtn && !pipNativeTriggerBtn.isConnected && (pipNativeTriggerBtn = null), 
+    PictureInPictureControl_tryBindPipButton(), PictureInPictureControl_isPipBindingValid() && PictureInPictureControl_stopDocObserver());
+}
+
 function PictureInPictureControl_onControlbarMutation(mutations) {
-    PictureInPictureControl_isPipBindingValid() || (PictureInPictureControl_resetControlbarHook(), 
-    pipNativeTriggerBtn && !pipNativeTriggerBtn.isConnected && (pipNativeTriggerBtn = null), 
+    PictureInPictureControl_isPipBindingValid() ? (pipMenuAnchorBtn === pipNativeTriggerBtn && mutations.some(record => record.addedNodes.length) && PictureInPictureControl_suppressNativeTooltip(pipNativeTriggerBtn), 
+    void 0) : (pipNativeTriggerBtn && !pipNativeTriggerBtn.isConnected && (pipNativeTriggerBtn = null), 
     mutations && !(mutations => {
         for (var m of mutations) if ("childList" === m.type) {
-            for (var node of m.addedNodes) if ((node => 1 === node.nodeType && (node.matches?.("button, [role='button']") && (node.getAttribute("aria-label") || node.title || "").trim().includes("画中画") || node.querySelector?.("button[aria-label*='画中画'], [role='button'][aria-label*='画中画']")))(node)) return 1;
+            for (var node of m.addedNodes) if ((node => 1 === node.nodeType && (node.matches(PIP_NATIVE_TRIGGER) || node.querySelector(PIP_NATIVE_TRIGGER) || node.matches("button, [role='button']") && (node.getAttribute("aria-label") || node.title || "").trim().includes("画中画") || node.querySelector?.("button[aria-label*='画中画'], [role='button'][aria-label*='画中画']")))(node)) return 1;
             for (let node of m.removedNodes) {
                 if (node === pipNativeTriggerBtn) return 1;
                 if (1 === node.nodeType && pipNativeTriggerBtn && node.contains(pipNativeTriggerBtn)) return 1;
@@ -11425,15 +11428,18 @@ function PictureInPictureControl_onControlbarMutation(mutations) {
             if (target === pipNativeTriggerBtn) return 1;
             if (1 === target.nodeType && ("aria-label" === m.attributeName || "title" === m.attributeName || "aria-describedby" === m.attributeName) && (target.getAttribute("aria-label") || target.title || "").trim().includes("画中画")) return 1;
         }
-    })(mutations)) || (PictureInPictureControl_startDocObserver(), void (PictureInPictureControl_isPipBindingValid() || null != pipControlbarSyncRaf || (pipControlbarSyncRaf = requestAnimationFrame(() => {
-        pipControlbarSyncRaf = null, void ((PictureInPictureControl_isPipBindingValid() || (pipNativeTriggerBtn && !pipNativeTriggerBtn.isConnected && (pipNativeTriggerBtn = null), 
-        PictureInPictureControl_tryBindPipButton(), PictureInPictureControl_isPipBindingValid())) && PictureInPictureControl_stopDocObserver());
-    }))));
+    })(mutations) || (PictureInPictureControl_startDocObserver(), void (PictureInPictureControl_isPipBindingValid() || null != pipControlbarSyncRaf || (pipControlbarSyncRaf = requestAnimationFrame(() => {
+        pipControlbarSyncRaf = null, PictureInPictureControl_syncControlbar();
+    })))));
 }
 
 function PictureInPictureControl_findNativePipButton() {
-    var btn, bar = document.getElementById("js-player-controlbar");
-    if (bar) for (btn of bar.querySelectorAll("button, [role='button']")) if ((btn.getAttribute("aria-label") || btn.title || "").trim().includes("画中画")) return btn;
+    var bar = document.getElementById("js-player-controlbar");
+    if (bar) {
+        var btn, currentButton = bar.querySelector(PIP_NATIVE_TRIGGER);
+        if (currentButton) return currentButton;
+        for (btn of bar.querySelectorAll("button, [role='button']")) if ((btn.getAttribute("aria-label") || btn.title || "").trim().includes("画中画")) return btn;
+    }
     return null;
 }
 
@@ -11441,16 +11447,16 @@ function PictureInPictureControl_tryBindPipButton() {
     var btn = PictureInPictureControl_findNativePipButton();
     (btn = btn || (() => {
         var tooltip;
-        for (tooltip of document.querySelectorAll(".mantine-Tooltip-tooltip")) if ("开启画中画" === (tooltip.textContent || "").trim() && tooltip.id) {
+        for (tooltip of document.querySelectorAll(PIP_NATIVE_TOOLTIP)) if ("开启画中画" === (tooltip.textContent || "").trim() && tooltip.id) {
             var btn = document.querySelector(`[aria-describedby="${tooltip.id}"]`);
             if (btn) return btn;
         }
         return null;
-    })()) && "1" !== btn.dataset.exPipBound && (btn.dataset.exPipBound = "1", (pipNativeTriggerBtn = btn).addEventListener("mouseenter", PictureInPictureControl_onPipBtnEnter), 
-    btn.addEventListener("mouseleave", PictureInPictureControl_scheduleHideMenu), 
+    })()) && ("1" === (pipNativeTriggerBtn = btn).dataset.exPipBound || (btn.dataset.exPipBound = "1", 
+    btn.addEventListener("mouseenter", PictureInPictureControl_onPipBtnEnter), btn.addEventListener("mouseleave", PictureInPictureControl_scheduleHideMenu), 
     btn.addEventListener("focus", PictureInPictureControl_onPipBtnEnter), btn.addEventListener("blur", PictureInPictureControl_scheduleHideMenu), 
     PictureInPictureControl_suppressNativeTooltip(btn), PictureInPictureControl_stopDocObserver(), 
-    PictureInPictureControl_showMenuIfAnchorHovered());
+    PictureInPictureControl_showMenuIfAnchorHovered()));
 }
 
 function PictureInPictureControl_showMenuIfAnchorHovered() {
@@ -11488,7 +11494,7 @@ function PictureInPictureControl_ensureMenuPanel() {
     panel.addEventListener("mouseleave", PictureInPictureControl_scheduleHideMenu), 
     panel.querySelector('[data-ex-pip-mode="native"]').addEventListener("click", e => {
         e.preventDefault(), e.stopPropagation(), PictureInPictureControl_hideMenu(), 
-        void ((e = pipNativeTriggerBtn || PictureInPictureControl_findNativePipButton()) ? e.click() : (e = document.getElementById("__video2") || document.querySelector(".layout-Player-videoEntity video")) && "function" == typeof e.requestPictureInPicture ? e.requestPictureInPicture().catch(() => {
+        void ((e = PictureInPictureControl_isPipBindingValid() ? pipNativeTriggerBtn : PictureInPictureControl_findNativePipButton()) ? e.click() : (e = PictureInPictureControl_getSourceVideo()) && "function" == typeof e.requestPictureInPicture ? e.requestPictureInPicture().catch(() => {
             showMessage("【画中画】无法开启原版画中画", "error");
         }) : showMessage("【画中画】未找到原版画中画按钮", "error"));
     }), panel.querySelector('[data-ex-pip-mode="enhanced"]').addEventListener("click", e => {
@@ -11552,26 +11558,41 @@ function PictureInPictureControl_suppressNativeTooltip(btn) {
             if (btn && "开启画中画" === (btn.textContent || "").trim()) return PictureInPictureControl_suppressPipTooltipElement(btn);
         }
     }
-    document.querySelectorAll(".mantine-Tooltip-tooltip").forEach(el => {
+    document.querySelectorAll(PIP_NATIVE_TOOLTIP).forEach(el => {
         "开启画中画" === (el.textContent || "").trim() && PictureInPictureControl_suppressPipTooltipElement(el);
     });
 }
 
-function PictureInPictureControl_launchEnhanced() {
-    if (document.getElementById("__video2")) if (window.documentPictureInPicture) {
-        var saved = localStorage.getItem("ExSave_PipSet");
-        if (saved) try {
-            var obj = JSON.parse(saved);
-            Object.assign(pipConfig, obj);
-        } catch (e) {}
-        (async () => {
-            let video = document.getElementById("__video2"), pipWindow = (PictureInPictureControl_closePipWebSocket(), 
-            void pipWsPacketDedup.clear(), window.__pip_track_state__ = [], await documentPictureInPicture.requestWindow({
-                width: 670,
-                height: 380,
-                disallowReturnToOpener: !0,
-                preferInitialWindowPlacement: !0
-            })), pipVideo = (pipWindow.document.body.innerHTML = `
+function PictureInPictureControl_getSourceVideo() {
+    return document.querySelector("#js-player-video-case video") || document.querySelector(".layout-Player-videoEntity video") || document.getElementById("__video2");
+}
+
+async function PictureInPictureControl_launchEnhanced() {
+    if (!pipLaunchPending) {
+        var existing = window.__pip_window__;
+        if (existing && !existing.closed) existing.focus(), void 0; else {
+            existing = PictureInPictureControl_getSourceVideo();
+            if ("function" != typeof existing?.captureStream) showMessage("【画中画增强】当前直播间不支持画中画增强功能", "error"), 
+            void 0; else {
+                var api = unsafeWindow?.documentPictureInPicture ?? window.documentPictureInPicture;
+                if ("function" != typeof api?.requestWindow) showMessage("【画中画增强】当前浏览器不支持画中画增强功能，建议使用 Chrome 116+ 或 Edge 116+", "error"), 
+                void 0; else {
+                    pipLaunchPending = !0;
+                    try {
+                        Object.assign(pipConfig, JSON.parse(localStorage.getItem("ExSave_PipSet")));
+                    } catch (error) {
+                        console.warn("[FKdouyu] 无法读取画中画设置", error);
+                    }
+                    try {
+                        await (async (video, api) => {
+                            PictureInPictureControl_closePipWebSocket(), void pipWsPacketDedup.clear(), 
+                            window.__pip_track_state__ = [];
+                            let pipWindow = await api.requestWindow({
+                                width: 670,
+                                height: 380,
+                                disallowReturnToOpener: !0,
+                                preferInitialWindowPlacement: !0
+                            }), pipVideo = ((window.__pip_window__ = pipWindow).document.body.innerHTML = `
         <style>
             html,body{margin:0;width:100%;height:100%;overflow:hidden;background:black;font-family: sans-serif;}
             #wrap{position:relative;width:100%;height:100%;display:flex;flex-direction:column;}
@@ -11828,61 +11849,73 @@ function PictureInPictureControl_launchEnhanced() {
                 <button id="pip-submit-btn" type="button"></button>
             </div>
         </div>
-    `, (window.__pip_window__ = pipWindow).__pip_source_video__ = video, pipWindow.document.getElementById("pip-video")), danmakuLayer = pipWindow.document.getElementById("danmaku"), mainView = pipWindow.document.getElementById("main-view"), inputPanel = pipWindow.document.getElementById("input-panel"), setBtn = pipWindow.document.getElementById("pip-set"), sendBtn = pipWindow.document.getElementById("pip-send"), dmToggleBtn = pipWindow.document.getElementById("pip-danmaku-toggle"), reloadBtn = pipWindow.document.getElementById("pip-reload"), backOpenerBtn = pipWindow.document.getElementById("pip-back-opener"), toast = pipWindow.document.getElementById("pip-toast");
-            PictureInPictureControl_applyDanmakuStyle(pipWindow), (pipWindow => {
-                var doc = pipWindow.document, inputField = doc.getElementById("pip-input-field"), submitBtn = doc.getElementById("pip-submit-btn"), inputField = (inputField && inputField.setAttribute("placeholder", "发条弹幕吧..."), 
-                submitBtn && (submitBtn.textContent = "发送"), doc.getElementById("pip-reload")), submitBtn = (inputField && (inputField.title = "刷新画面（恢复卡屏）"), 
-                doc.getElementById("pip-back-opener"));
-                submitBtn && (submitBtn.textContent = "回到网页", submitBtn.title = "退出画中画并返回直播页"), 
-                PictureInPictureControl_updateDanmakuToggleBtn(pipWindow);
-            })(pipWindow), PictureInPictureControl_toggleSourcePagePower(!1), PictureInPictureControl_toggleMainVideoVisibility(!0), 
-            !0 === pipConfig.lowPowerMode && PictureInPictureControl_toggleSourcePagePower(!0), 
-            pipVideo.srcObject = video.captureStream(), await pipVideo.play().catch(() => {}), 
-            dmToggleBtn && dmToggleBtn.addEventListener("click", e => {
-                e.stopPropagation(), pipConfig.danmakuVisible = !1 === pipConfig.danmakuVisible, 
-                localStorage.setItem("ExSave_PipSet", JSON.stringify(pipConfig)), 
-                PictureInPictureControl_applyDanmakuStyle(pipWindow), PictureInPictureControl_updateDanmakuToggleBtn(pipWindow);
-            }), reloadBtn && reloadBtn.addEventListener("click", async e => {
-                e.stopPropagation();
-                e = await PictureInPictureControl_reloadPipVideo(pipWindow, pipVideo);
-                toast.innerText = e ? "画面已刷新" : "刷新失败，请检查主页视频", toast.classList.add("show"), 
-                clearTimeout(toast._timer), toast._timer = setTimeout(() => toast.classList.remove("show"), 2e3);
-            }), backOpenerBtn && backOpenerBtn.addEventListener("click", e => {
-                e.stopPropagation(), PictureInPictureControl_returnToOpener(pipWindow);
-            }), setBtn.addEventListener("click", e => {
-                e.stopPropagation(), PictureInPictureControl_returnToOpener(pipWindow, !1);
-                {
-                    let panel = document.getElementById("pip-setting-panel"), defaultConfigs = {
-                        fontSize: 18,
-                        speed: 2.5,
-                        area: "full",
-                        trackHeight: 28,
-                        mergeMode: "combo",
-                        lowPowerMode: !1,
-                        filterRobotDanmaku: !0,
-                        opacity: 1,
-                        danmakuVisible: !0
-                    }, save = () => {
-                        localStorage.setItem("ExSave_PipSet", JSON.stringify(pipConfig));
-                    }, refreshPanelUI = () => {
-                        document.getElementById("pip-area").value = pipConfig.area, 
-                        document.getElementById("pip-mergemode").value = pipConfig.mergeMode || "combo", 
-                        document.getElementById("pip-lowpowermode").value = !0 === pipConfig.lowPowerMode ? "on" : "off", 
-                        document.getElementById("pip-filterrobot").value = !1 !== pipConfig.filterRobotDanmaku ? "on" : "off", 
-                        document.getElementById("pip-tabswitch").value = isTabSwitchEnabled() ? "on" : "off", 
-                        document.getElementById("pip-fontsize").value = pipConfig.fontSize, 
-                        document.getElementById("pip-fontsize-value").innerText = pipConfig.fontSize, 
-                        document.getElementById("pip-trackheight").value = pipConfig.trackHeight || 28, 
-                        document.getElementById("pip-trackheight-value").innerText = pipConfig.trackHeight || 28, 
-                        document.getElementById("pip-speed").value = pipConfig.speed, 
-                        document.getElementById("pip-speed-value").innerText = pipConfig.speed;
-                        var opacityPct = Math.round(100 * (null != pipConfig.opacity ? pipConfig.opacity : 1));
-                        document.getElementById("pip-opacity").value = opacityPct, 
-                        document.getElementById("pip-opacity-value").innerText = opacityPct + "%";
-                    };
-                    if (panel) panel.style.display = "block", refreshPanelUI(); else {
-                        (panel = document.createElement("div")).id = "pip-setting-panel", 
-                        panel.innerHTML = `
+    `, pipWindow.__pip_source_video__ = video, pipWindow.document.getElementById("pip-video")), danmakuLayer = pipWindow.document.getElementById("danmaku"), mainView = pipWindow.document.getElementById("main-view"), inputPanel = pipWindow.document.getElementById("input-panel"), setBtn = pipWindow.document.getElementById("pip-set"), sendBtn = pipWindow.document.getElementById("pip-send"), dmToggleBtn = pipWindow.document.getElementById("pip-danmaku-toggle"), reloadBtn = pipWindow.document.getElementById("pip-reload"), backOpenerBtn = pipWindow.document.getElementById("pip-back-opener"), toast = pipWindow.document.getElementById("pip-toast");
+                            PictureInPictureControl_applyDanmakuStyle(pipWindow), 
+                            (pipWindow => {
+                                var doc = pipWindow.document, inputField = doc.getElementById("pip-input-field"), submitBtn = doc.getElementById("pip-submit-btn"), inputField = (inputField && inputField.setAttribute("placeholder", "发条弹幕吧..."), 
+                                submitBtn && (submitBtn.textContent = "发送"), doc.getElementById("pip-reload")), submitBtn = (inputField && (inputField.title = "刷新画面（恢复卡屏）"), 
+                                doc.getElementById("pip-back-opener"));
+                                submitBtn && (submitBtn.textContent = "回到网页", submitBtn.title = "退出画中画并返回直播页"), 
+                                PictureInPictureControl_updateDanmakuToggleBtn(pipWindow);
+                            })(pipWindow), ((pipWindow, pipVideo) => {
+                                window.__pip_is_active__ = !0;
+                                let cleanup = () => PictureInPictureControl_cleanupEnhancedPip(pipWindow, pipVideo);
+                                pipWindow.addEventListener("pagehide", cleanup, {
+                                    once: !0
+                                }), pipCleanupTimer = setInterval(() => {
+                                    pipWindow.closed && cleanup();
+                                }, 2e3);
+                            })(pipWindow, pipVideo), pipVideo.srcObject = video.captureStream(), 
+                            PictureInPictureControl_dimSourceVideo(video), !0 === pipConfig.lowPowerMode && PictureInPictureControl_toggleSourcePagePower(!0), 
+                            pipVideo.play().catch(error => {
+                                window.__pip_window__ === pipWindow && "AbortError" !== error.name && console.warn("[FKdouyu] 画中画视频播放失败", error);
+                            }), dmToggleBtn && dmToggleBtn.addEventListener("click", e => {
+                                e.stopPropagation(), pipConfig.danmakuVisible = !1 === pipConfig.danmakuVisible, 
+                                localStorage.setItem("ExSave_PipSet", JSON.stringify(pipConfig)), 
+                                PictureInPictureControl_applyDanmakuStyle(pipWindow), 
+                                PictureInPictureControl_updateDanmakuToggleBtn(pipWindow);
+                            }), reloadBtn && reloadBtn.addEventListener("click", async e => {
+                                e.stopPropagation();
+                                e = await PictureInPictureControl_reloadPipVideo(pipWindow, pipVideo);
+                                toast.innerText = e ? "画面已刷新" : "刷新失败，请检查主页视频", 
+                                toast.classList.add("show"), clearTimeout(toast._timer), 
+                                toast._timer = setTimeout(() => toast.classList.remove("show"), 2e3);
+                            }), backOpenerBtn && backOpenerBtn.addEventListener("click", e => {
+                                e.stopPropagation(), PictureInPictureControl_returnToOpener(pipWindow);
+                            }), setBtn.addEventListener("click", e => {
+                                e.stopPropagation(), PictureInPictureControl_returnToOpener(pipWindow, !1);
+                                {
+                                    let panel = document.getElementById("pip-setting-panel"), defaultConfigs = {
+                                        fontSize: 18,
+                                        speed: 2.5,
+                                        area: "full",
+                                        trackHeight: 28,
+                                        mergeMode: "combo",
+                                        lowPowerMode: !1,
+                                        filterRobotDanmaku: !0,
+                                        opacity: 1,
+                                        danmakuVisible: !0
+                                    }, save = () => {
+                                        localStorage.setItem("ExSave_PipSet", JSON.stringify(pipConfig));
+                                    }, refreshPanelUI = () => {
+                                        document.getElementById("pip-area").value = pipConfig.area, 
+                                        document.getElementById("pip-mergemode").value = pipConfig.mergeMode || "combo", 
+                                        document.getElementById("pip-lowpowermode").value = !0 === pipConfig.lowPowerMode ? "on" : "off", 
+                                        document.getElementById("pip-filterrobot").value = !1 !== pipConfig.filterRobotDanmaku ? "on" : "off", 
+                                        document.getElementById("pip-tabswitch").value = isTabSwitchEnabled() ? "on" : "off", 
+                                        document.getElementById("pip-fontsize").value = pipConfig.fontSize, 
+                                        document.getElementById("pip-fontsize-value").innerText = pipConfig.fontSize, 
+                                        document.getElementById("pip-trackheight").value = pipConfig.trackHeight || 28, 
+                                        document.getElementById("pip-trackheight-value").innerText = pipConfig.trackHeight || 28, 
+                                        document.getElementById("pip-speed").value = pipConfig.speed, 
+                                        document.getElementById("pip-speed-value").innerText = pipConfig.speed;
+                                        var opacityPct = Math.round(100 * (null != pipConfig.opacity ? pipConfig.opacity : 1));
+                                        document.getElementById("pip-opacity").value = opacityPct, 
+                                        document.getElementById("pip-opacity-value").innerText = opacityPct + "%";
+                                    };
+                                    if (panel) panel.style.display = "block", refreshPanelUI(); else {
+                                        (panel = document.createElement("div")).id = "pip-setting-panel", 
+                                        panel.innerHTML = `
         <div class="pip-setting-header">
             <div class="pip-setting-title">画中画弹幕设置</div>
             <div class="pip-setting-header-actions">
@@ -11970,7 +12003,7 @@ function PictureInPictureControl_launchEnhanced() {
         </div>
 
     `, document.getElementById("pip-setting-style") || ((e = document.createElement("style")).id = "pip-setting-style", 
-                        e.innerHTML = `
+                                        e.innerHTML = `
             #pip-setting-panel {
                 position: fixed;
                 width: 440px;
@@ -12135,201 +12168,215 @@ function PictureInPictureControl_launchEnhanced() {
             }
 
         `, document.head.appendChild(e)), document.body.appendChild(panel);
-                        var e = Math.max(8, (window.innerWidth - panel.offsetWidth) / 2), top = Math.max(8, (window.innerHeight - panel.offsetHeight) / 2);
-                        panel.style.left = e + "px", panel.style.top = top + "px", 
-                        (panel => {
-                            var header = panel.querySelector(".pip-setting-header");
-                            if (header) {
-                                let dragging = !1, startX = 0, startY = 0, startLeft = 0, startTop = 0, onMouseMove = e => {
-                                    var dx;
-                                    dragging && (dx = e.clientX - startX, e = e.clientY - startY, 
-                                    panel.style.left = Math.max(0, startLeft + dx) + "px", 
-                                    panel.style.top = Math.max(0, startTop + e) + "px");
-                                }, onMouseUp = () => {
-                                    dragging = !1, document.removeEventListener("mousemove", onMouseMove), 
-                                    document.removeEventListener("mouseup", onMouseUp);
-                                };
-                                header.addEventListener("mousedown", e => {
-                                    var rect;
-                                    0 !== e.button || e.target.closest(".pip-setting-dismiss, .pip-setting-reset") || (dragging = !0, 
-                                    rect = panel.getBoundingClientRect(), panel.style.left = rect.left + "px", 
-                                    panel.style.top = rect.top + "px", startX = e.clientX, 
-                                    startY = e.clientY, startLeft = rect.left, startTop = rect.top, 
-                                    document.addEventListener("mousemove", onMouseMove), 
-                                    document.addEventListener("mouseup", onMouseUp), 
-                                    e.preventDefault());
-                                });
-                            }
-                        })(panel);
-                        let font = document.getElementById("pip-fontsize"), track = document.getElementById("pip-trackheight"), speed = document.getElementById("pip-speed"), area = document.getElementById("pip-area"), merge = document.getElementById("pip-mergemode"), lowPower = document.getElementById("pip-lowpowermode"), filterRobot = document.getElementById("pip-filterrobot"), tabSwitch = document.getElementById("pip-tabswitch"), opacity = document.getElementById("pip-opacity");
-                        area.value = pipConfig.area, merge.value = pipConfig.mergeMode || "combo", 
-                        lowPower.value = !0 === pipConfig.lowPowerMode ? "on" : "off", 
-                        filterRobot.value = !1 !== pipConfig.filterRobotDanmaku ? "on" : "off", 
-                        tabSwitch.value = isTabSwitchEnabled() ? "on" : "off", font.addEventListener("input", () => {
-                            pipConfig.fontSize = parseInt(font.value), document.getElementById("pip-fontsize-value").innerText = pipConfig.fontSize, 
-                            save();
-                        }), track.addEventListener("input", () => {
-                            pipConfig.trackHeight = parseInt(track.value), document.getElementById("pip-trackheight-value").innerText = pipConfig.trackHeight, 
-                            save();
-                        }), speed.addEventListener("input", () => {
-                            pipConfig.speed = parseFloat(speed.value), document.getElementById("pip-speed-value").innerText = pipConfig.speed, 
-                            save();
-                        }), opacity.addEventListener("input", () => {
-                            pipConfig.opacity = parseInt(opacity.value, 10) / 100, 
-                            document.getElementById("pip-opacity-value").innerText = opacity.value + "%", 
-                            save(), window.__pip_is_active__ && PictureInPictureControl_applyDanmakuStyle();
-                        }), area.addEventListener("change", () => {
-                            pipConfig.area = area.value, save();
-                        }), merge.addEventListener("change", () => {
-                            pipConfig.mergeMode = merge.value, save();
-                        }), filterRobot.addEventListener("change", () => {
-                            pipConfig.filterRobotDanmaku = "on" === filterRobot.value, 
-                            save();
-                        }), lowPower.addEventListener("change", () => {
-                            pipConfig.lowPowerMode = "on" === lowPower.value, save(), 
-                            window.__pip_is_active__ && PictureInPictureControl_toggleSourcePagePower(pipConfig.lowPowerMode);
-                        }), tabSwitch.addEventListener("change", () => {
-                            var pipWin, pipVideo, sourceVideo, enabled = "on" === tabSwitch.value;
-                            setTabSwitchEnabled(enabled), enabled ? enableTabSwitch() : showMessage("已关闭页签防冻结，请刷新页面后完全生效", "info"), 
-                            window.__pip_is_active__ && (pipVideo = (pipWin = window.__pip_window__)?.document.getElementById("pip-video"), 
-                            sourceVideo = pipWin?.__pip_source_video__, enabled ? PictureInPictureControl_startTabAntiFreeze(sourceVideo, pipWin, pipVideo) : PictureInPictureControl_stopTabAntiFreeze());
-                        }), panel.querySelector(".pip-setting-reset").addEventListener("click", () => {
-                            confirm("确定要将画中画设置恢复为默认配置吗？") && (Object.assign(pipConfig, defaultConfigs), 
-                            save(), refreshPanelUI(), window.__pip_is_active__) && (PictureInPictureControl_toggleSourcePagePower(pipConfig.lowPowerMode), 
-                            PictureInPictureControl_applyDanmakuStyle(), PictureInPictureControl_updateDanmakuToggleBtn());
-                        }), panel.querySelector(".pip-setting-dismiss").addEventListener("click", () => {
-                            panel.style.display = "none";
-                        });
-                    }
-                }
-                toast.innerText = "已在斗鱼直播页面打开设置面板", toast.classList.add("show"), 
-                clearTimeout(toast._timer), toast._timer = setTimeout(() => toast.classList.remove("show"), 5e3);
-            }), sendBtn.addEventListener("click", e => {
-                e.stopPropagation(), inputPanel.classList.contains("active") ? inputPanel.classList.remove("active") : PictureInPictureControl_openPipInputPanel(pipWindow);
-            });
-            var onPipKeydown = e => {
-                var inputField;
-                "Enter" !== e.key || (inputField = pipWindow.document.getElementById("pip-input-field"), 
-                pipWindow.document.activeElement === inputField) || (e.preventDefault(), 
-                PictureInPictureControl_openPipInputPanel(pipWindow));
-            };
-            pipWindow.document.addEventListener("keydown", onPipKeydown), pipWindow.__pip_keydown_handler__ = onPipKeydown, 
-            mainView.addEventListener("click", () => {
-                inputPanel.classList.contains("active") && inputPanel.classList.remove("active");
-            }), ((pipWindow, danmakuLayer) => {
-                let inputField = pipWindow.document.getElementById("pip-input-field"), submitBtn = pipWindow.document.getElementById("pip-submit-btn"), panel = pipWindow.document.getElementById("input-panel");
-                async function doSubmit() {
-                    var content = inputField.value.trim();
-                    if (content) {
-                        inputField.value = "", panel.classList.remove("active");
-                        let toast = pipWindow.document.getElementById("pip-toast");
-                        toast.innerText = "发送成功", toast.classList.add("show"), clearTimeout(toast._timer), 
-                        toast._timer = setTimeout(() => toast.classList.remove("show"), 2e3), 
-                        PictureInPictureControl_renderDanmaku({
-                            text: content,
-                            color: 0
-                        }, pipWindow, danmakuLayer, !0);
-                        try {
-                            var text = content, textarea = document.querySelector("div.ChatSend-txt"), button = document.querySelector(".ChatSend-button");
-                            textarea.innerText = text, button.click(), await !0;
-                        } catch (err) {
-                            console.error("弹幕发送接口调用失败:", err);
-                        }
-                    }
-                }
-                inputField.addEventListener("keydown", e => {
-                    "Enter" === e.key && doSubmit();
-                }), submitBtn.addEventListener("click", () => {
-                    doSubmit();
-                });
-            })(pipWindow, danmakuLayer), ((video, pipVideo) => {
-                function syncVideo() {
-                    video.paused ? pipVideo.pause() : pipVideo.play().catch(() => {});
-                }
-                video.addEventListener("play", syncVideo), video.addEventListener("pause", syncVideo);
-            })(video, pipVideo), PictureInPictureControl_startTabAntiFreeze(video, pipWindow, pipVideo), 
-            comboCleanerTimer && clearInterval(comboCleanerTimer), comboCleanerTimer = setInterval(() => {
-                let now = Date.now();
-                for (var [ key, info ] of comboMap.entries()) info.timestamps.filter(t => now - t <= 8e3).length < 2 && comboMap.delete(key);
-                PictureInPictureControl_refreshComboDisplay();
-            }, 1e3), pip_ws_instance = new Ex_WebSocket_UnLogin(rid, ret => {
-                window.__pip_is_active__ && ((ret => {
-                    var now = Date.now(), last = pipWsPacketDedup.get(ret);
-                    if (null != last && now - last < PIP_WS_DEDUP_MS) return 1;
-                    if (pipWsPacketDedup.set(ret, now), pipWsPacketDedup.size > PIP_WS_DEDUP_MAX) for (var [ key, ts ] of pipWsPacketDedup) now - ts > PIP_WS_DEDUP_MS && pipWsPacketDedup.delete(key);
-                })(ret) || ((msg, pipWindow, danmakuLayer) => {
-                    if (msg && msg.text && !1 !== pipConfig.danmakuVisible && (!my_uid || msg.uid !== my_uid)) {
-                        var currentMode = pipConfig.mergeMode || "combo";
-                        if ("all" === currentMode) PictureInPictureControl_renderDanmaku(msg, pipWindow, danmakuLayer); else {
-                            let now = Date.now(), recentFrequency, matchedKey = (text => {
-                                if (!comboMap.has(text)) {
-                                    var getCleanKey = str => str.replace(/\s+/g, "").split("").filter((v, i, a) => a.indexOf(v) === i).join(""), currentClean = getCleanKey(text);
-                                    if (currentClean) for (var existingKey of comboMap.keys()) {
-                                        if (currentClean === getCleanKey(existingKey) && Math.abs(text.length - existingKey.length) <= 6) return existingKey;
-                                        if ((text.includes(existingKey) || existingKey.includes(text)) && Math.abs(text.length - existingKey.length) <= 4) return existingKey;
+                                        var e = Math.max(8, (window.innerWidth - panel.offsetWidth) / 2), top = Math.max(8, (window.innerHeight - panel.offsetHeight) / 2);
+                                        panel.style.left = e + "px", panel.style.top = top + "px", 
+                                        (panel => {
+                                            var header = panel.querySelector(".pip-setting-header");
+                                            if (header) {
+                                                let dragging = !1, startX = 0, startY = 0, startLeft = 0, startTop = 0, onMouseMove = e => {
+                                                    var dx;
+                                                    dragging && (dx = e.clientX - startX, 
+                                                    e = e.clientY - startY, panel.style.left = Math.max(0, startLeft + dx) + "px", 
+                                                    panel.style.top = Math.max(0, startTop + e) + "px");
+                                                }, onMouseUp = () => {
+                                                    dragging = !1, document.removeEventListener("mousemove", onMouseMove), 
+                                                    document.removeEventListener("mouseup", onMouseUp);
+                                                };
+                                                header.addEventListener("mousedown", e => {
+                                                    var rect;
+                                                    0 !== e.button || e.target.closest(".pip-setting-dismiss, .pip-setting-reset") || (dragging = !0, 
+                                                    rect = panel.getBoundingClientRect(), 
+                                                    panel.style.left = rect.left + "px", 
+                                                    panel.style.top = rect.top + "px", 
+                                                    startX = e.clientX, startY = e.clientY, 
+                                                    startLeft = rect.left, startTop = rect.top, 
+                                                    document.addEventListener("mousemove", onMouseMove), 
+                                                    document.addEventListener("mouseup", onMouseUp), 
+                                                    e.preventDefault());
+                                                });
+                                            }
+                                        })(panel);
+                                        let font = document.getElementById("pip-fontsize"), track = document.getElementById("pip-trackheight"), speed = document.getElementById("pip-speed"), area = document.getElementById("pip-area"), merge = document.getElementById("pip-mergemode"), lowPower = document.getElementById("pip-lowpowermode"), filterRobot = document.getElementById("pip-filterrobot"), tabSwitch = document.getElementById("pip-tabswitch"), opacity = document.getElementById("pip-opacity");
+                                        area.value = pipConfig.area, merge.value = pipConfig.mergeMode || "combo", 
+                                        lowPower.value = !0 === pipConfig.lowPowerMode ? "on" : "off", 
+                                        filterRobot.value = !1 !== pipConfig.filterRobotDanmaku ? "on" : "off", 
+                                        tabSwitch.value = isTabSwitchEnabled() ? "on" : "off", 
+                                        font.addEventListener("input", () => {
+                                            pipConfig.fontSize = parseInt(font.value), 
+                                            document.getElementById("pip-fontsize-value").innerText = pipConfig.fontSize, 
+                                            save();
+                                        }), track.addEventListener("input", () => {
+                                            pipConfig.trackHeight = parseInt(track.value), 
+                                            document.getElementById("pip-trackheight-value").innerText = pipConfig.trackHeight, 
+                                            save();
+                                        }), speed.addEventListener("input", () => {
+                                            pipConfig.speed = parseFloat(speed.value), 
+                                            document.getElementById("pip-speed-value").innerText = pipConfig.speed, 
+                                            save();
+                                        }), opacity.addEventListener("input", () => {
+                                            pipConfig.opacity = parseInt(opacity.value, 10) / 100, 
+                                            document.getElementById("pip-opacity-value").innerText = opacity.value + "%", 
+                                            save(), window.__pip_is_active__ && PictureInPictureControl_applyDanmakuStyle();
+                                        }), area.addEventListener("change", () => {
+                                            pipConfig.area = area.value, save();
+                                        }), merge.addEventListener("change", () => {
+                                            pipConfig.mergeMode = merge.value, save();
+                                        }), filterRobot.addEventListener("change", () => {
+                                            pipConfig.filterRobotDanmaku = "on" === filterRobot.value, 
+                                            save();
+                                        }), lowPower.addEventListener("change", () => {
+                                            pipConfig.lowPowerMode = "on" === lowPower.value, 
+                                            save(), window.__pip_is_active__ && PictureInPictureControl_toggleSourcePagePower(pipConfig.lowPowerMode);
+                                        }), tabSwitch.addEventListener("change", () => {
+                                            var pipWin, pipVideo, sourceVideo, enabled = "on" === tabSwitch.value;
+                                            setTabSwitchEnabled(enabled), enabled ? enableTabSwitch() : showMessage("已关闭页签防冻结，请刷新页面后完全生效", "info"), 
+                                            window.__pip_is_active__ && (pipVideo = (pipWin = window.__pip_window__)?.document.getElementById("pip-video"), 
+                                            sourceVideo = pipWin?.__pip_source_video__, 
+                                            enabled ? PictureInPictureControl_startTabAntiFreeze(sourceVideo, pipWin, pipVideo) : PictureInPictureControl_stopTabAntiFreeze());
+                                        }), panel.querySelector(".pip-setting-reset").addEventListener("click", () => {
+                                            confirm("确定要将画中画设置恢复为默认配置吗？") && (Object.assign(pipConfig, defaultConfigs), 
+                                            save(), refreshPanelUI(), window.__pip_is_active__) && (PictureInPictureControl_toggleSourcePagePower(pipConfig.lowPowerMode), 
+                                            PictureInPictureControl_applyDanmakuStyle(), 
+                                            PictureInPictureControl_updateDanmakuToggleBtn());
+                                        }), panel.querySelector(".pip-setting-dismiss").addEventListener("click", () => {
+                                            panel.style.display = "none";
+                                        });
                                     }
                                 }
-                                return text;
-                            })(msg.text), info = (comboMap.has(matchedKey) || comboMap.set(matchedKey, {
-                                timestamps: [],
-                                dom: null,
-                                displayCount: 0
-                            }), comboMap.get(matchedKey));
-                            info.timestamps.push(now), "single" === currentMode ? 1 < info.timestamps.filter(t => now - t <= 4e3).length || PictureInPictureControl_renderDanmaku(msg, pipWindow, danmakuLayer) : (info.timestamps = info.timestamps.filter(t => now - t <= 8e3), 
-                            1 === (recentFrequency = info.timestamps.length) ? (info.displayCount = 0, 
-                            PictureInPictureControl_renderDanmaku(msg, pipWindow, danmakuLayer)) : info.displayCount = recentFrequency, 
-                            PictureInPictureControl_refreshComboDisplay(pipWindow));
-                        }
+                                toast.innerText = "已在斗鱼直播页面打开设置面板", toast.classList.add("show"), 
+                                clearTimeout(toast._timer), toast._timer = setTimeout(() => toast.classList.remove("show"), 5e3);
+                            }), sendBtn.addEventListener("click", e => {
+                                e.stopPropagation(), inputPanel.classList.contains("active") ? inputPanel.classList.remove("active") : PictureInPictureControl_openPipInputPanel(pipWindow);
+                            });
+                            pipWindow.document.addEventListener("keydown", e => {
+                                var inputField;
+                                "Enter" !== e.key || (inputField = pipWindow.document.getElementById("pip-input-field"), 
+                                pipWindow.document.activeElement === inputField) || (e.preventDefault(), 
+                                PictureInPictureControl_openPipInputPanel(pipWindow));
+                            }), mainView.addEventListener("click", () => {
+                                inputPanel.classList.contains("active") && inputPanel.classList.remove("active");
+                            }), ((pipWindow, danmakuLayer) => {
+                                let inputField = pipWindow.document.getElementById("pip-input-field"), submitBtn = pipWindow.document.getElementById("pip-submit-btn"), panel = pipWindow.document.getElementById("input-panel");
+                                async function doSubmit() {
+                                    var content = inputField.value.trim();
+                                    if (content) {
+                                        inputField.value = "", panel.classList.remove("active");
+                                        let toast = pipWindow.document.getElementById("pip-toast");
+                                        toast.innerText = "发送成功", toast.classList.add("show"), 
+                                        clearTimeout(toast._timer), toast._timer = setTimeout(() => toast.classList.remove("show"), 2e3), 
+                                        PictureInPictureControl_renderDanmaku({
+                                            text: content,
+                                            color: 0
+                                        }, pipWindow, danmakuLayer, !0);
+                                        try {
+                                            var text = content, textarea = document.querySelector("div.ChatSend-txt"), button = document.querySelector(".ChatSend-button");
+                                            textarea.innerText = text, button.click(), 
+                                            await !0;
+                                        } catch (err) {
+                                            console.error("弹幕发送接口调用失败:", err);
+                                        }
+                                    }
+                                }
+                                inputField.addEventListener("keydown", e => {
+                                    "Enter" === e.key && doSubmit();
+                                }), submitBtn.addEventListener("click", () => {
+                                    doSubmit();
+                                });
+                            })(pipWindow, danmakuLayer), PictureInPictureControl_bindVideoSync(video, pipVideo), 
+                            PictureInPictureControl_startTabAntiFreeze(video, pipWindow, pipVideo), 
+                            comboCleanerTimer && clearInterval(comboCleanerTimer), 
+                            comboCleanerTimer = setInterval(() => {
+                                let now = Date.now();
+                                for (var [ key, info ] of comboMap.entries()) info.timestamps.filter(t => now - t <= 8e3).length < 2 && comboMap.delete(key);
+                                PictureInPictureControl_refreshComboDisplay();
+                            }, 1e3), pip_ws_instance = new Ex_WebSocket_UnLogin(rid, ret => {
+                                window.__pip_is_active__ && ((ret => {
+                                    var now = Date.now(), last = pipWsPacketDedup.get(ret);
+                                    if (null != last && now - last < PIP_WS_DEDUP_MS) return 1;
+                                    if (pipWsPacketDedup.set(ret, now), pipWsPacketDedup.size > PIP_WS_DEDUP_MAX) for (var [ key, ts ] of pipWsPacketDedup) now - ts > PIP_WS_DEDUP_MS && pipWsPacketDedup.delete(key);
+                                })(ret) || ((msg, pipWindow, danmakuLayer) => {
+                                    if (msg && msg.text && !1 !== pipConfig.danmakuVisible && (!my_uid || msg.uid !== my_uid)) {
+                                        var currentMode = pipConfig.mergeMode || "combo";
+                                        if ("all" === currentMode) PictureInPictureControl_renderDanmaku(msg, pipWindow, danmakuLayer); else {
+                                            let now = Date.now(), recentFrequency, matchedKey = (text => {
+                                                if (!comboMap.has(text)) {
+                                                    var getCleanKey = str => str.replace(/\s+/g, "").split("").filter((v, i, a) => a.indexOf(v) === i).join(""), currentClean = getCleanKey(text);
+                                                    if (currentClean) for (var existingKey of comboMap.keys()) {
+                                                        if (currentClean === getCleanKey(existingKey) && Math.abs(text.length - existingKey.length) <= 6) return existingKey;
+                                                        if ((text.includes(existingKey) || existingKey.includes(text)) && Math.abs(text.length - existingKey.length) <= 4) return existingKey;
+                                                    }
+                                                }
+                                                return text;
+                                            })(msg.text), info = (comboMap.has(matchedKey) || comboMap.set(matchedKey, {
+                                                timestamps: [],
+                                                dom: null,
+                                                displayCount: 0
+                                            }), comboMap.get(matchedKey));
+                                            info.timestamps.push(now), "single" === currentMode ? 1 < info.timestamps.filter(t => now - t <= 4e3).length || PictureInPictureControl_renderDanmaku(msg, pipWindow, danmakuLayer) : (info.timestamps = info.timestamps.filter(t => now - t <= 8e3), 
+                                            1 === (recentFrequency = info.timestamps.length) ? (info.displayCount = 0, 
+                                            PictureInPictureControl_renderDanmaku(msg, pipWindow, danmakuLayer)) : info.displayCount = recentFrequency, 
+                                            PictureInPictureControl_refreshComboDisplay(pipWindow));
+                                        }
+                                    }
+                                })((ret => {
+                                    if (!ret || !ret.startsWith("type@=chatmsg/")) return null;
+                                    var obj = {}, parts = ret.split("/");
+                                    for (let i = 0; i < parts.length; i++) {
+                                        var p = parts[i], idx = p.indexOf("@=");
+                                        -1 === idx || (obj[p.substring(0, idx)] = p.substring(idx + 2));
+                                    }
+                                    var msgId, ret = obj.txt ? decodeURIComponent(obj.txt) : "";
+                                    return ret && (!1 === pipConfig.filterRobotDanmaku || obj.dms) ? (msgId = obj.hash || obj.cid || obj.dmid || "", 
+                                    {
+                                        text: ret,
+                                        color: obj.col ? parseInt(obj.col) : 0,
+                                        uid: obj.uid || "",
+                                        msgId: msgId,
+                                        dedupKey: msgId || obj.uid + "|" + ret
+                                    }) : null;
+                                })(ret), pipWindow, danmakuLayer));
+                            });
+                        })(existing, api);
+                    } catch (error) {
+                        var pipWindow = window.__pip_window__;
+                        pipWindow && PictureInPictureControl_cleanupEnhancedPip(pipWindow, pipWindow.document.getElementById("pip-video")), 
+                        console.warn("[FKdouyu] 无法开启增强版画中画", error), showMessage("【画中画增强】无法开启画中画，请检查直播是否正在播放", "error");
+                    } finally {
+                        pipLaunchPending = !1;
                     }
-                })((ret => {
-                    if (!ret || !ret.startsWith("type@=chatmsg/")) return null;
-                    var obj = {}, parts = ret.split("/");
-                    for (let i = 0; i < parts.length; i++) {
-                        var p = parts[i], idx = p.indexOf("@=");
-                        -1 === idx || (obj[p.substring(0, idx)] = p.substring(idx + 2));
-                    }
-                    var msgId, ret = obj.txt ? decodeURIComponent(obj.txt) : "";
-                    return ret && (!1 === pipConfig.filterRobotDanmaku || obj.dms) ? (msgId = obj.hash || obj.cid || obj.dmid || "", 
-                    {
-                        text: ret,
-                        color: obj.col ? parseInt(obj.col) : 0,
-                        uid: obj.uid || "",
-                        msgId: msgId,
-                        dedupKey: msgId || obj.uid + "|" + ret
-                    }) : null;
-                })(ret), pipWindow, danmakuLayer));
-            }), ((pipWindow, pipVideo) => {
-                window.__pip_is_active__ = !0;
-                let cleanup = () => PictureInPictureControl_cleanupEnhancedPip(pipWindow, pipVideo), timer = (pipWindow.addEventListener("pagehide", cleanup), 
-                setInterval(() => {
-                    pipWindow.closed && (clearInterval(timer), cleanup());
-                }, 2e3));
-            })((video, pipWindow), pipVideo);
-        })();
-    } else showMessage("【画中画增强】当前浏览器不支持画中画增强功能，建议使用 Chrome 116+ 或 Edge 116+", "error"), 
-    void 0; else showMessage("【画中画增强】当前直播间不支持画中画增强功能", "error"), void 0;
+                }
+            }
+        }
+    }
 }
 
-function PictureInPictureControl_toggleMainVideoVisibility(hide) {
-    var mainVideo = document.getElementById("__video2");
-    mainVideo && (hide ? (mainVideo.style.setProperty("opacity", "0.01", "important"), 
-    mainVideo.style.setProperty("pointer-events", "none", "important")) : (mainVideo.style.removeProperty("opacity"), 
-    mainVideo.style.removeProperty("pointer-events")));
+function PictureInPictureControl_overrideStyle(element, property, value) {
+    let previous = element.style.getPropertyValue(property), priority = element.style.getPropertyPriority(property);
+    return element.style.setProperty(property, value, "important"), () => element.style.setProperty(property, previous, priority);
+}
+
+function PictureInPictureControl_dimSourceVideo(video) {
+    pipRestoreSource?.();
+    let restoreOpacity = PictureInPictureControl_overrideStyle(video, "opacity", "0.01"), restoreEvents = PictureInPictureControl_overrideStyle(video, "pointer-events", "none");
+    pipRestoreSource = () => {
+        restoreOpacity(), restoreEvents();
+    };
 }
 
 function PictureInPictureControl_toggleSourcePagePower(enable) {
-    [ ".layout-Player-video", ".layout-Player-videoEntity", ".room-html5-player", ".DiamondsFansRankList", ".wm-view", ".wm-tabv2", ".comment-37342a", ".DanmuEffectDom", ".layout-Player-asideMainTop" ].forEach(selector => {
-        selector = document.querySelector(selector);
-        selector && (enable ? selector.style.setProperty("display", "none", "important") : selector.style.removeProperty("display"));
-    }), [ ".ChatSend-txt", ".ChatSend-button" ].forEach(selector => {
-        selector = document.querySelector(selector);
-        selector && (enable ? (selector.style.setProperty("opacity", "0.01", "important"), 
-        selector.style.setProperty("pointer-events", "none", "important")) : (selector.style.removeProperty("opacity"), 
-        selector.style.removeProperty("pointer-events")));
-    }), enable || [ ".layout-Player", ".Barrage-list" ].forEach(selector => {
-        selector = document.querySelector(selector);
-        selector && selector.style.removeProperty("display");
-    });
+    if (enable) {
+        if (!pipRestorePower) {
+            let restore = [];
+            var element, sourceVideo = window.__pip_window__?.__pip_source_video__;
+            for (element of document.querySelectorAll([ ".layout-Player-video", ".layout-Player-videoEntity", ".room-html5-player", ".DiamondsFansRankList", ".wm-view", ".wm-tabv2", ".comment-37342a", ".DanmuEffectDom", ".layout-Player-asideMainTop" ].join(","))) {
+                var property = element.contains(sourceVideo) ? "opacity" : "display";
+                restore.push(PictureInPictureControl_overrideStyle(element, property, "opacity" == property ? "0" : "none"));
+            }
+            for (let element of document.querySelectorAll(".ChatSend-txt, .ChatSend-button")) restore.push(PictureInPictureControl_overrideStyle(element, "opacity", "0.01")), 
+            restore.push(PictureInPictureControl_overrideStyle(element, "pointer-events", "none"));
+            pipRestorePower = () => restore.forEach(restoreStyle => restoreStyle());
+        }
+    } else pipRestorePower?.(), pipRestorePower = null;
 }
 
 function PictureInPictureControl_closePipWebSocket() {
@@ -12340,6 +12387,16 @@ function PictureInPictureControl_closePipWebSocket() {
             ws.close();
         } catch (e) {}
     }
+}
+
+function PictureInPictureControl_bindVideoSync(video, pipVideo) {
+    function syncVideo() {
+        video.paused ? pipVideo.pause() : pipVideo.play().catch(() => {});
+    }
+    pipStopVideoSync?.(), video.addEventListener("play", syncVideo), video.addEventListener("pause", syncVideo), 
+    pipStopVideoSync = () => {
+        video.removeEventListener("play", syncVideo), video.removeEventListener("pause", syncVideo);
+    };
 }
 
 let comboMap = new Map(), comboCleanerTimer = null, pipWsPacketDedup = new Map(), PIP_COMBO_MAX_VISIBLE = 2, PIP_COMBO_TEXT_MAX = 18, PIP_WS_DEDUP_MS = 3e3, PIP_WS_DEDUP_MAX = 800;
@@ -14314,7 +14371,9 @@ function initRouter(href) {
                     toolbarMenu = VideoToolbarMenu_getRoot()) : video && toolbarMenu?.parentElement !== video && video.prepend(toolbarMenu), 
                     liveVideoNode?.isConnected && (toolbarMenu && initializeOnce(initPkg_VideoTools_Filter), 
                     initializeOnce(initPkg_VideoTools_VideoRecall), initializeOnce(initPkg_VideoTools_VideoZoom), 
-                    initializeOnce(initPkg_PictureInPictureControl), liveVideoNode.videoWidth && document.getElementById("js-player-dialog") && initializeOnce(initPkg_VideoTools_Camera), 
+                    initializeOnce(initPkg_PictureInPictureControl), void (document.getElementById("js-player-controlbar") === pipObservedControlbar || (PictureInPictureControl_hideMenu(), 
+                    PictureInPictureControl_resetControlbarHook(), PictureInPictureControl_syncControlbar(), 
+                    PictureInPictureControl_startDocObserver())), liveVideoNode.videoWidth && document.getElementById("js-player-dialog") && initializeOnce(initPkg_VideoTools_Camera), 
                     (video = document.querySelector(".menu-da2a9e")) && video !== nativeMenu && (nativeMenu = video, 
                     runInitializers([ initPkg_VideoTools_VideoSpeed, initPkg_VideoTools_Cinema, Filter_mountNativeMenu, initPkg_VideoTools_MetaData ])), 
                     video = document.querySelector("#js-player-controlbar .left-d3671e, #js-player-controlbar .left-bfab3b")) && video !== syncHost && (syncHost = video, 

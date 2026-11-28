@@ -34,6 +34,7 @@ function initPkg_VideoTools() {
         initializeOnce(initPkg_VideoTools_VideoRecall);
         initializeOnce(initPkg_VideoTools_VideoZoom);
         initializeOnce(initPkg_PictureInPictureControl);
+        PictureInPictureControl_refreshControlbar();
         if (liveVideoNode.videoWidth && document.getElementById("js-player-dialog")) {
             initializeOnce(initPkg_VideoTools_Camera);
         }

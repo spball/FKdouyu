@@ -399,3 +399,168 @@ test("renewal distributes backpack gifts across valid rooms with mocked requests
     assert.deepEqual(writes, [["123", "4"], ["456", "4"]]);
     assert.equal(urls.filter(url => url.includes("backpack")).length, 1);
 });
+
+
+test("the current Douyu PiP icon offers both modes and rebinds after a controlbar rebuild", async t => {
+    const { window, document, tick } = environment(t, playerMarkup);
+    const nativeIcon = '<div class="icon-7e38e8"></div>';
+    document.querySelector(".right-17e251").insertAdjacentHTML("beforeend", nativeIcon);
+    window.eval(compact);
+    const panel = document.querySelector("#ex-pip-menu-panel");
+    let icon = document.querySelector(".icon-7e38e8");
+    icon.dispatchEvent(new window.MouseEvent("mouseenter"));
+    assert.ok(panel.classList.contains("is-visible"));
+    icon.insertAdjacentHTML("afterend", '<div class="tooltip-c7ea3d">开启画中画</div>');
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(document.querySelector(".tooltip-c7ea3d").style.display, "none");
+
+    let nativeClicks = 0;
+    icon.addEventListener("click", () => { nativeClicks++; });
+    panel.querySelector('[data-ex-pip-mode="native"]').click();
+    assert.equal(nativeClicks, 1);
+
+    document.querySelector("#js-player-controlbar").outerHTML =
+        '<div id="js-player-controlbar"><div class="right-17e251">' + nativeIcon + '</div></div>';
+    tick(1000);
+    icon = document.querySelector(".icon-7e38e8");
+    icon.dispatchEvent(new window.MouseEvent("mouseenter"));
+    assert.ok(panel.classList.contains("is-visible"));
+    assert.equal(icon.dataset.exPipBound, "1");
+});
+
+function mockPipWindow(t) {
+    const dom = new JSDOM("<!doctype html>", { pretendToBeVisual: true });
+    const window = dom.window;
+    const close = window.close.bind(window);
+    let closed = false;
+    let closeCount = 0;
+    let playbackCount = 0;
+    window.HTMLMediaElement.prototype.play = () => {
+        playbackCount++;
+        return Promise.resolve();
+    };
+    window.HTMLMediaElement.prototype.pause = () => {};
+    window.focus = () => {};
+    Object.defineProperty(window, "closed", { get: () => closed });
+    window.close = () => {
+        if (closed) return;
+        closed = true;
+        closeCount++;
+        window.dispatchEvent(new window.Event("pagehide"));
+    };
+    t.after(close);
+    return { window, get playbackCount() { return playbackCount; }, get closeCount() { return closeCount; } };
+}
+
+test("enhanced PiP opens from the page API, captures the active video and cleans up on close", async t => {
+    const { window, document } = environment(t, playerMarkup);
+    const video = document.querySelector("#js-player-video-case video");
+    assert.equal(video.id, "");
+    video.style.setProperty("opacity", "0.6", "important");
+    const wrapper = video.parentElement;
+    wrapper.style.display = "flex";
+    window.localStorage.setItem("ExSave_PipSet", '{"lowPowerMode":true}');
+    const pip = mockPipWindow(t);
+    let requests = 0;
+    let stopped = 0;
+    const stream = { getTracks: () => [{ stop() { stopped++; } }] };
+    video.captureStream = () => stream;
+    const api = {
+        async requestWindow() {
+            assert.equal(this, api);
+            requests++;
+            return pip.window;
+        },
+    };
+    window.unsafeWindow = { XMLHttpRequest: window.XMLHttpRequest, documentPictureInPicture: api };
+    window.eval(compact);
+
+    const button = document.querySelector("#vtoolbar-menu-enhanced-pip");
+    button.click();
+    button.click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(requests, 1);
+    assert.equal(window.__pip_window__, pip.window);
+    assert.equal(window.__pip_is_active__, true);
+    const player = pip.window.document.querySelector("#pip-video");
+    assert.equal(player.srcObject, stream);
+    assert.ok(pip.window.document.querySelector("#danmaku"));
+    assert.equal(wrapper.style.display, "flex");
+    assert.equal(wrapper.style.opacity, "0");
+    assert.equal(video.style.opacity, "0.01");
+
+    pip.window.close();
+    assert.equal(window.__pip_window__, null);
+    assert.equal(stopped, 1);
+    assert.equal(player.srcObject, null);
+    assert.equal(wrapper.style.opacity, "");
+    assert.equal(wrapper.style.display, "flex");
+    assert.equal(video.style.opacity, "0.6");
+    assert.equal(video.style.getPropertyPriority("opacity"), "important");
+    assert.equal(pip.playbackCount, 1);
+});
+
+test("a failed capture closes the PiP window and allows another attempt", async t => {
+    const { window, document } = environment(t, playerMarkup);
+    const video = document.querySelector("video");
+    video.captureStream = () => { throw new Error("Capture failed"); };
+    const windows = [mockPipWindow(t), mockPipWindow(t)];
+    let requests = 0;
+    window.documentPictureInPicture = { requestWindow: async () => windows[requests++].window };
+    window.eval(compact);
+
+    const button = document.querySelector("#vtoolbar-menu-enhanced-pip");
+    button.click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(windows[0].closeCount, 1);
+    assert.equal(window.__pip_window__, null);
+    assert.match(document.querySelector(".noticejs-content").textContent, /无法开启画中画/);
+    assert.equal(video.style.opacity, "");
+
+    video.captureStream = () => ({ getTracks: () => [] });
+    button.click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(window.__pip_window__, windows[1].window);
+    windows[1].window.close();
+});
+
+
+test("reloading PiP switches to a replacement player only after capturing it", async t => {
+    const { window, document } = environment(t, playerMarkup);
+    const pip = mockPipWindow(t);
+    let oldStopped = 0;
+    let newStopped = 0;
+    const oldStream = { getTracks: () => [{ stop() { oldStopped++; } }] };
+    const newStream = { getTracks: () => [{ stop() { newStopped++; } }] };
+    const oldVideo = document.querySelector("video");
+    oldVideo.captureStream = () => oldStream;
+    window.focus = () => {};
+    window.documentPictureInPicture = { requestWindow: async () => pip.window };
+    window.eval(compact);
+    document.querySelector("#vtoolbar-menu-enhanced-pip").click();
+    await new Promise(resolve => setImmediate(resolve));
+
+    const newVideo = document.createElement("video");
+    newVideo.play = () => Promise.resolve();
+    newVideo.pause = () => {};
+    newVideo.requestVideoFrameCallback = callback => window.queueMicrotask(callback);
+    newVideo.captureStream = () => { throw new Error("New video is still loading"); };
+    oldVideo.replaceWith(newVideo);
+    const pipVideo = pip.window.document.querySelector("#pip-video");
+    const reload = pip.window.document.querySelector("#pip-reload");
+    reload.click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(pipVideo.srcObject, oldStream);
+    assert.equal(oldStopped, 0);
+
+    newVideo.captureStream = () => newStream;
+    reload.click();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(pipVideo.srcObject, newStream);
+    assert.equal(oldVideo.style.opacity, "");
+    assert.equal(newVideo.style.opacity, "0.01");
+    assert.equal(oldStopped, 1);
+    pip.window.close();
+    assert.equal(newStopped, 1);
+    assert.equal(newVideo.style.opacity, "");
+});
