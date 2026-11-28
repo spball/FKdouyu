@@ -34,25 +34,10 @@ function sleep(time) {
 }
 
 function formatSeconds(value) {
-	let secondTime = parseInt(value);
-	let minuteTime = 0;
-	let hourTime = 0;
-	if (secondTime > 60) {
-		minuteTime = parseInt(secondTime / 60);
-		secondTime = parseInt(secondTime % 60);
-		if (minuteTime > 60) {
-			hourTime = parseInt(minuteTime / 60);
-			minuteTime = parseInt(minuteTime % 60);
-		}
-	}
-	let result = "" + parseInt(secondTime) + "秒";
-	if (minuteTime > 0) {
-		result = "" + parseInt(minuteTime) + "分" + result;
-	}
-	if (hourTime > 0) {
-		result = "" + parseInt(hourTime) + "小时" + result;
-	}
-	return result;
+    const seconds = Math.max(0, Math.trunc(Number(value) || 0));
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor(seconds / 60) % 60;
+    return (hours ? hours + "小时" : "") + (minutes ? minutes + "分" : "") + seconds % 60 + "秒";
 }
 
 function formatSeconds2(value) {
@@ -78,33 +63,16 @@ function formatSeconds2(value) {
 	return result;
 }
 
-async function verifyFans(room_id, level) {
-	return true; // 2020年12月22日18:28:18
-	let ret = false;
-	let doc = await fetch('https://www.douyu.com/member/cp/getFansBadgeList',{
-		method: 'GET',
-		mode: 'no-cors',
-		cache: 'default',
-		credentials: 'include',
-	}).then(res => {
-		return res.text();
-	}).catch(err => {
-		console.log("请求失败!", err);
-	})
-	doc = (new DOMParser()).parseFromString(doc, 'text/html');
-	let a = doc.getElementsByClassName("fans-badge-list")[0].lastElementChild;
-	let n = a.children.length;
-	for (let i = 0; i < n; i++) {
-		let rid = a.children[i].getAttribute("data-fans-room");
-		let rlv = a.children[i].getAttribute("data-fans-level");
-		if (rid == room_id && rlv >= level) {
-			ret = true;
-			break;
-		} else {
-			ret = false;
-		}
-	}
-	return ret;
+async function verifyFans() {
+    return true;
+}
+
+async function getFansBadgeRooms() {
+    const response = await fetch("https://www.douyu.com/member/cp/getFansBadgeList", { credentials: "include" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+    return [...new Set(Array.from(doc.querySelectorAll(".fans-badge-list [data-fans-room]"),
+        node => node.getAttribute("data-fans-room")).filter(room => /^\d+$/.test(room)))];
 }
 
 function getStrMiddle(str, before, after) {
@@ -288,22 +256,17 @@ function showMessageWindow(title, content, callback){
     }   
 }
 
-function getUserName() {
-	return new Promise(resovle => {
-		fetch('https://www.douyu.com/member/cp',{
-			method: 'GET',
-			mode: 'no-cors',
-			credentials: 'include',
-		}).then(res => {
-			return res.text();
-		}).then(txt => {
-			txt = (new DOMParser()).parseFromString(txt, 'text/html');
-			let ret = txt.getElementsByClassName("uname_con")[0].title;
-			resovle(ret);
-		}).catch(err => {
-			console.error('请求失败', err);
-		})
-	})
+async function getUserName() {
+    if (!getCookieValue("acf_uid")) return "";
+    try {
+        const response = await fetch("https://www.douyu.com/member/cp", { credentials: "include" });
+        if (!response.ok) return "";
+        const doc = new DOMParser().parseFromString(await response.text(), "text/html");
+        return doc.querySelector(".uname_con")?.title || "";
+    } catch (error) {
+        console.warn("[FKdouyu] 用户名加载失败", error);
+        return "";
+    }
 }
 
 function getTextareaPosition(element) {

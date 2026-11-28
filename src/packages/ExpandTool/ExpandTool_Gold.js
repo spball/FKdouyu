@@ -1,5 +1,4 @@
 let user_name;
-let animationNum = 0;
 
 let goldBarrageHook;
 let goldBarrageListHook;
@@ -7,7 +6,6 @@ let goldBarrageListHook;
 let goldGiftHook;
 function initPkg_ExpandTool_Gold() {
     ExpandTool_Gold_insertDom();
-    ExpandTool_Gold_insertGiftDom();
     ExpandTool_Gold_insertFunc();
     ExpandTool_Gold_Set();
 }
@@ -21,13 +19,6 @@ function ExpandTool_Gold_insertDom() {
     a.className = "extool__gold";
     a.innerHTML = html;
     let b = document.getElementsByClassName("extool")[0];
-    b.insertBefore(a, b.childNodes[0]);
-}
-
-function ExpandTool_Gold_insertGiftDom() {
-    let a = document.createElement("div");
-    a.className = "ex_giftAnimation";
-    let b = document.getElementsByClassName("Barrage-main")[0];
     b.insertBefore(a, b.childNodes[0]);
 }
 
@@ -109,7 +100,7 @@ function goldBarrageList(m) {
         chatArea.className = "js-noblefloating-barragecont Barrage-notice--noble";
         chatArea.setAttribute('style','background-color: #fff3df');
         let nickNameObj = chatArea.getElementsByClassName("Barrage-nickName")[0];
-        nickNameObj.setAttribute('class','Barrage-nickName is-self js-nick');
+        nickNameObj?.setAttribute('class','Barrage-nickName is-self js-nick');
 
         let userLevelObj = chatArea.querySelector(".UserLevel");
         if( userLevelObj!=null){
@@ -172,20 +163,10 @@ function goldBarrageList(m) {
                 chatArea.insertBefore(fansTag2,chatArea.querySelector(".UserLevel"));
             }
 
-        let nobleIconObj = itemNode.querySelector(".Barrage-nobleImg");
-        if(nobleIconObj != null){
-            nobleIconObj.src = "//res.douyucdn.cn/resource/2019/08/15/common/4e85776071ffbae2867bb9d116e9a43c.gif";
-            nobleIconObj.title = "幻神"
-        } else {
-            let royalTag = document.createElement("span");
-            let royalImg = document.createElement("img");
-            royalTag.className = "Barrage-icon Barrage-noble";
-            royalImg.className = "Barrage-nobleImg";
-            royalImg.setAttribute("src", "//res.douyucdn.cn/resource/2019/08/15/common/4e85776071ffbae2867bb9d116e9a43c.gif");
-            royalImg.setAttribute("title", "幻神");
-            royalTag.appendChild(royalImg);
-            chatArea.insertBefore(royalTag, chatArea.firstElementChild);
-        }
+        const badge = document.createElement("span");
+        badge.className = "fkdouyu-gold-badge";
+        badge.textContent = "幻神";
+        chatArea.prepend(badge);
         clearTimeout(barrageListTimeout);
         }, 100);
     }
@@ -193,101 +174,29 @@ function goldBarrageList(m) {
 }
 
 function goldFansMedal() {
-    document.getElementsByClassName("FansMedalEnter-enterContent")[0].setAttribute("data-medal-level","50");
+    document.getElementsByClassName("FansMedalEnter-enterContent")[0]?.setAttribute("data-medal-level","50");
 }
 
-function goldBarrage(m) {
-    if (m.length == 0) {
-        return;
-    }
-    if (m[0].addedNodes.length == 0) {
-        return;
-    }
-    let itemNode = m[0].addedNodes[0];
-    if(itemNode.className.indexOf("noble-d35c82")==-1 && itemNode.innerHTML.indexOf("border: 2px solid rgb(2, 255, 255)")!=-1){//find self and remove redupliction
-        itemNode.style.zIndex = "30";
-        itemNode.className = "danmuItem-f8e204 noble-d35c82";
-        // itemNode.setAttribute("style",characterStyle);
-        //noble icon without redupliction remove
-        let nobleImgTag = document.createElement("img");
-        nobleImgTag.className = "super-noble-icon-54c62c";
-        nobleImgTag.setAttribute("src","https://shark2.douyucdn.cn/front-publish/live_player-master/assets/images/h1_dcd226.png");
-        nobleImgTag.setAttribute("style","margin-left: -57px; margin-top: -4px;");
-        itemNode.insertBefore(nobleImgTag,itemNode.firstElementChild);
-        //user avatar img
-        let userIconTag = document.createElement("img");
-        userIconTag.className = "super-user-icon-253711";
-        let userIconObj = document.getElementsByClassName("Avatar is-circle")[0];
-        if(userIconObj !=undefined){
-            userIconObj = userIconObj.getElementsByTagName("img")[0].getAttribute("src");
-            userIconTag.setAttribute("src", userIconObj.replace((new RegExp("_middle")),"_small"));
-        }else{
-            // console.error("未能获取到用户头像");
-        }
-        itemNode.insertBefore(userIconTag,itemNode.firstElementChild);
-        //remove out tail tag
-        let tailTag = itemNode.getElementsByClassName("afterpic-f864c2")[0];
-        tailTag.remove();
-        //transform barrage effect
-        let textContent = itemNode.getElementsByClassName("text-edf4e7")[0];
-        textContent.className = "super-text-188279";
-        textContent.setAttribute("style","font: bold 23px SimHei, 'Microsoft JhengHei', Arial, Helvetica, sans-serif; color: rgb(255, 255, 255); background: url('https://shark2.douyucdn.cn/front-publish/live_player-master/assets/images/h2_8e5e64.png'); height: 44px;");
-        //add tag tail includes fire icon or sign icon
-        let afterpicTag = document.createElement("div");
-        afterpicTag.setAttribute("class","afterpic-f864c2");
-        afterpicTag.setAttribute("style","margin-top: 7px; margin-left: -1px;");// afterpicTag.setAttribute("style","margin-top: 7px; margin-left: -43px;");
-        textContent.appendChild(afterpicTag);
-        //tail icon
-        let superTailImg = document.createElement("img");
-        superTailImg.className = "super-tail-6a0446";
-        superTailImg.setAttribute("src","https://shark2.douyucdn.cn/front-publish/live_player-master/assets/images/h3_fd2e5b.png");
-        itemNode.appendChild(superTailImg);
-        console.log(superTailImg)
-    }
-}
-
-function fansToSuperRocket(m) {
-    if (m.length == 0) {
-        return;
-    }
-    if (m[0].addedNodes.length == 0) {
-        return;
-    }
-    let dom_gift = m[0].addedNodes[0];
-    if (dom_gift.getElementsByClassName("Banner4gift-senderName")[0].title == user_name) {
-        let giftName = dom_gift.getElementsByClassName("Banner4gift-objectName")[0].title;
-        if (giftName == "粉丝荧光棒") {
-            dom_gift.className = "Banner4gift Banner4gift--size2";
-            dom_gift.getElementsByClassName("Banner4gift-bg")[0].src = "https://gfs-op.douyucdn.cn/dygift/2019/03/15/6651f2de52dd359c7b553a77b9d00020.png"; // 修改横幅
-            dom_gift.getElementsByClassName("Banner4gift-objectName")[0].title = "超级火箭";
-            dom_gift.getElementsByClassName("Banner4gift-objectName")[0].innerText = "超级火箭";
-            dom_gift.getElementsByClassName("Banner4gift-headerImg")[0].src = "https://gfs-op.douyucdn.cn/dygift/2018/11/27/3adbb0c17d9886c1440d55c9711f4c79.gif"; // 修改gif
-
-            if (document.getElementsByClassName("ex_giftAnimation_exist").length > 0) {
-                return;
+function goldBarrage(records) {
+    for (const {addedNodes} of records) {
+        for (const item of addedNodes) {
+            if (item.nodeType === 1 && item.querySelector('[style*="border: 2px solid rgb(2, 255, 255)"]')) {
+                const text = item.querySelector('[class^="text-"]');
+                text?.classList.add("fkdouyu-gold-barrage");
             }
-            animationNum++;
-
-            let a = document.createElement("div");
-            let idName = "ex_giftAnimation_" + String(animationNum);
-            a.id = idName;
-            a.className = "ex_giftAnimation_exist";
-            let b = document.getElementsByClassName("ex_giftAnimation")[0];
-            b.appendChild(a);
-
-            let player = new SVGA.Player("#" + idName);
-            let parser = new SVGA.Parser("#" + idName);
-            parser.load('https://gfs-op.douyucdn.cn/dygift/2018/11/27/6c6349672e662750ad5c019b240d57f2.svga', (videoItem) => {
-                player.setVideoItem(videoItem);
-                player.startAnimation();
-                setTimeout(() => {
-                    player = null;
-                    parser = null;
-                    document.getElementById(idName).remove();
-                }, 4000);
-            });
-            
         }
     }
 }
 
+function fansToSuperRocket(records) {
+    for (const {addedNodes} of records) {
+        for (const item of addedNodes) {
+            if (item.nodeType !== 1 || !user_name) continue;
+            const sender = item.querySelector(".Banner4gift-senderName");
+            const gift = item.querySelector(".Banner4gift-objectName");
+            if (sender?.title !== user_name || gift?.title !== "粉丝荧光棒") continue;
+            gift.title = gift.textContent = "超级火箭";
+            item.classList.add("fkdouyu-gold-gift");
+        }
+    }
+}

@@ -1,3 +1,12 @@
+function getDemandVideoController() {
+    return document.querySelector("demand-video")?.shadowRoot
+        ?.getElementById("demandcontroller-bar")?.shadowRoot;
+}
+
+function getDemandVideoProgress() {
+    return getDemandVideoController()?.querySelector("demand-video-controller-progress")?.shadowRoot;
+}
+
 let videoStartTime = 0;
 let videoTime_domhook_videoChange = null;
 let videoTime_domhook_showtime = null;
@@ -7,7 +16,7 @@ let videoTime_currentVid = "";
 
 function VideoTime_getVideoId() {
     try {
-        let hashid = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot.querySelector("share-hover").getAttribute("hashid");
+        let hashid = document.querySelector("demand-video-toolbar")?.shadowRoot?.querySelector("share-hover")?.getAttribute("hashid");
         if (hashid) {
             return hashid;
         }
@@ -23,8 +32,8 @@ function initPkg_VideoTime() {
             return;
         }
         let videoDom = demandVideo.shadowRoot.getElementById("__video");
-        let showtimeDom = demandVideo.shadowRoot.getElementById("demandcontroller-bar").shadowRoot.querySelector("demand-video-controller-progress").shadowRoot.querySelector("demand-video-controller-preview");
-        let shareHoverDom = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot.querySelector("share-hover");
+        let showtimeDom = getDemandVideoProgress()?.querySelector("demand-video-controller-preview");
+        let shareHoverDom = document.querySelector("demand-video-toolbar")?.shadowRoot?.querySelector("share-hover");
         if (videoDom !== undefined && videoDom !== null && showtimeDom && shareHoverDom) {
             clearInterval(timer);
             VideoTime_setData();
@@ -94,12 +103,12 @@ function VideoTime_setData() {
 }
 
 function VideoTime_getShowTime() {
-    let t = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("demandcontroller-bar").shadowRoot.querySelector("demand-video-controller-progress").shadowRoot.querySelector("demand-video-controller-preview").getAttribute("showtime");
+    let t = getDemandVideoProgress()?.querySelector("demand-video-controller-preview")?.getAttribute("showtime");
     return Number(t).toFixed(0);
 }
 
 function VideoTime_setShowTime(timeStr) {
-    let dom = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("demandcontroller-bar").shadowRoot.querySelector("demand-video-controller-progress").shadowRoot.querySelector("demand-video-controller-preview").shadowRoot.querySelector(".Preview label");
+    let dom = getDemandVideoProgress()?.querySelector("demand-video-controller-preview")?.shadowRoot?.querySelector(".Preview label");
     if (dom) {
         dom.style.position = "relative";
         dom.style.bottom = "60px"

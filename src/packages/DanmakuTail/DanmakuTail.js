@@ -8,8 +8,8 @@ function initPkg_DanmakuTail_insertDom() {
     let div = document.createElement("div");
     div.className = "ChatToolBar-DanmakuTail";
     div.innerHTML = `<div class="ChatToolBar-DanmakuTail-tip" title="弹幕小尾巴" ></div>`;
-    let b = document.getElementsByClassName("ChatToolBar__left")[0];
-    b.appendChild(div);
+    let b = document.querySelector(".ChatToolBar__left, .ChatToolBar") || document.querySelector(".ChatBarrageCollect")?.parentElement;
+    (b || document.querySelector(".layout-Player-chat")).appendChild(div);
 
     let panel = document.createElement("div");
     panel.className = "ChatToolBar-DanmakuTail-Panel";

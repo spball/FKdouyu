@@ -7,7 +7,7 @@ function initPkg_ChatMemory() {
 }
 
 function initPkg_ChatMemory_Func() {
-    document.getElementsByClassName("ChatSend-txt")[0].addEventListener("keydown", (e) => {
+    document.getElementsByClassName("ChatSend-txt")[0]?.addEventListener("keydown", (e) => {
         let dom = e.target;
         const isTextarea = dom.tagName === "TEXTAREA";
         if (e.keyCode == 38) {
@@ -28,7 +28,7 @@ function initPkg_ChatMemory_Func() {
             chatMemory_pushBarrage(getBarrageValue());
         }
     });
-    document.getElementsByClassName("ChatSend-button")[0].addEventListener("click", () => {
+    document.getElementsByClassName("ChatSend-button")[0]?.addEventListener("click", () => {
         // 点击弹幕发送按钮
         chatMemory_pushBarrage(getBarrageValue());
     })

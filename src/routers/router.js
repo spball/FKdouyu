@@ -1,54 +1,32 @@
 function initRouter(href) {
-    // 用于优先载入夜间模式
-    // if (String(href).indexOf("www.douyu.com") && String(href).indexOf("getFansBadgeList") == -1) {
-    //     initPkg_Night_Set_Fast();
-    // }
+    const { hostname, pathname, searchParams } = new URL(href);
+    const clean = searchParams.has("exClean");
+    const extensionPage = searchParams.get("exid") === "chun";
 
-    // 路由转发
-    if (String(href).indexOf("yuba.douyu.com") !== -1) {
-        // 鱼吧
-        if (String(href).indexOf("?exRestore") !== -1) {
-            initPkg_RestoreYuba_restore();
-        } else if (String(href).indexOf("?exClean") !== -1) {
-            initRouter_CleanYuba();
-        } else {
-            initRouter_Yuba();
-        }
-    } else if (String(href).indexOf("passport.douyu.com") !== -1 && String(href).indexOf("exid=chun") !== -1) {
-        // 账号
-        initRouter_Passport();
-    } else if (String(href).indexOf("msg.douyu.com") !== -1) {
-        // 车队
-        if (href.indexOf("?exClean") !== -1) {
-            initRouter_CleanMsg();
-        } else {
-            initRouter_Motorcade();
-        }
-    } else if (String(href).indexOf("v.douyu.com") !== -1) {
-        // 视频
-        if (String(href).indexOf("?exClean") !== -1) {
-            initRouter_CleanVideo();
-        } else if (String(href).indexOf("show/") !== -1) {
-            initRouter_Video();
-        }
-    } else if (String(href).indexOf("cz.douyu.com") !== -1) {
-        // 充值
-        if (String(href).indexOf("?exClean") !== -1) {
-            initRouter_CleanCz();
-        }
-    } else if (String(href).indexOf("getFansBadgeList") !== -1) {
-        // 粉丝牌
-        initRouter_FansBadgeList();
-    } else {
-        if (String(href).indexOf("exid=chun") !== -1) {
-            // 主站
-            initRouter_DouyuRoom_Popup();
-        } else {
-            if (String(href).indexOf("template/") !== -1 || String(href).indexOf("h5/") !== -1) {
-                return;
-            }
-            initRouter_DouyuRoom_Main();
-        }
+    switch (hostname) {
+        case "yuba.douyu.com":
+            if (searchParams.has("exRestore")) initPkg_RestoreYuba_restore();
+            else if (clean) initRouter_CleanYuba();
+            else initRouter_Yuba();
+            return;
+        case "passport.douyu.com":
+            if (extensionPage) initRouter_Passport();
+            return;
+        case "msg.douyu.com":
+            if (clean) initRouter_CleanMsg();
+            else initRouter_Motorcade();
+            return;
+        case "v.douyu.com":
+            if (clean) initRouter_CleanVideo();
+            else if (pathname.startsWith("/show/")) initRouter_Video();
+            return;
+        case "cz.douyu.com":
+            if (clean) initRouter_CleanCz();
+            return;
+        default:
+            if (pathname === "/member/cp/getFansBadgeList") initRouter_FansBadgeList();
+            else if (extensionPage) initRouter_DouyuRoom_Popup();
+            else if (!pathname.includes("/template/") && !pathname.includes("/h5/")) initRouter_DouyuRoom_Main();
     }
 }
 
@@ -60,122 +38,104 @@ function initRouter_Motorcade() {
 }
 
 function initRouter_DouyuRoom_Popup() {
-    // 画中画
     removeAD();
-    let intID = setInterval(() => {
-        if (typeof (document.querySelector('div.wfs-2a8e83')) !== "undefined") {
-            document.querySelector('div.wfs-2a8e83').click();
-            document.querySelector('label.layout-Player-asidetoggleButton').click();
-            let l = document.querySelectorAll(".tip-e3420a > ul > li").length;
-            document.querySelectorAll(".tip-e3420a > ul > li")[l - 1].click();
-            clearInterval(intID);
-        }
-    }, 1000);
+    waitForDouyuDom(getWebFullscreenButton, button => {
+        button.click();
+        document.querySelector("label.layout-Player-asidetoggleButton")?.click();
+        selectVideoQuality({ highest: false });
+    });
 }
-
 
 function initRouter_DouyuRoom_Main() {
-    // 主要
-    document.domain = "douyu.com";
     init();
-    let intID = setInterval(() => {
-        let dom1 = document.getElementsByClassName("BackpackButton")[0];
-        let dom2 = document.getElementsByClassName("Barrage-main")[0];
-        let dom3 = document.querySelector("#js-backpack-enter")
-        if (!dom2 || (!dom1 && !dom3)) {
-            return;
+    waitForDouyuDom(() => document.querySelector("#js-player-controlbar, .Barrage-main"), () => {
+        initStyles();
+        initPkg_VideoTools();
+    });
+    waitForDouyuDom(() => {
+        const chat = document.querySelector(".layout-Player-chat");
+        return chat && document.querySelector(".Barrage-main");
+    }, () => {
+        initStyles();
+        initPkg();
+        initTimer();
+    });
+}
+
+function waitForDouyuDom(find, onReady) {
+    const deadline = Date.now() + 60_000;
+    function check() {
+        const element = find();
+        if (element || Date.now() >= deadline) {
+            clearInterval(timer);
+            if (element) onReady(element);
         }
-        setTimeout(() => {
-            initStyles();
-            initPkg();
-            initPkgSpecial();
-            initTimer();
-        }, 1500)
-        clearInterval(intID);
-    }, 1000);
+    }
+    const timer = setInterval(check, 250);
+    check();
 }
-
-function initPkgSpecial() {
-}
-
-// function initRouter_Novel() {
-//     startWatchNovel();
-// }
 
 function initRouter_Yuba() {
-    document.domain = "douyu.com";
     RestoreYuba_checkRedirect();
 }
 
-function initRouter_Passport() {
-    let cmd = getStrMiddle(window.location.href, "cmd=", "&");
-    let uid = getStrMiddle(window.location.href, "uid=", "&");
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    if (cmd !== "clean") {
-        addAccountPassport(uid);
+function accountFrameParentOrigin() {
+    if (window.parent === window) return null;
+    try {
+        const parent = new URL(new URLSearchParams(location.search).get("domain"));
+        if (parent.protocol !== "https:" || parent.hostname !== "www.douyu.com") return null;
+        const senderOrigin = location.ancestorOrigins?.[0] ||
+            (document.referrer ? new URL(document.referrer).origin : "");
+        return senderOrigin === parent.origin ? parent.origin : null;
+    } catch {
+        return null;
     }
+}
+
+function initRouter_Passport() {
+    const origin = accountFrameParentOrigin();
+    if (!origin) return;
+    const params = new URLSearchParams(location.search);
+    const cmd = params.get("cmd");
+    const uid = params.get("uid");
+    if (!/^([0-9]+|null)$/.test(uid)) return;
+
     switch (cmd) {
+        case "null":
+            addAccountPassport(uid);
+            break;
         case "clean":
-            // 清空cookie，用于重新登录
-            cleanCookie(() => {
-                window.parent.postMessage("cleanOver", decodeURIComponent(domain));
-            });
+            cleanCookie(() => window.parent.postMessage("cleanOver", origin));
             break;
         case "switch":
-            // 切换用户
-            switchAccountPassport(uid, () => {
-                window.parent.postMessage("switchOver", decodeURIComponent(domain));
-            });
+            switchAccountPassport(uid, () => window.parent.postMessage("switchOver", origin));
             break;
         case "delete":
-            // 删除用户
-            deleteAccountPassport(uid, () => {
-                window.parent.postMessage("deleteOver", decodeURIComponent(domain));
-            });
-            break;
-        default:
+            deleteAccountPassport(uid, () => window.parent.postMessage("deleteOver", origin));
             break;
     }
-    return;
 }
 
-function initRouter_CleanMsg() {
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    cleanCookie(() => {
-        window.parent.postMessage("msgCleanOver", decodeURIComponent(domain));
-    });
+function cleanAccountFrame(message) {
+    const origin = accountFrameParentOrigin();
+    if (origin) cleanCookie(() => window.parent.postMessage(message, origin));
 }
 
-function initRouter_CleanYuba() {
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    cleanCookie(() => {
-        window.parent.postMessage("yubaCleanOver", decodeURIComponent(domain));
-    });
-}
-
-function initRouter_CleanVideo() {
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    cleanCookie(() => {
-        window.parent.postMessage("videoCleanOver", decodeURIComponent(domain));
-    });
-}
-
-function initRouter_CleanCz() {
-    let domain = getStrMiddle(window.location.href, "domain=", "&");
-    cleanCookie(() => {
-        window.parent.postMessage("czCleanOver", decodeURIComponent(domain));
-    });
-}
+function initRouter_CleanMsg() { cleanAccountFrame("msgCleanOver"); }
+function initRouter_CleanYuba() { cleanAccountFrame("yubaCleanOver"); }
+function initRouter_CleanVideo() { cleanAccountFrame("videoCleanOver"); }
+function initRouter_CleanCz() { cleanAccountFrame("czCleanOver"); }
 
 function initRouter_Video() {
-    if (unsafeWindow.$DATA && "ROOM" in unsafeWindow.$DATA) {
-        // 在视频观看页面
+    waitForDouyuDom(() => unsafeWindow.$DATA && "ROOM" in unsafeWindow.$DATA, () => {
         initStyles();
-        initPkg_VideoTime();
-        initPkg_VideoTools_Camera_Video();
-        initPkg_DyVideoDownload();
-        initPkg_DyVideoBarrageLine();
-    }
+        runInitializers([
+            initPkg_VideoTime,
+            initPkg_VideoTools_Camera_Video,
+            initPkg_DyVideoDownload,
+            initPkg_DyVideoBarrageLine,
+        ]);
+    });
 }
 
 function initRouter_FansBadgeList() {

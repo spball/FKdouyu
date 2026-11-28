@@ -4,7 +4,7 @@ let svg_day = '<svg t="1587640423416" class="icon" viewBox="0 0 1024 1024" versi
 let currentMode = 0; // 0日间模式 1夜间模式
 function initPkg_Night() {
     const isBeta = !!document.getElementsByClassName("live-next-body")[0];
-    if (isBeta) return;
+    if (isBeta || !document.querySelector(".Header-right")) return;
 	initPkg_Night_Dom();
     initPkg_Night_Func();
     initPkg_Night_Set();
@@ -330,11 +330,9 @@ function watchBottomIframe() {
 
 function setNightModeIframe() {
     // 设置底部鱼吧的夜间模式
-    let dom = document.getElementsByClassName("BottomGroup")[0].getElementsByTagName("iframe")[0];
-    if (dom == undefined) {
-        return
-    }
-    StyleHook_setIframe(dom.contentWindow.document, "Ex_Style_NightModeIframe", `
+    const frameDocument = document.querySelector(".BottomGroup iframe")?.contentDocument;
+    if (!frameDocument) return;
+    StyleHook_setIframe(frameDocument, "Ex_Style_NightModeIframe", `
     body,#groupListBox,.mainbg,.wb_card-wbCardDetail-1wzCV,.video-imgWrap-3Mf6v{background: rgb(35,36,39) !important;}
     .wb_card-wbCardWrap-22KrE,.wb_card-topListItemBox-1ui_g{border-bottom: 1px solid rgb(47,48,53) !important;}
     .wb_card-wbInfo-19JiQ a,.wb_card-wbText-2fk2Y{color: rgb(204,204,204) !important;}
@@ -420,5 +418,6 @@ function setNightModeIframe() {
 }
 
 function cancelNightModeIframe() {
-    StyleHook_removeIframe(document.getElementsByClassName("BottomGroup")[0].getElementsByTagName("iframe")[0].contentWindow.document, "Ex_Style_NightModeIframe")
+    const frameDocument = document.querySelector(".BottomGroup iframe")?.contentDocument;
+    if (frameDocument) StyleHook_removeIframe(frameDocument, "Ex_Style_NightModeIframe");
 }

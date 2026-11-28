@@ -120,26 +120,12 @@
     color: #f0f0f0;
 }
 
-.ex-pip-opt__mark {
-    flex-shrink: 0;
-    font-size: 11px;
-    color: #8c8c94;
-}
-
-.ex-pip-opt--ex .ex-pip-opt__mark {
-    color: #ff7f3a;
-}
-
 .ex-pip-opt__hint {
     display: block;
     margin-top: 2px;
     font-size: 11px;
     color: #7a7a82;
     line-height: 1.35;
-}
-
-.ex-pip-opt--ex:hover .ex-pip-opt__mark {
-    color: #ff9555;
 }
 
 @media (prefers-reduced-motion: reduce) {

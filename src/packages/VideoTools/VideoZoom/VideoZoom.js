@@ -17,8 +17,8 @@ function initPkg_VideoTools_VideoZoom() {
     if (VideoZoom_wheelHandler) window.removeEventListener("wheel", VideoZoom_wheelHandler, true);
     VideoZoom_wheelHandler = (e) => {
         if (!e.ctrlKey) return;
-        domWrap = domWrap || getValidDom([".layout-Player-videoEntity", ".layout-Player-video"]);
-        domVideoWrap = domVideoWrap || document.getElementsByClassName("layout-Player-videoEntity")[0];
+        if (!domWrap?.isConnected) domWrap = getValidDom([".layout-Player-videoEntity", ".layout-Player-video"]);
+        if (!domVideoWrap?.isConnected) domVideoWrap = document.getElementsByClassName("layout-Player-videoEntity")[0];
         if (!domWrap || !domVideoWrap) return;
         const r = domWrap.getBoundingClientRect();
         if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
@@ -41,7 +41,7 @@ function initPkg_VideoTools_VideoZoom() {
     if (VideoZoom_moveHandler) window.removeEventListener("mousemove", VideoZoom_moveHandler, true);
     if (VideoZoom_upHandler) window.removeEventListener("mouseup", VideoZoom_upHandler, true);
     window.addEventListener("mousedown", (e) => {
-        if (!e.ctrlKey || e.button !== 0) return;
+        if (!e.ctrlKey || e.button !== 0 || !domWrap?.isConnected || !domVideoWrap?.isConnected) return;
         const r = domWrap.getBoundingClientRect();
         if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
         e.preventDefault();

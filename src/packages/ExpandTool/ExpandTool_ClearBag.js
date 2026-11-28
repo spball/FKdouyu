@@ -67,7 +67,7 @@ function ExpandTool_ClearBag_insertFunc() {
     });
 }
 
-function getBagGifts(room_id, callback) {
+function getBagGifts(room_id, callback, onError) {
     // 获取背包内所有礼物信息(json)，传给回调函数
     fetch('https://www.douyu.com/japi/prop/backpack/web/v5?rid=' + room_id, {
         method: 'GET',
@@ -79,6 +79,7 @@ function getBagGifts(room_id, callback) {
     }).then(ret => {
         callback(ret);
     }).catch(err => {
-        console.log("请求失败!", err)
+        console.log("请求失败!", err);
+        onError?.(err);
     })
 }

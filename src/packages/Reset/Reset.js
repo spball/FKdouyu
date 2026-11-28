@@ -8,7 +8,6 @@ function Reset_isPluginLocalStorageKey(key) {
   return (
     key.startsWith("ExSave_") ||
     key.startsWith("Ex_") ||
-    key === "Ex_isJoysound" ||
     key === "freetimed"
   );
 }
@@ -52,7 +51,7 @@ async function Reset_clearGMStorage() {
 async function Reset_run() {
   if (
     !confirm(
-      "确定要清空 DouyuEx 的所有本地设置吗？\n\n包括：油猴存储(GM)与本站 localStorage 中的插件数据。\n此操作不可恢复。"
+      "清空 FKdouyu 的本地设置？此操作无法撤销。"
     )
   ) {
     return;

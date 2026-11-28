@@ -2,6 +2,7 @@ let ExPanel_anchorParent = null;
 let ExPanel_anchorNextSibling = null;
 
 function initPkg_ExPanel() {
+    if (document.querySelector(".ex-panel")) return;
     initPkg_ExPanel_insertDom();
 
     let exPanelDOM = document.querySelector(`.ex-panel`);
@@ -107,7 +108,7 @@ function ExPanel_restoreToGiftBar() {
 }
 
 function ExPanel_syncHost() {
-    if (ExPanel_isGiftBarHidden()) {
+    if (ExPanel_isGiftBarHidden() || !ExPanel_getGiftBarAnchor()) {
         ExPanel_attachToFloatingHost();
     } else {
         ExPanel_restoreToGiftBar();
@@ -129,7 +130,7 @@ function ExPanel_onGiftBarShow() {
 function initPkg_ExPanel_insertDom() {
 	let a = document.createElement("div");
 	a.className = "ex-panel";
-	a.innerHTML = `<button type="button" class="ex-panel__close" title="关闭工具条" aria-label="关闭 DouyuEx 工具条">×</button><div class="ex-panel__wrap"></div>`;
+	a.innerHTML = `<button type="button" class="ex-panel__close" title="关闭工具条" aria-label="关闭工具条">×</button><div class="ex-panel__wrap"></div>`;
 	
     let b = ExPanel_getGiftBarAnchor();
     if (!b) {

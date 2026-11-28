@@ -3,7 +3,6 @@ function initPkg_Console() {
 }
 
 function console_watermark_douyEx() {
-    // console.log("DouyuEx插件官网 http://www.douyuex.com")
     console.log(`%c
    ______                    _____)
   (, /    )                /

@@ -1,7 +1,8 @@
 function initPkg_Refresh() {
-	initPkg_Refresh_BarrageFrame();
-	initPkg_Refresh_Video();
-	initPkg_Refresh_Barrage();
+    initPkg_Refresh_Video();
+    waitForDouyuDom(() => document.querySelector(".Barrage-toolbar"), () => {
+        runInitializers([initPkg_Refresh_BarrageFrame, initPkg_Refresh_Barrage]);
+    });
 }
 
 function saveData_Refresh() {

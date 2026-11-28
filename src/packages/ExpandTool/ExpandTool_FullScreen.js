@@ -1,9 +1,8 @@
 function initPkg_ExpandTool_FullScreen() {
     ExpandTool_FullScreen_insertDom();
     ExpandTool_FullScreen_insertFunc();
-    ExpandTool_HighestVideoQuality_insertFunc();
+    bindHighestVideoQualitySetting();
     initPkg_ExpandTool_FullScreen_Set();
-    initPkg_ExpandTool_HighestVideoQuality_Set();
 }
 
 function ExpandTool_FullScreen_insertDom() {
@@ -57,78 +56,105 @@ function initFullScreen() {
 }
 
 function fullScreen() {
-    let count = 0;
-    let intID1 = setInterval(() => {
-        count++;
-        if (count > 100) clearInterval(intID1);
-        if (getValidDom([".wfs-2a8e83", ".icon-c8be96"])) {
-            clearInterval(intID1);
-            let dom = document.querySelector("div.wfs-2a8e83");
-            if (dom) {
-                dom.click();
-            } else {
-                dom = document.querySelectorAll(".icon-c8be96");
-                if (dom.length >= 2) {
-                    // 因为网页全屏按钮在倒数第二个
-                    dom[dom.length - 2].click();
-                }
-            }
-        }
-    }, 1000);
-}
-
-function getHighestVideoQuality() {
-    return document.getElementById("extool__highestvideoquality").checked;
-}
-function ExpandTool_HighestVideoQuality_insertFunc() {
-    document.getElementById("extool__highestvideoquality").addEventListener("click", function() {
-        saveData_HighestVideoQuality();
-        if (getHighestVideoQuality()) {
-            showMessage("刷新页面生效", "success");
+    waitForDouyuDom(getWebFullscreenButton, button => {
+        if (!document.fullscreenElement &&
+            !button.matches('[aria-pressed="true"], [title*="退出网页全屏"]')) {
+            button.click();
         }
     });
 }
 
-function saveData_HighestVideoQuality() {
-	let data = {
-		isHighestVideoQuality: getHighestVideoQuality()
-	}
-	localStorage.setItem("ExSave_HighestVideoQuality", JSON.stringify(data));
+function getWebFullscreenButton() {
+    const bar = document.getElementById("js-player-controlbar");
+    const button = (bar || document).querySelector('div.wfs-2a8e83, [title="网页全屏"], [aria-label="网页全屏"]');
+    if (button) return button;
+    const right = bar?.querySelector(".right-e7ea5d, .right-17e251");
+    const icons = right?.querySelectorAll(':scope > .icon-c8be96:not([class*="removed-"])');
+    return icons?.length >= 2 ? icons[icons.length - 2] : null;
 }
-function initPkg_ExpandTool_HighestVideoQuality_Set() {
-	// 设置初始化
-	let ret = localStorage.getItem("ExSave_HighestVideoQuality");
-	if (ret != null) {
-		let retJson = JSON.parse(ret);
-        if (retJson.isHighestVideoQuality) {
-            document.getElementById("extool__highestvideoquality").checked = retJson.isHighestVideoQuality;
+
+const highestVideoQualityKey = "ExSave_HighestVideoQuality";
+let highestVideoQualityTimer = null;
+let highestVideoQualityMenu = null;
+
+function isHighestVideoQualityEnabled() {
+    try {
+        return JSON.parse(localStorage.getItem(highestVideoQualityKey))?.isHighestVideoQuality === true;
+    } catch {
+        return false;
+    }
+}
+
+function bindHighestVideoQualitySetting() {
+    const checkbox = document.getElementById("extool__highestvideoquality");
+    checkbox.checked = isHighestVideoQualityEnabled();
+    checkbox.addEventListener("change", () => {
+        localStorage.setItem(highestVideoQualityKey, JSON.stringify({
+            isHighestVideoQuality: checkbox.checked,
+        }));
+        if (checkbox.checked) {
+            selectVideoQuality();
+        } else {
+            stopHighestVideoQuality();
         }
-	}
+    });
 }
 
 function initHighestVideoQuality() {
-	let ret = localStorage.getItem("ExSave_HighestVideoQuality");
-	if (ret != null) {
-		let retJson = JSON.parse(ret);
-        if (retJson.isHighestVideoQuality) {
-            highestVideoQuality();
-        }
-	}
+    if (isHighestVideoQualityEnabled()) selectVideoQuality();
 }
 
-function highestVideoQuality() {
-    let count = 0;
-    let intID1 = setInterval(() => {
-        count++;
-        if (count > 100) clearInterval(intID1);
-        const qualityContainer = document.querySelector('[class^="tipItem-"]:has([value^="画质"])') || document.querySelector('[class^="tip-"]:has([value^="画质"])');
-        if (qualityContainer) {
-            clearInterval(intID1);
-            const highestQualityOption = qualityContainer.querySelector('ul > li:first-child');
-            if (highestQualityOption) {
-                const isAlreadySelected = highestQualityOption.matches('[class^="selected-"]');
-                if (!isAlreadySelected) highestQualityOption.click(); 
-            }
+function stopHighestVideoQuality() {
+    clearInterval(highestVideoQualityTimer);
+    highestVideoQualityTimer = null;
+    const menu = highestVideoQualityMenu;
+    highestVideoQualityMenu = null;
+    if (menu?.isConnected && !menu.matches(":hover")) {
+        menu.dispatchEvent(new MouseEvent("mouseout", {
+            bubbles: true,
+            relatedTarget: document.body,
+        }));
+    }
+}
+
+function selectVideoQuality({ highest = true } = {}) {
+    stopHighestVideoQuality();
+    const room = location.pathname;
+    const deadline = Date.now() + 60_000;
+
+    function selectQuality() {
+        if (location.pathname !== room || Date.now() >= deadline) {
+            stopHighestVideoQuality();
+            return;
         }
-    }, 1000);
+
+        const controlbar = document.querySelector("#js-player-controlbar") || document;
+        const label = controlbar.querySelector('[value^="画质"]');
+        const section = label?.closest('[class*="tipItem-"]') || label?.closest('[class*="tip-"]');
+        if (!section) return;
+
+        const options = [...section.querySelectorAll("ul > li")];
+        if (!options.length) {
+            // Douyu mounts the rate options on mouseover. CSS visibility alone leaves the list empty.
+            const menu = section.closest('[class*="rate-"]');
+            if (menu && menu !== highestVideoQualityMenu) {
+                highestVideoQualityMenu = menu;
+                menu.dispatchEvent(new MouseEvent("mouseover", { bubbles: true }));
+            }
+            return;
+        }
+
+        const available = options.filter(item =>
+            item.textContent.trim() &&
+            !item.matches('[disabled], [aria-disabled="true"], [class*="disabled-"], [class*="locked-"], .is-lock, .is-disabled, .locked, .disabled')
+        );
+        const option = highest ? available[0] : available.at(-1);
+        if (!option) return;
+
+        if (!option.matches('[aria-selected="true"], [class*="selected-"], .selected')) option.click();
+        stopHighestVideoQuality();
+    }
+
+    highestVideoQualityTimer = setInterval(selectQuality, 250);
+    selectQuality();
 }

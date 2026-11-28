@@ -80,3 +80,9 @@
 .live-next-body .layout-Player-chat>* {
 	bottom: 0 !important;
 }
+.fkdouyu-renew-badge {
+    color: #c45c04;
+    font-size: 29px;
+    font-weight: 600;
+    line-height: 32px;
+}

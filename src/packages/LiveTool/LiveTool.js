@@ -11,18 +11,17 @@ function initPkg_LiveTool_Dom() {
 }
 
 function initPkg_LiveTool_Module() {
-// 添加模块
-initPkg_LiveTool_Vote();
-initPkg_LiveTool_Enter();
-initPkg_LiveTool_Mute();
-initPkg_LiveTool_Gift();
-initPkg_LiveTool_Reply();
-initPkg_LiveTool_Treasure();
-initPkg_LiveTool_BarrageSpeed();
-initPkg_LiveTool_RankList();
-initPkg_LiveTool_BarrageSendCheck();
-
-// initPkg_LiveTool_Bojiang_Handle();
+    runInitializers([
+        initPkg_LiveTool_Vote,
+        initPkg_LiveTool_Enter,
+        initPkg_LiveTool_Mute,
+        initPkg_LiveTool_Gift,
+        initPkg_LiveTool_Reply,
+        initPkg_LiveTool_Treasure,
+        initPkg_LiveTool_BarrageSpeed,
+        initPkg_LiveTool_RankList,
+        initPkg_LiveTool_BarrageSendCheck,
+    ]);
 }
 function LiveTool_insertModal() {
 let a = document.createElement("div");

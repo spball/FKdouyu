@@ -31,7 +31,7 @@ class PanoramaVideo {
 
 		this.camera = new THREE.PerspectiveCamera(
 			75,
-			this.domVideo.videoWidth / this.domVideo.videoHeight,
+			(this.domVideo.videoWidth / this.domVideo.videoHeight) || 1,
 			1,
 			1100
 		)
@@ -39,7 +39,7 @@ class PanoramaVideo {
 
 		this.scene = new THREE.Scene()
 
-		var geometry = new THREE.SphereBufferGeometry(500, 60, 40)
+		var geometry = new THREE.SphereGeometry(500, 60, 40)
 		// invert the geometry on the x-axis so that all of the faces point inward
 		geometry.scale(-1, 1, 1)
 
@@ -80,13 +80,27 @@ class PanoramaVideo {
 	}
 
 	onWindowResize() {
-		this.camera.aspect = this.domVideo.videoWidth / this.domVideo.videoHeight
+		this.camera.aspect = (this.domVideo.videoWidth / this.domVideo.videoHeight) || 1
 		this.camera.updateProjectionMatrix()
 
 		this.renderer.setSize(this.domVideo.clientWidth, this.domVideo.clientHeight)
 	}
 
-	onDocumentMouseDown(event) {
+	dispose() {
+        this.domContainer.removeEventListener("mousedown", this.onDocumentMouseDown);
+        this.domContainer.removeEventListener("mousemove", this.onDocumentMouseMove);
+        this.domContainer.removeEventListener("mouseup", this.onDocumentMouseUp);
+        this.domContainer.removeEventListener("wheel", this.onDocumentMouseWheel);
+        window.removeEventListener("resize", this.onWindowResize);
+        for (const mesh of this.scene.children) {
+            mesh.material.map.dispose();
+            mesh.material.dispose();
+            mesh.geometry.dispose();
+        }
+        this.renderer.dispose();
+    }
+
+    onDocumentMouseDown(event) {
 		// event.preventDefault()
 		this.isUserInteracting = true
 
@@ -117,7 +131,7 @@ class PanoramaVideo {
 	onDocumentMouseWheel(event) {
 		this.distance += event.deltaY * 0.05
 
-		this.distance = THREE.Math.clamp(this.distance, 1, 50)
+		this.distance = THREE.MathUtils.clamp(this.distance, 1, 50)
 	}
 
 	// animate() {
@@ -127,8 +141,8 @@ class PanoramaVideo {
 
 	update() {
 		this.lat = Math.max(-85, Math.min(85, this.lat))
-		this.phi = THREE.Math.degToRad(90 - this.lat)
-		this.theta = THREE.Math.degToRad(this.lon)
+		this.phi = THREE.MathUtils.degToRad(90 - this.lat)
+		this.theta = THREE.MathUtils.degToRad(this.lon)
 
 		this.camera.position.x = this.distance * Math.sin(this.phi) * Math.cos(this.theta)
 		this.camera.position.y = this.distance * Math.cos(this.phi)

@@ -1,10 +1,13 @@
-async function initPkg_LevelTask_Timer() {
-  checkLevelTask();
-  setInterval(checkLevelTask, 35 * 1000);
+function initPkg_LevelTask_Timer() {
+  const check = () => checkLevelTask().catch(error => console.warn("[FKdouyu] 等级任务检查失败", error));
+  check();
+  setInterval(check, 35_000);
 }
 
 async function checkLevelTask() {
-  let ids = await getLevelTaskIds(rid);
+  if (!rid || !getCookieValue("acf_uid")) return;
+  const ids = await getLevelTaskIds(rid);
+  if (!ids) return;
   let tasks = await getLevelTasks(ids);
   for (let i = 0; i < tasks.length; i++) {
     const task = tasks[i];
@@ -31,7 +34,7 @@ function getLevelTaskIds(rid) {
     }).then(res => {
         return res.json();
     }).then(ret => {
-        let ids = ret.data.taskIds.join(",");
+        const ids = Array.isArray(ret.data?.taskIds) ? ret.data.taskIds.join(",") : "";
         resolve(ids);
     }).catch(err => {
         console.log("请求失败!", err);
@@ -50,7 +53,7 @@ function getLevelTasks(ids) {
     }).then(res => {
         return res.json();
     }).then(ret => {
-        resolve(ret.data.list);
+        resolve(Array.isArray(ret.data?.list) ? ret.data.list : []);
     }).catch(err => {
         console.log("请求失败!", err);
         reject(err);
@@ -69,7 +72,7 @@ function finishLevelTask(rid, taskid) {
     }).then(res => {
         return res.json();
     }).then(ret => {
-        resolve(ret.data.list);
+        resolve(Array.isArray(ret.data?.list) ? ret.data.list : []);
     }).catch(err => {
         console.log("请求失败!", err);
         reject(err);

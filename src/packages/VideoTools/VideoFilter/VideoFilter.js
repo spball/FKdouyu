@@ -18,9 +18,15 @@ function isEdgeBrowser() {
 }
 
 function initPkg_VideoTools_Filter() {
-    liveVideoParentClassName = liveVideoNode.parentNode.className;
+    Filter_applyToVideo(liveVideoNode);
     initPkg_VideoTools_Filter_Dom();
     initPkg_VideoTools_Filter_Func();
+}
+
+function Filter_applyToVideo(video) {
+    video.parentElement.classList.add("fkdouyu-filter-target");
+    liveVideoParentClassName = "fkdouyu-filter-target";
+    video.style.filter = [currentBrightness, currentContrast, currentSaturate].join(" ").trim();
 }
 
 function initPkg_VideoTools_Filter_Dom() {
@@ -105,7 +111,9 @@ function Filter_insertPanel() {
     const wrap = document.createElement("div");
     wrap.innerHTML = Filter_getPanelHtml();
     host.appendChild(wrap.firstElementChild);
+}
 
+function Filter_mountNativeMenu() {
     let b = document.getElementsByClassName("menu-da2a9e")[0];
     if (!b) {
         return;
@@ -134,6 +142,58 @@ function Filter_insertPanel() {
     let domDivider = document.createElement("div");
     domDivider.className = "divider-f9d33d";
     b.insertBefore(domDivider, b.childNodes[1]);
+    domReset.addEventListener("click", resetVideoFilter);
+    document.getElementById("filter__mirror").addEventListener("click", () => {
+        if (!isMirror) {
+            isMirror = true;
+            transformCss.rotateY = "rotateY(180deg)";
+        } else {
+            isMirror = false;
+            transformCss.rotateY = "rotateY(0deg)";
+        }
+        liveVideoNode.parentNode.style.transition = "all .5s";
+        liveVideoNode.parentNode.style.transform = transformCss.rotateY + " " + transformCss.rotate + " " + transformCss.scale;
+    });
+
+    document.getElementById("filter__rotate").addEventListener("click", () => {
+        rotateAngle += 90;
+        transformCss.rotate = `rotate(${String(rotateAngle)}deg)`;
+        liveVideoNode.parentNode.style.transition = "all .5s";
+        if ((rotateAngle/90) % 2 !== 0) {
+            if (!liveVideoNode.videoWidth || !liveVideoNode.videoHeight) {
+                transformCss.scale = "";
+            } else if (window.innerWidth > window.innerHeight) {
+                transformCss.scale = "scale(" + String(liveVideoNode.videoHeight / liveVideoNode.videoWidth) + ")";
+            } else {
+                transformCss.scale = "scale(" + String(liveVideoNode.videoWidth / liveVideoNode.videoHeight) + ")";
+            }
+        } else {
+            transformCss.scale = "";
+        }
+        liveVideoNode.parentNode.style.transform = transformCss.rotateY + " " + transformCss.rotate + " " + transformCss.scale;
+    });
+
+    document.getElementById("filter__panorama").addEventListener("click", () => {
+        let tmp = document.getElementById("ex-panorama");
+        if (tmp) {
+            closePanorama();
+        } else {
+            let node = document.getElementById("__h5player") || document.getElementById("js-player-video-case");
+            if (!node || !liveVideoNode) return;
+            let dom = document.createElement("div");
+            dom.id = "ex-panorama";
+            dom.style = "width:100%;height:100%;z-index:1;background:black;"
+            node.insertBefore(dom, node.childNodes[0]);
+            try {
+                panorama = new PanoramaVideo(dom, liveVideoNode);
+                panoramaAnimation(panorama);
+            } catch (error) {
+                dom.remove();
+                closePanorama();
+                console.warn("[FKdouyu] 全景播放启动失败", error);
+            }
+        }
+    })
 }
 
 function Filter_insertEnhanceModal() {
@@ -143,13 +203,10 @@ function Filter_insertEnhanceModal() {
         <div class="enhance-modal__panel">
             <div class="enhance-modal__close">×</div>
             <div class="enhance-modal__content">
-                <img class="enhance-modal__img" src="https://c-yuba.douyucdn.cn/yubavod/b/zEqAvQaXrd5L/c16fdac3db1903db3a39a6557c2b5ab5.gif" alt=""/>
                 <div class="enhance-modal__text">
-                    开启后，弹幕飘屏会被遮挡，请将鼠标移入到直播画面中并点击<img style="width:32px;" src="https://c-yuba.douyucdn.cn/yubavod/b/zEqAvQaXrd5L/2dd9e0d70e39a532a2675717eb054129.png" alt="">
+                    在画面上打开 Edge 的视频增强，然后刷新页面恢复弹幕。
                     <br />
-                    完成后，再<b>刷新</b>以恢复弹幕飘屏，该功能会<b>自动保存</b>
-                    <br />
-                    <a style="color: #ff7700;" href="https://www.microsoft.com/zh-cn/edge/features/enhance-video?form=MT0160" target="_blank">没有增强图标？</a>
+                    <a style="color: #ff7700;" href="https://www.microsoft.com/zh-cn/edge/features/enhance-video?form=MT0160" target="_blank">Edge 视频增强帮助</a>
                 </div>
             </div>
         </div>
@@ -212,40 +269,9 @@ function initPkg_VideoTools_Filter_Func() {
         liveVideoNode.style.filter = `${ currentBrightness } ${ currentContrast } ${ currentSaturate }`;
     });
 
-    document.getElementById("filter__reset").addEventListener("click", () => {
-        resetVideoFilter();
-    });
     document.getElementById("filter__reset2").addEventListener("click", () => {
         resetVideoFilter();
     });
-    document.getElementById("filter__mirror").addEventListener("click", () => {
-        if (!isMirror) {
-            isMirror = true;
-            transformCss.rotateY = "rotateY(180deg)";
-        } else {
-            isMirror = false;
-            transformCss.rotateY = "rotateY(0deg)";
-        }
-        liveVideoNode.parentNode.style.transition = "all .5s";
-        liveVideoNode.parentNode.style.transform = transformCss.rotateY + " " + transformCss.rotate + " " + transformCss.scale;
-    });
-
-    document.getElementById("filter__rotate").addEventListener("click", () => {
-        rotateAngle += 90;
-        transformCss.rotate = `rotate(${String(rotateAngle)}deg)`;
-        liveVideoNode.parentNode.style.transition = "all .5s";
-        if ((rotateAngle/90) % 2 !== 0) {
-            if (window.innerWidth > window.innerHeight) {
-                transformCss.scale = "scale(" + String(liveVideoNode.videoHeight / liveVideoNode.videoWidth) + ")";
-            } else {
-                transformCss.scale = "scale(" + String(liveVideoNode.videoWidth / liveVideoNode.videoHeight) + ")";
-            }
-        } else {
-            transformCss.scale = "";
-        }
-        liveVideoNode.parentNode.style.transform = transformCss.rotateY + " " + transformCss.rotate + " " + transformCss.scale;
-    });
-
     document.getElementById("filter__select").onchange = function() {
         let option = this.options[this.selectedIndex].text;
         switch (option) {
@@ -315,21 +341,6 @@ function initPkg_VideoTools_Filter_Func() {
         }
     }
 
-    document.getElementById("filter__panorama").addEventListener("click", () => {
-        let tmp = document.getElementById("ex-panorama");
-        if (tmp) {
-            tmp.remove();
-            panorama = null;
-        } else {
-            let node = document.getElementById("__h5player");
-            let dom = document.createElement("div");
-            dom.id = "ex-panorama";
-            dom.style = "width:100%;height:100%;z-index:1;background:black;"
-            node.insertBefore(dom, node.childNodes[0]);
-            panorama = new PanoramaVideo(dom, liveVideoNode);
-            panoramaAnimation(panorama);
-        }
-    })
 }
 
 function Filter_showPanel() {
@@ -385,11 +396,7 @@ function resetVideoFilter() {
     }
 
     // 重置全景
-    let domPanorama = document.getElementById("ex-panorama");
-    if (domPanorama) {
-        domPanorama.remove();
-        panorama = null;
-    }
+    closePanorama();
 
     // 重置缩放
     let domVideoWrap = document.getElementsByClassName("layout-Player-videoEntity")[0];
@@ -404,11 +411,16 @@ function resetVideoFilter() {
     liveVideoNode.playbackRate = 1;
 }
 
-function panoramaAnimation(panorama) {
-    requestAnimationFrame(() => {
-        panoramaAnimation(panorama)
-    })
-    panorama.update();
+function closePanorama() {
+    panorama?.dispose();
+    panorama = null;
+    document.getElementById("ex-panorama")?.remove();
+}
+
+function panoramaAnimation(player) {
+    if (panorama !== player || !player.domContainer.isConnected) return;
+    player.update();
+    requestAnimationFrame(() => panoramaAnimation(player));
 }
 
 function setVideoFilter(style) {

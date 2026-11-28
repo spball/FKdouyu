@@ -1,20 +1,28 @@
 {
-  "name": "douyuEx",
+  "name": "fkdouyu",
   "scripts": {
-    "build": "node build.js"
+    "build": "node build.js",
+    "test": "npm run build && node --test"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/qianjiachun/douyuEx.git"
+    "url": "git+https://github.com/spball/FKdouyu.git"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/qianjiachun/douyuEx/issues"
+    "url": "https://github.com/spball/FKdouyu/issues"
   },
-  "homepage": "https://github.com/qianjiachun/douyuEx#readme",
-  "dependencies": {
-    "uglify-js": "^3.17.4"
+  "homepage": "https://github.com/spball/FKdouyu#readme",
+  "devDependencies": {
+    "dompurify": "3.5.0",
+    "esbuild": "0.28.2",
+    "flv.js": "1.6.2",
+    "gif.js": "0.2.0",
+    "jsdom": "27.2.0",
+    "three": "0.187.0",
+    "uglify-js": "3.19.3",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   }
 }

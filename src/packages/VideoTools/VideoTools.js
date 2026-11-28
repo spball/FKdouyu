@@ -1,62 +1,74 @@
-var liveVideoNode; // 直播video标签节点
+var liveVideoNode;
 var isInput = false;
-let videotools_num = 0;
+
 function initPkg_VideoTools() {
-    let timer = setInterval(() => {
-        const controlbar = getValidDom([".right-e7ea5d", ".right-17e251"]);
-        if (controlbar) {
-            clearInterval(timer);
-            liveVideoNode = document.querySelector(".layout-Player-videoEntity video");
-            document.getElementsByClassName("disable-23f484")[0].innerHTML = `DouyuEx_${curVersion}`;
-            initPkg_VideoTools_Module();
-            initPkg_VideoTools_Func();
-        }
-        videotools_num++;
-        if (videotools_num >= 100) {
-            clearInterval(timer);
-        }
-    }, 1500);
-}
+    const initialized = new Set();
+    let toolbarMenu;
+    let nativeMenu;
+    let syncHost;
 
-function initPkg_VideoTools_Module() {
-    // 添加模块
-    initPkg_VideoTools_VideoToolbarMenu();
-    initPkg_VideoTools_Joysound();
-    initPkg_VideoTools_VideoSpeed();
-    initPkg_VideoTools_Cinema();
-    initPkg_VideoTools_VideoSync();
-    initPkg_VideoTools_VideoRecall();
-    initPkg_VideoTools_Filter();
-    initPkg_VideoTools_Camera();
-    initPkg_VideoTools_VideoZoom();
-    initPkg_VideoTools_MetaData();
-    initPkg_PictureInPictureControl();
-}
+    function initializeOnce(initialize) {
+        if (initialized.has(initialize)) return;
+        initialized.add(initialize);
+        runInitializers([initialize]);
+    }
 
-function initPkg_VideoTools_Func() {
-    const hideFilterOnLeave = () => {
-        if (typeof VideoToolbarMenu_hideFilterPanel === "function") {
+    function mount() {
+        const video = document.querySelector("#js-player-video-case video, .layout-Player-videoEntity video");
+        if (video && video !== liveVideoNode) {
+            if (panorama) closePanorama();
+            liveVideoNode = video;
+            if (initialized.has(initPkg_VideoTools_Filter)) Filter_applyToVideo(video);
+        }
+
+        const toolbar = VideoToolbarMenu_getToolbar();
+        if (toolbar && !toolbarMenu) {
+            initializeOnce(initPkg_VideoTools_VideoToolbarMenu);
+            toolbarMenu = VideoToolbarMenu_getRoot();
+        } else if (toolbar && toolbarMenu?.parentElement !== toolbar) {
+            toolbar.prepend(toolbarMenu);
+        }
+        if (!liveVideoNode?.isConnected) return;
+
+        if (toolbarMenu) initializeOnce(initPkg_VideoTools_Filter);
+        initializeOnce(initPkg_VideoTools_VideoRecall);
+        initializeOnce(initPkg_VideoTools_VideoZoom);
+        initializeOnce(initPkg_PictureInPictureControl);
+        if (liveVideoNode.videoWidth && document.getElementById("js-player-dialog")) {
+            initializeOnce(initPkg_VideoTools_Camera);
+        }
+
+        const menu = document.querySelector(".menu-da2a9e");
+        if (menu && menu !== nativeMenu) {
+            nativeMenu = menu;
+            runInitializers([
+                initPkg_VideoTools_VideoSpeed,
+                initPkg_VideoTools_Cinema,
+                Filter_mountNativeMenu,
+                initPkg_VideoTools_MetaData,
+            ]);
+        }
+
+        const left = document.querySelector("#js-player-controlbar .left-d3671e, #js-player-controlbar .left-bfab3b");
+        if (left && left !== syncHost) {
+            syncHost = left;
+            runInitializers([initPkg_VideoTools_VideoSync]);
+        }
+    }
+
+    mount();
+    setInterval(mount, 1000);
+    document.addEventListener("mouseover", event => {
+        if (event.target.closest?.("#js-player-toolbar, #js-player-asideMain") &&
+            !event.target.closest("#ex-vtoolbar-menu")) {
             VideoToolbarMenu_hideFilterPanel();
-        } else if (typeof Filter_hidePanel === "function") {
-            Filter_hidePanel();
-        }
-    };
-    document.getElementById("js-player-toolbar").addEventListener("mouseover", hideFilterOnLeave);
-    document.getElementById("js-player-asideMain").addEventListener("mouseover", hideFilterOnLeave);
-    getValidDom([".inputView-2a65aa", ".inputView-620ab7"]).addEventListener("focus", () => {
-        isInput = true;
-    });
-    
-    getValidDom([".inputView-2a65aa", ".inputView-620ab7"]).addEventListener("blur", () => {
-        isInput = false;
-    });
-    let m = new DomHook(".app-f0f9c7", false, (m) => {
-        if (m.length > 0) {
-            if (m[0].addedNodes.length > 0) {
-                isInput = true;
-            } else if (m[0].removedNodes.length > 0) {
-                isInput = false;
-            }
         }
     });
+    document.addEventListener("focusin", updateVideoToolsInput);
+    document.addEventListener("focusout", updateVideoToolsInput);
+}
+
+function updateVideoToolsInput(event) {
+    const target = event.type === "focusout" ? event.relatedTarget : event.target;
+    isInput = Boolean(target?.closest?.('input, textarea, [contenteditable="true"]'));
 }

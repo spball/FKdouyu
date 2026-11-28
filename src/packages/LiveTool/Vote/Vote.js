@@ -225,7 +225,7 @@ function LiveTool_Vote_insertDom_VotePanel() {
     `;
     a.innerHTML = panel;
     
-    let b = getValidDom([".layout-Player-main", "main"]);
+    let b = getValidDom([".layout-Player-main", "main"]) || document.body;
     b.insertBefore(a, b.childNodes[0]);
 
     let box = document.getElementsByClassName("vote__result")[0];

@@ -1,14 +1,10 @@
 function initPkg_DyVideoDownload() {
-    let timer = setInterval(() => {
-        let toolBarShadow = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot;
-        if (toolBarShadow) {
-            clearInterval(timer);
-            let toolbar = toolBarShadow.querySelector(".ToolBar-positiveUl");
-            initPkg_DyVideoDownload_Style();
-            initPkg_DyVideoDownload_Dom(toolbar);
-            initPkg_DyVideoDownload_Func();
-        }
-    }, 1000);
+    waitForDouyuDom(() => document.querySelector("demand-video-toolbar")?.shadowRoot
+        ?.querySelector(".ToolBar-positiveUl"), toolbar => {
+        initPkg_DyVideoDownload_Style();
+        initPkg_DyVideoDownload_Dom(toolbar);
+        initPkg_DyVideoDownload_Func();
+    });
 }
 
 function initPkg_DyVideoDownload_Style() {

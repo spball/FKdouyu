@@ -3,21 +3,16 @@ let dyVideoBarrage_hasRendered = false;
 const dyVideoBarrage_domName = "ex-barrageLine";
 const dyVideoBarrage_switchDomName = "ex-barrageLine-switch";
 function initPkg_DyVideoBarrageLine() {
-    let timer = setInterval(() => {
-        let progress = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("demandcontroller-bar").shadowRoot.querySelector("demand-video-controller-progress").shadowRoot.querySelector(".ProgressBar-Sign");
-        let hashidShadow = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot;
-        let hashIdDom = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot;
-        if (progress && hashidShadow && hashIdDom) {
-            clearInterval(timer);
-            initPkg_DyVideoBarrageLine_Dom();
-            renderVideoBarrageLine();
-            let shareHoverDom = hashIdDom.querySelector("share-hover");
-            dyVideoBarrage_domhook_videoChange = new MutationObserver(function(mutations) {
-                renderVideoBarrageLine();
-            });
-            dyVideoBarrage_domhook_videoChange.observe(shareHoverDom, { attributes: true, childList: true, subtree: false });
-        }
-    }, 1000);
+    waitForDouyuDom(() => {
+        if (!getDemandVideoProgress()?.querySelector(".ProgressBar-Sign")) return null;
+        return document.querySelector("demand-video-toolbar")?.shadowRoot?.querySelector("share-hover");
+    }, shareHover => {
+        initPkg_DyVideoBarrageLine_Dom();
+        const render = () => renderVideoBarrageLine().catch(error => console.warn("[FKdouyu] 弹幕进度加载失败", error));
+        render();
+        dyVideoBarrage_domhook_videoChange = new MutationObserver(render);
+        dyVideoBarrage_domhook_videoChange.observe(shareHover, { attributeFilter: ["hashid"] });
+    });
 }
 
 function initPkg_DyVideoBarrageLine_Dom() {
@@ -26,7 +21,7 @@ function initPkg_DyVideoBarrageLine_Dom() {
         display: none !important;
     }`;
     
-    let b = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("demandcontroller-bar").shadowRoot.querySelector("demand-video-controller-progress").shadowRoot;
+    let b = getDemandVideoProgress();
     b.append(a);
 }
 
@@ -38,13 +33,15 @@ async function renderVideoBarrageLine() {
         dyVideoBarrage_hasRendered = false;
     }, 1000);
     showMessage("弹幕高能进度条加载中，请耐心等待", "info");
-    let progress = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("demandcontroller-bar").shadowRoot.querySelector("demand-video-controller-progress").shadowRoot;
-    let progressBar = progress.querySelector(".ProgressBar");
+    let progress = getDemandVideoProgress();
+    const progressBar = progress?.querySelector(".ProgressBar");
+    if (!progressBar) return;
     let barrageLineDom = progress.querySelector("#" + dyVideoBarrage_domName);
     if (barrageLineDom) barrageLineDom.remove();
     let hashid = document.getElementsByTagName("demand-video-toolbar")[0].shadowRoot.querySelector("share-hover").getAttribute("hashid");
     let xAxisStepNum = 100;
-    let progressTimeText = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("demandcontroller-bar").shadowRoot.querySelector("#time-label").innerText;
+    const progressTimeText = getDemandVideoController()?.querySelector("#time-label")?.textContent;
+    if (!progressTimeText) return;
     let arr = progressTimeText.split("/");
     if (arr.length <= 0) return;
     let totalMs = timeText2Ms(arr[1]);

@@ -1,19 +1,12 @@
 .real-audience {
-    cursor: pointer;
     display: flex;
+    align-items: center;
+    gap: 8px;
     padding: 0 7px;
-    line-height: 33px;
     color: rgb(153, 153, 153);
 }
 
-#Ex_EnterYuba {
-    width: 100%;
-}
-
-.Title-anchorPic-bottom i{
-    display: none !important;
-}
-
-#real-audience__total, #real-audience__barrage, #real-audience__money_yc, #real-audience__noble {
-    margin-left: 2px;
+.real-audience > :not([hidden]) {
+    line-height: 33px;
+    white-space: nowrap;
 }

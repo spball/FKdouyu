@@ -31,10 +31,11 @@ function initPkg_VideoTools_VideoSync_Func() {
 }
 
 function setVideoSync() {
-    let buffered = liveVideoNode.buffered;
+    if (!liveVideoNode?.isConnected) return;
+    const buffered = liveVideoNode.buffered;
         if (buffered.length == 0) {
             // 暂停中
             return;
         }
-    liveVideoNode.currentTime = buffered.end(0);
+    liveVideoNode.currentTime = buffered.end(buffered.length - 1);
 }

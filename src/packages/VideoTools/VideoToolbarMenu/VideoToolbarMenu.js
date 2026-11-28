@@ -12,17 +12,10 @@ function VideoToolbarMenu_insertDom() {
     root.id = "ex-vtoolbar-menu";
     root.className = "vtoolbar-menu";
     root.innerHTML = `
-        <button type="button" class="vtoolbar-menu__trigger" title="DouyuEx Ver${curVersion}" aria-expanded="false" aria-haspopup="true">
+        <button type="button" class="vtoolbar-menu__trigger" title="FKdouyu ${curVersion}" aria-expanded="false" aria-haspopup="true">
             ${VideoToolbarMenu_pokeballSvg}
         </button>
-        <div class="vtoolbar-menu__dropdown" role="menu" aria-label="DouyuEx Ver${curVersion}">
-            <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-joysound" role="menuitem">
-                <span class="vtoolbar-menu__item-icon" id="vtoolbar-joysound-icon"></span>
-                <span class="vtoolbar-menu__item-label">Joysound 音效</span>
-                <span class="vtoolbar-menu__switch" id="vtoolbar-joysound-switch" aria-hidden="true">
-                    <span class="vtoolbar-menu__switch-thumb"></span>
-                </span>
-            </button>
+        <div class="vtoolbar-menu__dropdown" role="menu" aria-label="FKdouyu ${curVersion}">
             <button type="button" class="vtoolbar-menu__item vtoolbar-menu__item--filter" id="vtoolbar-menu-filter" role="menuitem" aria-expanded="false">
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_iconFilter}</span>
                 <span class="vtoolbar-menu__item-label">画面滤镜</span>
@@ -43,15 +36,21 @@ function VideoToolbarMenu_insertDom() {
             <div class="vtoolbar-menu__divider" role="separator"></div>
             <button type="button" class="vtoolbar-menu__item" id="vtoolbar-menu-expanel" role="menuitem">
                 <span class="vtoolbar-menu__item-icon">${VideoToolbarMenu_pokeballSvg}</span>
-                <span class="vtoolbar-menu__item-label">DouyuEx 工具条</span>
+                <span class="vtoolbar-menu__item-label">FKdouyu 工具条</span>
             </button>
         </div>
         <div class="vtoolbar-menu__filter-host" id="ex-vtoolbar-filter-host"></div>
     `;
-    const toolbar = getValidDom([".right-e7ea5d", ".right-17e251"]);
+    const toolbar = VideoToolbarMenu_getToolbar();
     if (toolbar) {
         toolbar.insertBefore(root, toolbar.childNodes[0]);
     }
+}
+
+function VideoToolbarMenu_getToolbar() {
+    return document.querySelector("#js-player-controlbar .right-e7ea5d, #js-player-controlbar .right-17e251")
+        || document.querySelector('#js-player-controlbar [class^="right-"]:has([class^="rate-"])')
+        || getValidDom([".right-e7ea5d", ".right-17e251"]);
 }
 
 function VideoToolbarMenu_getRoot() {
@@ -107,6 +106,7 @@ function VideoToolbarMenu_bindHoverTarget(el, isTrigger) {
 
 function VideoToolbarMenu_bindEvents() {
     const root = VideoToolbarMenu_getRoot();
+    if (!root) return;
     const trigger = root.querySelector(".vtoolbar-menu__trigger");
     const dropdown = root.querySelector(".vtoolbar-menu__dropdown");
     const filterHost = document.getElementById("ex-vtoolbar-filter-host");
@@ -116,6 +116,7 @@ function VideoToolbarMenu_bindEvents() {
     const enhancedPipBtn = document.getElementById("vtoolbar-menu-enhanced-pip");
     const expanelBtn = document.getElementById("vtoolbar-menu-expanel");
 
+    trigger.addEventListener("click", VideoToolbarMenu_open);
     VideoToolbarMenu_bindHoverTarget(trigger, true);
     VideoToolbarMenu_bindHoverTarget(dropdown, false);
     VideoToolbarMenu_bindHoverTarget(filterHost, false);

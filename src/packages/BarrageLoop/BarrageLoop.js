@@ -31,7 +31,7 @@ function BarrageLoop_insertModal() {
 	html += '<textarea placeholder="一行一个，开启舔狗模式后此处不需要输入" id="bloop__textarea" rows="5" cols="50"></textarea>';
 	html += '<div><label>速度(ms)：</label><input id="bloop__text_speed1" type="text" style="width:50px;text-align:center;" value="2000" />~<input id="bloop__text_speed2" type="text" style="width:50px;text-align:center;" value="3000" /></div>';
 	html += '<div><label>限时(min)：</label><input id="bloop__text_stoptime" type="text" style="width:50px;text-align:center;" value="1" /></div>';
-	html += '<div><label><input id="bloop__checkbox_changeColor" type="checkbox" name="checkbox_changeColor" checked>自动变色</label><label><input id="bloop__checkbox_tiangou" type="checkbox">舔狗模式</label><label><input id="bloop__checkbox_random" type="checkbox">随机发送</label></div>';
+	html += '<div><label><input id="bloop__checkbox_changeColor" type="checkbox" name="checkbox_changeColor" checked>自动变色</label><label><input id="bloop__checkbox_random" type="checkbox">随机发送</label></div>';
 	html += '<div class="bloop__switch"><label><input id="bloop__checkbox_startSend" type="checkbox">开始发送</label></div>';
 	
 	a.innerHTML = html;
@@ -135,7 +135,6 @@ function saveData_BarrageLoop() {
 	let speed1 = document.getElementById("bloop__text_speed1").value;
 	let speed2 = document.getElementById("bloop__text_speed2").value;
 	let stopTime = document.getElementById("bloop__text_stoptime").value;
-	let tiangouMode = document.getElementById("bloop__checkbox_tiangou").checked;
 	if (speed1 == "undefined") {
 		speed1 = 2000;
 	}
@@ -151,7 +150,6 @@ function saveData_BarrageLoop() {
 		speed2: speed2,
 		stopTime: stopTime,
 		isChangeColor: isChangeColor,
-		isTiangouMode: tiangouMode,
 	}
 	
 	localStorage.setItem("ExSave_BarrageLoopOptions", JSON.stringify(data).replace(/\\n/g, "\\r")); // 存储弹幕列表
@@ -163,7 +161,7 @@ function getStopTime() {
 	return Number(a) * 60 * 1000;
 }
 
-async function doLoopBarrage() {
+function doLoopBarrage() {
 	if (isChangeColor == true) {
 		selectBarrageColor(barrageColorOffset);
 		barrageColorOffset++;
@@ -171,26 +169,20 @@ async function doLoopBarrage() {
 			barrageColorOffset = 0;
 		}
 	}
-	if (document.getElementById("bloop__checkbox_tiangou").checked == true) {
-		let tiangouBarrage = await getBarrageTxt_Tiangou();
-		tiangouBarrage = String(tiangouBarrage).replace(/他/g,"她");
-		sendBarrage(tiangouBarrage);
-	} else {
-		// 判断是否开启随机模式
-		if (document.getElementById("bloop__checkbox_random").checked == true) {
-			barrageOffset = Math.floor(Math.random() * barrageArr.length);
-		}
-		sendBarrage(barrageArr[barrageOffset]);
-		
-		// 如果不是随机模式，则顺序发送
-		if (document.getElementById("bloop__checkbox_random").checked != true) {
-			barrageOffset++;
-			if (barrageOffset > barrageArr.length - 1) {
-				barrageOffset = 0;
-			}
+	// 判断是否开启随机模式
+	if (document.getElementById("bloop__checkbox_random").checked == true) {
+		barrageOffset = Math.floor(Math.random() * barrageArr.length);
+	}
+	sendBarrage(barrageArr[barrageOffset]);
+	
+	// 如果不是随机模式，则顺序发送
+	if (document.getElementById("bloop__checkbox_random").checked != true) {
+		barrageOffset++;
+		if (barrageOffset > barrageArr.length - 1) {
+			barrageOffset = 0;
 		}
 	}
-	
+
 	bloopTimer = setTimeout(doLoopBarrage, getSpeed());
 }
 
@@ -231,17 +223,6 @@ function initPkg_BarrageLoop_Func() {
 		}
 	});
 
-	document.getElementById("bloop__checkbox_tiangou").addEventListener("click", function() {
-		let ischecked = document.getElementById("bloop__checkbox_tiangou").checked;
-		if (ischecked == true) {
-			// 开启舔狗模式
-			document.getElementById("bloop__textarea").disabled = true;
-		} else{
-			// 关闭舔狗模式
-			document.getElementById("bloop__textarea").disabled = false;
-		}
-		saveData_BarrageLoop();
-	});
 
   document.getElementById("bloop__select").onclick = function() {
     if (this.options.length == 0) {
@@ -296,9 +277,6 @@ function initPkg_BarrageLoop_Set() {
 		if ("stopTime" in retJson == false) {
 			retJson.stopTime = 5;
 		}
-		if ("isTiangouMode" in retJson == false) {
-			retJson.isTiangouMode = false;
-		}
     let select_bloop = document.getElementById("bloop__select");
     retJson.text.forEach(item => {
       select_bloop.options.add(new Option(item.replace(/\r/g, "\\r"), ""));
@@ -309,24 +287,5 @@ function initPkg_BarrageLoop_Set() {
 		document.getElementById("bloop__text_speed1").value = retJson.speed1;
 		document.getElementById("bloop__text_speed2").value = retJson.speed2;
 		document.getElementById("bloop__text_stoptime").value = retJson.stopTime;
-		if (retJson.isTiangouMode == true) {
-			document.getElementById("bloop__checkbox_tiangou").checked = retJson.isTiangouMode;
-			document.getElementById("bloop__textarea").disabled = true;
-		}
 	}
-}
-
-
-function getBarrageTxt_Tiangou() {
-	return new Promise(resolve => {
-		GM_xmlhttpRequest({
-            method: "GET",
-            url: "https://api.shadiao.app/chp",
-            responseType: "json",
-            onload: function(response) {
-                let ret = response.response;
-                resolve(ret.data.text);
-            }
-        });
-	})
 }

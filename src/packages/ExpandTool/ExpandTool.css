@@ -21,7 +21,7 @@
 	align-items: flex-start;
 }
 
-.extool > div:not(.ex_giftAnimation):not(.extool__close) {
+.extool > div:not(.extool__close) {
 	background: rgba(255,255,255,0.82);
 	border: 1px solid rgba(0,0,0,0.10);
 	border-radius: 10px;
@@ -160,10 +160,39 @@
 	margin-bottom: 5px;
 }
 /* 卡片内部已改为 flex，这里不再强制 inline-block */
-.ex_giftAnimation {
-	width: 100%;
-	height: 100%;
-	position: absolute;
-	z-index: 50;
-	pointer-events: none;
+/* 幻神弹幕与礼物横幅 */
+.fkdouyu-gold-badge {
+    display: inline-block;
+    color: #382414;
+    background: #ffcf65;
+    border-radius: 3px;
+    padding: 0 4px;
+}
+
+.fkdouyu-gold-barrage {
+    border-radius: 5px;
+    background: linear-gradient(90deg, #713a12, #bd750a);
+    color: white;
+    padding: 2px 6px;
+}
+
+.fkdouyu-gold-gift {
+    border-radius: 8px;
+    background: linear-gradient(90deg, #3d220e, #ab5c0d);
+    box-shadow: 0 0 16px #fdc05f;
+}
+
+.fkdouyu-gold-gift .Banner4gift-bg {
+    visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .fkdouyu-gold-gift {
+        animation: fkdouyu-gift-glow 700ms ease-out;
+    }
+}
+
+@keyframes fkdouyu-gift-glow {
+    from { box-shadow: 0 0 32px #ffda88; }
+    to { box-shadow: 0 0 16px #fdc05f; }
 }

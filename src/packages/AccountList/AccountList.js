@@ -1,11 +1,32 @@
 let svg_accountList = `<svg t="1613993967937" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="2122" width="16" height="16"><path d="M217.472 311.808l384.64 384.64-90.432 90.56-384.64-384.64z" fill="#8A8A8A" p-id="2123"></path><path d="M896.32 401.984l-384.64 384.64-90.56-90.496 384.64-384.64z" fill="#8A8A8A" p-id="2124"></path></svg>`
+function accountCookie(operation, details, callback) {
+    const api = typeof GM_cookie === "undefined" ? null : GM_cookie;
+    if (typeof api?.[operation] === "function") {
+        return api[operation](details, callback);
+    }
+    if (typeof api === "function") return api(operation, details, callback);
+    const error = "Tampermonkey cookie API unavailable";
+    if (operation === "list") callback(undefined, error);
+    else callback(error);
+}
+
+const accountReplyFrames = {
+    cleanOver: "login-passport-frame",
+    switchOver: "login-passport-frame",
+    deleteOver: "login-passport-frame",
+    msgCleanOver: "ex-msg-iframe",
+    yubaCleanOver: "ex-yuba-iframe",
+    videoCleanOver: "ex-video-iframe",
+    czCleanOver: "ex-cz-iframe",
+};
+
 let cleanOverTimes = 0; // 用于判断是否全部清空并跳转
 function initPkg_AccountList() {
     // GM_deleteValue("Ex_accountList");
     // GM_deleteValue("Ex_accountListPassport");
     // return;
     const isBeta = !!document.getElementsByClassName("live-next-body")[0];
-    if (isBeta) return;
+    if (isBeta || !document.querySelector(".Header-right")) return;
     initPkg_AccountList_Dom();
     initPkg_AccountList_Func();
 }
@@ -42,6 +63,9 @@ function AccountList_insertIcon() {
 function initPkg_AccountList_Func() {
     setPassportCmd("null", my_uid);
     unsafeWindow.addEventListener("message", (event) => {
+        if (!Object.hasOwn(accountReplyFrames, event.data)) return;
+        const frame = document.getElementById(accountReplyFrames[event.data]);
+        if (!frame || event.source !== frame.contentWindow || event.origin !== new URL(frame.src).origin) return;
         switch (event.data) {
             case "cleanOver":
                 setTimeout(() => {
@@ -162,14 +186,14 @@ function switchAccount(uid, callback) {
     // let l = list[uid]["data"];
     let l = [];
     let delock = 0;
-    GM_cookie("list", { path: "/" }, function(cookies) {
+    accountCookie("list", { path: "/" }, function(cookies) {
         for(let i = 0; i < cookies.length; i++){
-            GM_cookie("delete", {name: cookies[i]["name"]}, function(error) {
+            accountCookie("delete", {name: cookies[i]["name"]}, function(error) {
                 delock++;
                 if (delock >= cookies.length) {
                     let addlock = 0;
                     for(let i = 0; i < l.length; i++){
-                        GM_cookie("set", {
+                        accountCookie("set", {
                             name: l[i]['name'], 
                             value: l[i]['value'], 
                             domain: l[i]['domain'], 
@@ -193,18 +217,18 @@ function switchAccount(uid, callback) {
 };
 
 function switchAccountPassport(uid, callback) {
-    let list = JSON.parse(GM_getValue("Ex_accountListPassport"));
-    // let l = Array(list.global).concat(list[uid]);
-    let l = list[uid];
+    const list = JSON.parse(GM_getValue("Ex_accountListPassport") || "{}");
+    const l = list[uid];
+    if (!Array.isArray(l)) return;
     let delock = 0;
-    GM_cookie("list", { path: "/" }, function(cookies) {
+    accountCookie("list", { path: "/" }, function(cookies) {
         for(let i = 0; i < cookies.length; i++){
-            GM_cookie("delete", {name: cookies[i]["name"]}, function(error) {
+            accountCookie("delete", {name: cookies[i]["name"]}, function(error) {
                 delock++;
                 if (delock >= cookies.length) {
                     let addlock = 0;
                     for(let i = 0; i < l.length; i++){
-                        GM_cookie("set", {
+                        accountCookie("set", {
                             name: l[i]['name'], 
                             value: l[i]['value'], 
                             domain: l[i]['domain'], 
@@ -229,14 +253,14 @@ function switchAccountPassport(uid, callback) {
 // function switchAccountPassport( callback) {
 //     let l = JSON.parse(GM_getValue("Ex_accountListPassport"));
 //     let delock = 0;
-//     GM_cookie("list", { path: "/" }, function(cookies) {
+//     accountCookie("list", { path: "/" }, function(cookies) {
 //         for(let i = 0; i < cookies.length; i++){
-//             GM_cookie("delete", {name: cookies[i]["name"]}, function(error) {
+//             accountCookie("delete", {name: cookies[i]["name"]}, function(error) {
 //                 delock++;
 //                 if (delock >= cookies.length) {
 //                     let addlock = 0;
 //                     for(let i = 0; i < l.length; i++){
-//                         GM_cookie("set", {
+//                         accountCookie("set", {
 //                             name: l[i]['name'], 
 //                             value: l[i]['value'], 
 //                             domain: l[i]['domain'], 
@@ -263,10 +287,10 @@ function addAccount() {
     let accountListData = JSON.parse(GM_getValue("Ex_accountList") || "{}");
     let item = {};
     let uid = "";
-    GM_cookie("list", { path: "/" }, function(cookies) {
+    accountCookie("list", { path: "/" }, function(cookies) {
         let c = [];
         if (cookies == undefined) {
-            document.getElementById("ex-accountList-content").innerHTML = "请升级Tampermonkey版本<br/><a href='https://www.crx4chrome.com/crx/1429/'>点我升级，选择Crx4Chrome</a>";
+            document.getElementById("ex-accountList-content").innerHTML = "请升级Tampermonkey版本<br/><a href='https://www.tampermonkey.net/'>Tampermonkey 官网</a>";
             return;
         }
         for(let i = 0; i < cookies.length; i++) {
@@ -301,7 +325,7 @@ function addAccountPassport(uid) {
     let accountListData = JSON.parse(GM_getValue("Ex_accountListPassport") || "{}");
     let private_arr = [];
     let global_arr = [];
-    GM_cookie("list", { path: "/" }, function(cookies) {
+    accountCookie("list", { path: "/" }, function(cookies) {
         if (cookies == undefined) {
             return;
         }
@@ -324,7 +348,7 @@ function addAccountPassport(uid) {
 };
 
 // function addAccountPassport() {
-//     GM_cookie("list", { path: "/" }, function(cookies) {
+//     accountCookie("list", { path: "/" }, function(cookies) {
 //         let c = [];
 //         for(let i = 0; i < cookies.length; i++) {
 //             c.push(cookies[i]);
@@ -336,23 +360,16 @@ function addAccountPassport(uid) {
 
 
 function cleanCookie(callback) {
-    let lock = 0;
-    GM_cookie("list", {
-        path: "/"
-    }, (cookies) => {
-        if (cookies) {
-            for (let i = 0; i < cookies.length; i++) {
-                GM_cookie("delete", {
-                    name: cookies[i]["name"]
-                }, function (error) {
-                    lock++;
-                    if (lock >= cookies.length){
-                        callback();
-                    }
-                });
-            }
-        } else {
+    accountCookie("list", { path: "/" }, cookies => {
+        if (!cookies?.length) {
             callback();
+            return;
+        }
+        let remaining = cookies.length;
+        for (const cookie of cookies) {
+            accountCookie("delete", { name: cookie.name }, () => {
+                if (--remaining === 0) callback();
+            });
         }
     });
 }

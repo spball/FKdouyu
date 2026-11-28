@@ -16,18 +16,16 @@ function AudioLine_insertIcon() {
         b.insertBefore(a, b.childNodes[1]);
     } else {
         b = getValidDom([".subTitleContainer__-vzhr"]);
-        b.appendChild(a);
+        b?.appendChild(a);
     }
 }
 
 function AudioLine_switch() {
-    let pause = getValidDom([".pause-c594e8", ".icon-c8be96"]);
-    if (pause) pause.click(); // 暂停视频播放
-    getRealLive_Douyu(rid, true, false, "1428", (lurl) => {
-        createNewAudio_Douyu(videoPlayerArr.length, rid);
+    createNewAudio_Douyu(videoPlayerArr.length, rid, () => {
+        document.querySelector("#js-player-video-case video, .layout-Player-videoEntity video")?.pause();
     });
 }
 
 function initPkg_AudioLine_Func() {
-	document.getElementById("ex-audio-line").addEventListener("click", AudioLine_switch);
+	document.getElementById("ex-audio-line")?.addEventListener("click", AudioLine_switch);
 }

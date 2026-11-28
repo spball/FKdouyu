@@ -1,5 +1,5 @@
 function initPkg_VideoTools_Camera() {
-    camera_anchorName = getValidDom([".Title-anchorName", ".anchorName__6NXv9"]).innerText;
+    camera_anchorName = getValidDom([".Title-anchorName", ".anchorName__6NXv9"])?.textContent || document.title;
     camera_width = liveVideoNode.videoWidth * 0.25;
     camera_height = liveVideoNode.videoHeight * 0.25;
     camera_canvas = document.createElement("canvas");
@@ -61,14 +61,14 @@ function initPkg_VideoTools_Camera_Func() {
     
     if (Camera_isHidden()) return;
     
-    dom.addEventListener("mouseenter", () => {
+    dom?.addEventListener("mouseenter", () => {
         if (isClosed || Camera_isHidden()) return;
         camera.style.display = "flex";
         timer_timeout = setTimeout(() => {
             camera.style.display = "none";
         }, 2000);
     })
-    dom_video.addEventListener("mousemove", () => {
+    dom_video?.addEventListener("mousemove", () => {
         if (isClosed || Camera_isHidden()) return;
         camera.style.display = "flex";
         clearTimeout(timer_timeout);
@@ -81,16 +81,16 @@ function initPkg_VideoTools_Camera_Func() {
         camera.style.display = "flex";
         clearTimeout(timer_timeout);
     })
-    dom.addEventListener("mouseleave", () => {
+    dom?.addEventListener("mouseleave", () => {
         camera.style.display = "none";
         clearTimeout(timer_timeout);
     })
-    dom_video.addEventListener("mouseleave", () => {
+    dom_video?.addEventListener("mouseleave", () => {
         camera.style.display = "none";
         clearTimeout(timer_timeout);
     })
     camera.addEventListener("mousedown", (e) => {
-        if (e.target.id === "ex-camera-close") return;
+        if (e.target.id === "ex-camera-close" || !liveVideoNode?.videoWidth) return;
         clearInterval(timer);
         if (gif && typeof gif.abort === "function") {
             try { gif.abort(); } catch (err) {}
@@ -101,6 +101,8 @@ function initPkg_VideoTools_Camera_Func() {
         camera_canvas_img.width = liveVideoNode.videoWidth;
         camera_canvas_img.height = liveVideoNode.videoHeight;
         camera_canvas_img.getContext('2d').drawImage(liveVideoNode, 0, 0, camera_canvas_img.width, camera_canvas_img.height);
+        camera_width = camera_canvas.width = Math.max(1, Math.round(liveVideoNode.videoWidth * 0.25));
+        camera_height = camera_canvas.height = Math.max(1, Math.round(liveVideoNode.videoHeight * 0.25));
         imgBase64 = camera_canvas_img.toDataURL("image/png");
 
         gif = new GIF({
@@ -108,13 +110,13 @@ function initPkg_VideoTools_Camera_Func() {
             quality: 3,
             width: camera_width,
             height: camera_height,
-            workerScript: gifworkerBlob
-        });;
+            workerScript: getGifWorkerUrl()
+        });
         cameraAddFrame(liveVideoNode, camera_canvas, gif, camera_fps);
         timer = setInterval(() => {cameraAddFrame(liveVideoNode, camera_canvas, gif, camera_fps)}, camera_fps);
     })
     camera.addEventListener("mouseup", (e) => {
-        if (e.target.id === "ex-camera-close") return;
+        if (e.target.id === "ex-camera-close" || !gif) return;
         let upTime = new Date().getTime();
         clearInterval(timer);
         if (upTime - downTime >= 800) {

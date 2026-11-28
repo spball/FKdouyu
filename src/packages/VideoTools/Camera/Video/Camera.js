@@ -1,9 +1,11 @@
 function initPkg_VideoTools_Camera_Video() {
-  let timer = setInterval(() => {
-    liveVideoNode = document.getElementsByTagName("demand-video")[0].shadowRoot.getElementById("__video");
-    if (liveVideoNode !== undefined && liveVideoNode !== null && liveVideoNode.videoWidth) {
-      clearInterval(timer);
-      camera_anchorName = document.getElementsByTagName("demand-video-anchor")[0].shadowRoot.querySelector(".anchor-name").innerText;
+  waitForDouyuDom(() => {
+    const video = document.querySelector("demand-video")?.shadowRoot?.getElementById("__video");
+    return video?.videoWidth ? video : null;
+  }, video => {
+      liveVideoNode = video;
+      camera_anchorName = document.querySelector("demand-video-anchor")?.shadowRoot
+        ?.querySelector(".anchor-name")?.textContent || document.title;
       camera_width = liveVideoNode.videoWidth * 0.25;
       camera_height = liveVideoNode.videoHeight * 0.25;
       camera_canvas = document.createElement("canvas");
@@ -16,8 +18,7 @@ function initPkg_VideoTools_Camera_Video() {
 
       initPkg_VideoTools_Camera_Video_Dom();
       initPkg_VideoTools_Camera_Video_Func();
-    }
-  }, 1000);
+  });
 }
 
 function initPkg_VideoTools_Camera_Video_Dom() {
@@ -118,7 +119,7 @@ function initPkg_VideoTools_Camera_Video_Func() {
       quality: 3,
       width: camera_width,
       height: camera_height,
-      workerScript: gifworkerBlob
+      workerScript: getGifWorkerUrl()
     });
     cameraAddFrame(liveVideoNode, camera_canvas, gif, camera_fps);
     timer = setInterval(() => {

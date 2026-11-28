@@ -3,25 +3,17 @@ let anchorPocketData = {
   list: []
 };
 
-async function initPkg_CheckAnchorPocket() {
-  await updateAnchorPocketData();
+function initPkg_CheckAnchorPocket() {
   new DomHook(".FansMedalPanel-enter", false, async (m) => {
     const targetDom = document.querySelector(".FansMedalInfo-head");
-    if (!targetDom) return;
+    if (!targetDom || targetDom.querySelector(".fkdouyu-anchor-pocket")) return;
 
-    const currentDate = new Date();
-    const currentDay = currentDate.getDate();
-
-    const anchorDate = new Date(anchorPocketData.t);
-    const anchorDay = anchorDate.getDate();
-
-    if (currentDay > anchorDay) {
-      await updateAnchorPocketData();
-    }
-
+    if (Date.now() - anchorPocketData.t >= 86_400_000) await updateAnchorPocketData();
+    if (!targetDom.isConnected || targetDom.querySelector(".fkdouyu-anchor-pocket")) return;
     const list = anchorPocketData.list;
     if (list.length === 0) return;
     const dom = document.createElement("div");
+    dom.className = "fkdouyu-anchor-pocket";
     dom.innerHTML = `
       <div style="display: flex; align-items: center;gap: 8px;margin-top: 4px;">
         ${list
@@ -58,10 +50,11 @@ async function getAnchorPocketList(rid) {
       })
       .then((res) => {
         if (!res.data) return resolve([]);
-        resolve(res.data.list);
+        resolve(Array.isArray(res.data.list) ? res.data.list : []);
       })
       .catch((err) => {
-        console.log("请求失败!", err);
+        console.warn("[FKdouyu] 主播配置信息加载失败", err);
+        resolve([]);
       });
   });
 }

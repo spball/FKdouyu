@@ -31,15 +31,16 @@ function signOPFOY(csrfToken) {
 }
 
 function initPkg_Sign_OPFOY_Timer() {
-  checkOPFOYViewStatus();
-  setInterval(checkOPFOYViewStatus, 5 * 60 * 1000);
+  const check = () => checkOPFOYViewStatus().catch(error => console.warn("[FKdouyu] 积分任务检查失败", error));
+  check();
+  setInterval(check, 5 * 60 * 1000);
 }
 
 async function checkOPFOYViewStatus() {
+  if (!getCookieValue("acf_uid")) return;
   const status = await getOPFOYViewStatus();
-  const taskList = status.data.taskList;
-  const startTime = status.data.startTime;
-  if (!taskList) return;
+  const {taskList, startTime} = status?.data || {};
+  if (!taskList || !startTime) return;
   for (const id in taskList) {
     const task = taskList[id];
     if (task.status !== 2) continue;
@@ -75,7 +76,7 @@ function getOPFOYViewStatus() {
 }
 
 function getOPFOYGift(id, startTime) {
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     fetch("https://www.douyu.com/wgapi/activitync/gametask/takeGift", {
       method: "POST",
       mode: "no-cors",
@@ -91,6 +92,7 @@ function getOPFOYGift(id, startTime) {
       })
       .catch((err) => {
         console.log("请求失败!", err);
+        reject(err);
       });
   });
 }

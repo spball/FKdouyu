@@ -1,6 +1,6 @@
 const roomVipExpireDayLimit = 5;
 function initPkg_RoomVip() {
-  setRoomVipExpireDays();
+  if (getCookieValue("acf_uid")) setRoomVipExpireDays();
 }
 
 function initPkg_RoomVip_Dom() {
@@ -42,7 +42,9 @@ function setRoomVipExpireDays() {
         const days = Math.floor((expireTime - Date.now()) / (1000 * 60 * 60 * 24));
         if (days <= roomVipExpireDayLimit) {
           initPkg_RoomVip_Dom();
-          document.getElementById("room-vip-expire-days").innerText = days;
+          const daysNode = document.getElementById("room-vip-expire-days");
+          if (daysNode) daysNode.textContent = days;
+          break;
         }
       }
     })

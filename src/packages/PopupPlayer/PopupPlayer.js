@@ -28,7 +28,7 @@ function PopupPlayer_insertPrompt() {
     html += '<div class="postbird-box-dialog">';
     html += '<div style="min-height:170px" class="postbird-box-content">';
     html += '<div class="postbird-box-header">';
-    html += '<span class="postbird-box-title"><span>请输入直播间/直播流地址：</span><a style="float:right;color:royalblue;" href="http://live.douyuex.com/" target="_blank">DouyuEx联播</a></span>';
+    html += '<span class="postbird-box-title"><span>请输入直播间/直播流地址：</span></span>';
     html += '</div>'; // header
     html += '<div class="postbird-box-text">';
     html += '<input id="popup-player__url" value="https://www.douyu.com/4042402" style="height:30px;box-sizing:border-box" type="text" class="postbird-prompt-input" autofocus="true">';
@@ -39,7 +39,7 @@ function PopupPlayer_insertPrompt() {
 
     a.innerHTML = html;
 
-    let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]);
+    let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]) || document.body;
     b.insertBefore(a, b.childNodes[0]);
 }
 
@@ -226,7 +226,7 @@ function createNewVideo_Douyu(id, rid) {
             html += "</div>";
             html += "<video controls='controls' class='exVideoPlayer' id='exVideoPlayer" + String(id) + "'></video><div class='exVideoScale' id='exVideoScale" + String(id) + "'></div>";
             a.innerHTML = html;
-            let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]);
+            let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]) || document.body;
             b.insertBefore(a, b.childNodes[0]);
             setElementDrag(id);
             setElementResize(id);
@@ -317,9 +317,9 @@ function setElementFunc_Douyu(id, rid) {
     }
 }
 
-function createNewAudio_Douyu(id, rid) {
+function createNewAudio_Douyu(id, rid, onReady) {
     getRealLive_Douyu(rid, false, true, "1", (lurl) => {
-        if (lurl != "" || lurl != null) {
+        if (lurl) {
             if (lurl == "None") {
                 showMessage("房间未开播或其他错误", "error");
                 return;
@@ -342,11 +342,12 @@ function createNewAudio_Douyu(id, rid) {
             html += "</div>";
             html += "<video controls='controls' class='exVideoPlayer' id='exVideoPlayer" + String(id) + "'></video><div class='exVideoScale' id='exVideoScale" + String(id) + "'></div>";
             a.innerHTML = html;
-            let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]);
+            let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]) || document.body;
             b.insertBefore(a, b.childNodes[0]);
             setElementDrag(id);
             setElementResize(id);
             setElementFunc_Douyu(id, rid);
+            onReady?.();
             setElementVideo(id, lurl);
         }
     });
@@ -372,7 +373,7 @@ function createNewVideo_Bilibili(id, rid){
             html += "</div>";
             html += "<video controls='controls' class='exVideoPlayer' id='exVideoPlayer" + String(id) + "'></video><div class='exVideoScale' id='exVideoScale" + String(id) + "'></div>";
             a.innerHTML = html;
-            let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]);
+            let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]) || document.body;
             b.insertBefore(a, b.childNodes[0]);
             setElementDrag(id);
             setElementResize(id);
@@ -482,7 +483,7 @@ function createNewVideo_Huya(id, rid, rname){
             html += "</div>";
             html += "<video controls='controls' class='exVideoPlayer' id='exVideoPlayer" + String(id) + "'></video><div class='exVideoScale' id='exVideoScale" + String(id) + "'></div>";
             a.innerHTML = html;
-            let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]);
+            let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]) || document.body;
             b.insertBefore(a, b.childNodes[0]);
             setElementDrag(id);
             setElementResize(id);
@@ -590,7 +591,7 @@ function createNewVideo_iframe(id, url) {
     html += "<iframe class='exVideoPlayer' id='exVideoPlayer" + String(id) + "' src=" + url + "?exid=chun></iframe>" 
     html += "<div class='exVideoScale' id='exVideoScale" + String(id) + "'></div>";
     a.innerHTML = html;
-    let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]);
+    let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]) || document.body;
     b.insertBefore(a, b.childNodes[0]);
     setElementDrag(id);
     setElementResize(id);
@@ -641,7 +642,7 @@ function createNewVideo_Stream(id, lurl) {
     html += "</div>";
     html += "<video controls='controls' class='exVideoPlayer' id='exVideoPlayer" + String(id) + "'></video><div class='exVideoScale' id='exVideoScale" + String(id) + "'></div>";
     a.innerHTML = html;
-    let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]);
+    let b = getValidDom([".layout-Main", ".playerWrap__8wGvw", ".live-next-body"]) || document.body;
     b.insertBefore(a, b.childNodes[0]);
     setElementDrag(id);
     setElementResize(id);

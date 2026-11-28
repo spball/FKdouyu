@@ -6,12 +6,12 @@ let isLotteryNotice = false;
 let timer_lottery = 0;
 
 function initPkg_Lottery() {
-    setFansBadgeList();
+    setFansBadgeList().catch(error => console.warn("[FKdouyu] 粉丝牌列表加载失败", error));
 	initPkg_Lottery_Dom();
 	initPkg_Lottery_Func();
     Lottery_Set();
     timer_lottery = setInterval(() => {
-        initPkg_Lottery_Timer();
+        initPkg_Lottery_Timer().catch(error => console.warn("[FKdouyu] 抽奖列表加载失败", error));
     }, 60000);
 }
 
@@ -59,7 +59,7 @@ function initPkg_Lottery_Func() {
     })
 
     document.getElementById("lottery-refresh").addEventListener("click", debounce(() => {
-        initPkg_Lottery_Timer();
+        initPkg_Lottery_Timer().catch(error => console.warn("[FKdouyu] 抽奖列表加载失败", error));
     }, 3000))
 
     dom_notice.addEventListener("click", () => {
@@ -82,7 +82,7 @@ async function initPkg_Lottery_Timer() {
     }
     let html = "";
     let lotteryList = await getExLotteryList();
-    if (!lotteryList.data.list) return;
+    if (!Array.isArray(lotteryList?.data?.list)) return;
     for (let i = 0; i < lotteryList.data.list.length; i++) {
         let item = lotteryList.data.list[i];
         if (item.status !== 0) {
@@ -90,7 +90,8 @@ async function initPkg_Lottery_Timer() {
             continue;
         }
         let lotteryInfo = await getExLotteryInfo(item.room_id);
-        let condition = lotteryInfo.data.join_condition;
+        let condition = lotteryInfo?.data?.join_condition;
+        if (!condition) continue;
         let joinText = "command_content" in condition ? `发送弹幕` : `赠送 ${condition.gift_name}（${condition.gift_price}）x${condition.gift_num}`;
         let expireTime = Number(lotteryInfo.data.start_at) + Number(lotteryInfo.data.join_condition.expire_time);
         let expireText = getTimeDiff(expireTime * 1000, new Date().getTime());
@@ -195,27 +196,8 @@ function getExLotteryInfo(room_id) {
 }
 
 async function setFansBadgeList() {
-	let ret = [];
-	let doc = await fetch('https://www.douyu.com/member/cp/getFansBadgeList',{
-		method: 'GET',
-		mode: 'no-cors',
-		cache: 'default',
-		credentials: 'include',
-	}).then(res => {
-		return res.text();
-	}).catch(err => {
-		console.log("请求失败!", err);
-	})
-	doc = (new DOMParser()).parseFromString(doc, 'text/html');
-	let a = doc.getElementsByClassName("fans-badge-list")[0].lastElementChild;
-	let n = a.children.length;
-	for (let i = 0; i < n; i++) {
-		let rid = a.children[i].getAttribute("data-fans-room");
-		ret.push(rid);
-	}
-	myFansBadgeList = ret;
+    if (getCookieValue("acf_uid")) myFansBadgeList = await getFansBadgeRooms();
 }
-
 
 function saveData_Lottery() {
 	let data = {

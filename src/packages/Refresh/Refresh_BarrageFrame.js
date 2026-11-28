@@ -18,14 +18,15 @@ function Refresh_BarrageFrame_insertIcon() {
 
 function initPkg_Refresh_BarrageFrame_Func() {
 	document.getElementById("refresh-barrage-frame").addEventListener("click", function() {
-        let dom_rank = document.getElementsByClassName("layout-Player-rank")[0];
+        let dom_rank = document.querySelector(".layout-Player-rank, .layout-Player-rankAll");
         let dom_activity = document.getElementById("js-room-activity");
         let dom_topBarrage = document.getElementsByClassName("Barrage")[0];
+        if (!dom_rank) return;
         if (dom_rank.style.display == "none") {
             // 被拉高
             dom_rank.style.display = "block";
-            dom_activity.style.display = "block";
-            dom_topBarrage.className = "Barrage";
+            if (dom_activity) dom_activity.style.display = "block";
+            dom_topBarrage?.classList.remove("top-0-important");
             document.getElementById("refresh-barrage-frame__text").innerText = "拉高";
             document.getElementById("refresh-barrage-frame").classList.remove("ex-active");
             document.getElementById("refresh-barrage-frame__text").style.color = "";
@@ -44,8 +45,8 @@ function initPkg_Refresh_BarrageFrame_Func() {
                 'cancelBtn': '取消',
                 'onConfirm': function () {
                     dom_rank.style.display = "none";
-                    dom_activity.style.display = "none";
-                    dom_topBarrage.className = "Barrage top-0-important";
+                    if (dom_activity) dom_activity.style.display = "none";
+                    dom_topBarrage?.classList.add("top-0-important");
                     document.getElementById("refresh-barrage-frame__text").innerText = "拉高";
                     document.getElementById("refresh-barrage-frame").classList.add("ex-active");
                     document.getElementById("refresh-barrage-frame__text").style.color = "#fff";
@@ -65,8 +66,8 @@ function initPkg_Refresh_BarrageFrame_Func() {
 
 
 function refresh_BarrageFrame_getStatus() {
-    let dom_rank = document.getElementsByClassName("layout-Player-rank")[0];
-    if (dom_rank.style.display == "none") {
+    let dom_rank = document.querySelector(".layout-Player-rank, .layout-Player-rankAll");
+    if (dom_rank?.style.display == "none") {
         // 被拉高
         return true;
     } else {
@@ -83,10 +84,10 @@ function initPkg_Refresh_BarrageFrame_Set() {
             retJson.barrageFrame = {status: false};
         }
         if (retJson.barrageFrame.status == true) {
-            let dom_rank = document.getElementsByClassName("layout-Player-rank")[0];
+            let dom_rank = document.querySelector(".layout-Player-rank, .layout-Player-rankAll");
             let dom_activity = document.getElementById("js-room-activity");
-            dom_rank.style.display = "none";
-            dom_activity.style.display = "none";
+            if (dom_rank) dom_rank.style.display = "none";
+            if (dom_activity) dom_activity.style.display = "none";
             document.getElementById("refresh-barrage-frame__text").innerText = "拉高";
             document.getElementById("refresh-barrage-frame").classList.add("ex-active");
             document.getElementById("refresh-barrage-frame__text").style.color = "#fff";

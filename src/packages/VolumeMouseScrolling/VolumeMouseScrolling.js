@@ -1,26 +1,21 @@
 function initPkg_VolumeMouseScrolling() {
-    const volumeCheckInterval = setInterval(() => {
-        const volumeElement = document.querySelector(".volume-07c230");
-        const video = document.getElementById("__video2");
+    document.addEventListener("wheel", event => {
+        if (!event.target.closest?.("#js-player-controlbar .volume-07c230")) return;
+        const video = document.querySelector("#js-player-video-case video, .layout-Player-videoEntity video");
+        if (!video) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const delta = event.deltaY < 0 ? 0.05 : -0.05;
+        VolumeMouseScrolling_Handler(Math.min(1, Math.max(0, video.volume + delta)), video);
+    }, { passive: false, capture: true });
 
-        if (volumeElement && video) {
-            clearInterval(volumeCheckInterval);
-
-            volumeElement.addEventListener("wheel", function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-                let currentVol = video.volume;
-                let nextVol = e.deltaY < 0 ? Math.min(currentVol + 0.05, 1) : Math.max(currentVol - 0.05, 0);
-                VolumeMouseScrolling_Handler(nextVol);
-            }, { passive: false, capture: true });
-
-            video.addEventListener("volumechange", () => {
-                VolumeMouseScrolling_SyncVolumeUI(video.volume);
-            });
-
-            VolumeMouseScrolling_SyncVolumeUI(video.volume);
+    document.addEventListener("volumechange", event => {
+        if (event.target.matches?.("#js-player-video-case video, .layout-Player-videoEntity video")) {
+            VolumeMouseScrolling_SyncVolumeUI(event.target.volume);
         }
-    }, 500);
+    }, true);
+    waitForDouyuDom(() => document.querySelector("#js-player-video-case video, .layout-Player-videoEntity video"),
+        video => VolumeMouseScrolling_SyncVolumeUI(video.volume));
 }
 
 function VolumeMouseScrolling_SyncVolumeUI(volume) {
@@ -46,9 +41,7 @@ function VolumeMouseScrolling_SyncVolumeUI(volume) {
     } catch (e) { }
 }
 
-function VolumeMouseScrolling_Handler(volume) {
-    const video = document.getElementById("__video2");
-    if (!video) return;
+function VolumeMouseScrolling_Handler(volume, video) {
 
     video.muted = (volume === 0);
     video.volume = volume;
