@@ -78,7 +78,17 @@
     pointer-events: none;
 }
 
-.fkdouyu-gift-bar-hidden {
+#refresh-video3.is-hovered,
+#refresh-video3.is-gift-bar-hidden {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+.fkdouyu-hidden-gift-bar {
+    display: none !important;
+}
+
+.fkdouyu-video-expanded {
     bottom: 0 !important;
-    z-index: 25;
 }

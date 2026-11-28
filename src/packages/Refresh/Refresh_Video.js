@@ -1,7 +1,6 @@
 let refreshVideoHidden = false;
 let refreshVideoReady = false;
 let refreshVideoGiftBar = null;
-let refreshVideoRestoreVisibility = null;
 let refreshVideoPlayer = null;
 let refreshVideoOverlay = null;
 let refreshVideoHoverTimer = null;
@@ -16,15 +15,11 @@ function initPkg_Refresh_Video() {
     document.addEventListener("mousemove", event => {
         if (!refreshVideoOverlay?.isConnected ||
             !event.target.closest?.("#js-player-video-case, .room-Player-Box, .video__VfhVg")) return;
-        refreshVideoOverlay.style.opacity = "1";
-        refreshVideoOverlay.style.transform = "scale(1)";
-        refreshVideoOverlay.style.pointerEvents = "auto";
+        refreshVideoOverlay.classList.add("is-hovered");
         clearTimeout(refreshVideoHoverTimer);
         if (!refreshVideoOverlay.contains(event.target)) {
             refreshVideoHoverTimer = setTimeout(() => {
-                refreshVideoOverlay.style.opacity = "0";
-                refreshVideoOverlay.style.transform = "scale(.9)";
-                refreshVideoOverlay.style.pointerEvents = "none";
+                refreshVideoOverlay.classList.remove("is-hovered");
             }, 2000);
         }
     });
@@ -33,7 +28,15 @@ function initPkg_Refresh_Video() {
 
 function Refresh_Video_getGiftBar() {
     const toolbar = document.getElementById("js-player-toolbar");
-    return toolbar?.querySelector(".PlayerToolbar-ContentRow, .ToolbarGiftArea-container") || toolbar;
+    if (!toolbar) return null;
+
+    // 新版房间把礼物栏的背景和占位放在工具条的外层。
+    const shell = toolbar.closest('[class^="interactive__"], [class*=" interactive__"]');
+    const controlbar = document.getElementById("js-player-controlbar");
+    const video = document.getElementById("js-player-video-case");
+    return [shell, toolbar].find(element =>
+        element && !element.contains(controlbar) && !element.contains(video)
+    ) || null;
 }
 
 function Refresh_Video_refresh() {
@@ -59,9 +62,11 @@ function Refresh_Video_refresh() {
     }
 
     const giftBar = Refresh_Video_getGiftBar();
-    const player = getValidDom([".layout-Player-video", ".stream__T55I3", "#js-player-video-case"]);
+    const video = document.getElementById("js-player-video-case");
+    const player = video?.closest('.layout-Player-video, [class^="stream__"], [class*=" stream__"]') || video;
     if (giftBar !== refreshVideoGiftBar || player !== refreshVideoPlayer) {
         Refresh_Video_apply(giftBar, player);
+        if (refreshVideoHidden && giftBar) resizeWindow();
     }
 }
 
@@ -76,27 +81,24 @@ function Refresh_Video_mountMenu(menu) {
 
 function Refresh_Video_toggle(event) {
     event.stopPropagation();
-    if (!Refresh_Video_getGiftBar()) return;
+    const giftBar = Refresh_Video_getGiftBar();
+    if (!giftBar && !refreshVideoHidden) return;
     refreshVideoHidden = !refreshVideoHidden;
-    Refresh_Video_apply(Refresh_Video_getGiftBar(), refreshVideoPlayer);
+    Refresh_Video_apply(giftBar, refreshVideoPlayer);
     Refresh_Video_updateControls();
     saveData_Refresh("video");
     resizeWindow();
 }
 
 function Refresh_Video_apply(giftBar, player) {
-    refreshVideoRestoreVisibility?.();
-    refreshVideoRestoreVisibility = null;
-    refreshVideoPlayer?.classList.remove("fkdouyu-gift-bar-hidden");
+    refreshVideoGiftBar?.classList.remove("fkdouyu-hidden-gift-bar");
+    refreshVideoPlayer?.classList.remove("fkdouyu-video-expanded");
     refreshVideoPlayer = player;
     refreshVideoGiftBar = giftBar;
 
     if (refreshVideoHidden && giftBar) {
-        const visibility = giftBar.style.getPropertyValue("visibility");
-        const priority = giftBar.style.getPropertyPriority("visibility");
-        refreshVideoRestoreVisibility = () => giftBar.style.setProperty("visibility", visibility, priority);
-        giftBar.style.setProperty("visibility", "hidden");
-        player?.classList.add("fkdouyu-gift-bar-hidden");
+        giftBar.classList.add("fkdouyu-hidden-gift-bar");
+        player?.classList.add("fkdouyu-video-expanded");
         StyleHook_set("Ex_Style_VideoRefresh", `
             .PELact,.pushTower-wrapper-gf1HG,.PkView-9f6a2c,.MorePk,.RandomPKBar,.LiveRoomLoopVideo,.LiveRoomDianzan,.maiMaitView-68e80c,.PkView{display:none !important;}
         `);
@@ -111,6 +113,7 @@ function Refresh_Video_updateControls() {
     const item = document.getElementById("refresh-video");
     if (item) item.textContent = refreshVideoHidden ? "✓ 隐藏礼物栏" : "隐藏礼物栏";
     if (!refreshVideoOverlay) return;
+    refreshVideoOverlay.classList.toggle("is-gift-bar-hidden", refreshVideoHidden);
     refreshVideoOverlay.title = refreshVideoHidden ? "点击显示礼物栏" : "点击隐藏礼物栏";
     refreshVideoOverlay.querySelector("#ex-refresh-switch").style.background =
         refreshVideoHidden ? "#f60" : "rgba(255,255,255,0.3)";

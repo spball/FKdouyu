@@ -52,8 +52,6 @@ function ExPanel_updateFloatingPosition() {
     const playerToolbar = document.getElementById("js-player-toolbar");
     const vtoolbarMenu = document.getElementById("ex-vtoolbar-menu");
     const gap = 8;
-    panel.style.position = "fixed";
-    panel.style.top = "auto";
 
     // Vertical: prefer vtoolbarMenu (actual bottom control bar),
     // fall back to playerToolbar, then hardcoded value
@@ -92,6 +90,11 @@ function ExPanel_attachToFloatingHost() {
     ExPanel_updateFloatingPosition();
 }
 
+function ExPanel_setGiftBarOffset(panel) {
+    const toolbar = document.querySelector(".PlayerToolbar");
+    panel.style.bottom = (toolbar?.offsetHeight || 76) + "px";
+}
+
 function ExPanel_restoreToGiftBar() {
     const panel = document.querySelector(".ex-panel");
     const anchor = ExPanel_getGiftBarAnchor();
@@ -104,6 +107,9 @@ function ExPanel_restoreToGiftBar() {
         anchor.insertBefore(panel, anchor.childNodes[0]);
     }
     panel.classList.remove("ex-panel--floating");
+    panel.style.removeProperty("left");
+    panel.style.removeProperty("right");
+    ExPanel_setGiftBarOffset(panel);
 }
 
 function ExPanel_syncHost() {
@@ -115,11 +121,7 @@ function ExPanel_syncHost() {
 }
 
 function ExPanel_onGiftBarHide() {
-    const panel = document.querySelector(".ex-panel");
-    if (panel && panel.style.display === "block") {
-        ExPanel_attachToFloatingHost();
-        ExPanel_updateFloatingPosition();
-    }
+    ExPanel_attachToFloatingHost();
 }
 
 function ExPanel_onGiftBarShow() {
@@ -136,12 +138,7 @@ function initPkg_ExPanel_insertDom() {
         b = ExPanel_getFloatingHost();
         a.classList.add("ex-panel--floating");
     } else {
-        const domPlayerToolbar = document.querySelector(".PlayerToolbar");
-        if (domPlayerToolbar) {
-            a.style.bottom = domPlayerToolbar.offsetHeight + "px";
-        } else {
-            a.style.bottom = "76px";
-        }
+        ExPanel_setGiftBarOffset(a);
     }
     b.insertBefore(a, b.childNodes[0]);
     ExPanel_saveAnchor(a);

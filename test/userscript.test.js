@@ -566,33 +566,81 @@ test("reloading PiP switches to a replacement player only after capturing it", a
 });
 
 
-test("gift bar mode works before chat or the context menu mounts and survives a rebuild", t => {
-    const markup = playerMarkup.replace('<ul class="menu-da2a9e"></ul>', "");
+test("gift mode collapses the backdrop, keeps controls available, and survives a redraw", t => {
+    const markup = playerMarkup.replace('<ul class="menu-da2a9e"></ul>', "")
+        .replace('<div id="js-player-toolbar">', '<div class="interactive__8Ht4-" style="background-color:white;height:108px"><div id="js-player-toolbar">')
+        + "</div>";
     const { window, document, tick } = environment(t, markup);
     window.localStorage.setItem("ExSave_Refresh", '{"barrage":{"status":true},"barrageFrame":{"status":true}}');
-    const giftBar = document.querySelector(".ToolbarGiftArea-container");
-    giftBar.style.cssText = "visibility:visible;height:52px";
+    const shell = document.querySelector(".interactive__8Ht4-");
+    const video = document.getElementById("js-player-video-case");
+    const controlbar = document.getElementById("js-player-controlbar");
+    const originalZIndex = window.getComputedStyle(video).zIndex;
     window.eval(compact);
     const toggle = document.querySelector("#refresh-video3");
-    assert.ok(toggle);
 
     toggle.click();
-    assert.equal(giftBar.style.visibility, "hidden");
-    assert.equal(giftBar.style.height, "52px");
+    assert.equal(window.getComputedStyle(shell).display, "none");
+    assert.equal(window.getComputedStyle(toggle).pointerEvents, "auto");
+    assert.equal(window.getComputedStyle(video).zIndex, originalZIndex);
+    assert.notEqual(window.getComputedStyle(controlbar).display, "none");
+    assert.equal(shell.style.height, "108px");
+    assert.ok(video.classList.contains("fkdouyu-video-expanded"));
     assert.deepEqual(JSON.parse(window.localStorage.getItem("ExSave_Refresh")), {
         barrage: { status: true }, barrageFrame: { status: true }, video: { status: true },
     });
 
-    giftBar.outerHTML = '<div class="ToolbarGiftArea-container" style="height:64px"></div>';
-    document.querySelector("#js-player-controlbar").insertAdjacentHTML("beforeend", '<ul class="menu-da2a9e"></ul>');
+    shell.outerHTML = '<div class="interactive__latest" style="height:64px"><div id="js-player-toolbar"></div></div>';
+    controlbar.insertAdjacentHTML("beforeend", '<ul class="menu-da2a9e"></ul>');
     tick(1000);
-    const newGiftBar = document.querySelector(".ToolbarGiftArea-container");
-    assert.equal(newGiftBar.style.visibility, "hidden");
-    const menuItem = document.querySelector("#refresh-video");
-    assert.match(menuItem.textContent, /^✓/);
-    menuItem.click();
-    assert.equal(newGiftBar.style.visibility, "");
-    assert.equal(newGiftBar.style.height, "64px");
+    const newShell = document.querySelector(".interactive__latest");
+    assert.equal(window.getComputedStyle(newShell).display, "none");
+    const menu = document.querySelector("#refresh-video");
+    assert.match(menu.textContent, /^✓/);
+    menu.click();
+    assert.notEqual(window.getComputedStyle(newShell).display, "none");
+    assert.equal(newShell.style.height, "64px");
+    assert.equal(video.classList.contains("fkdouyu-video-expanded"), false);
+});
+
+test("the closed FKdouyu panel is moved out of the hidden gift bar and can return", t => {
+    const markup = playerMarkup.replace('<div class="ToolbarGiftArea-container">', '<div class="PlayerToolbar-ContentRow">');
+    const { window, document } = environment(t, markup + chatMarkup);
+    window.eval(compact);
+    const giftBar = document.getElementById("js-player-toolbar");
+    const panel = document.querySelector(".ex-panel");
+    const toggle = document.querySelector("#refresh-video3");
+    assert.equal(giftBar.contains(panel), true);
+
+    toggle.click();
+    assert.equal(giftBar.contains(panel), false);
+    document.querySelector("#vtoolbar-menu-expanel").click();
+    assert.equal(panel.style.display, "block");
+    assert.equal(window.getComputedStyle(panel).position, "fixed");
+
+    toggle.click();
+    assert.equal(giftBar.contains(panel), true);
+    assert.equal(window.getComputedStyle(panel).position, "absolute");
+    assert.equal(panel.style.bottom, "76px");
+});
+
+test("a stored gift mode never hides a shared player ancestor and can be disabled without gifts", t => {
+    const { window, document, tick } = environment(t, '<div class="interactive__shared">' + playerMarkup + '</div>');
+    const shared = document.querySelector(".interactive__shared");
+    const toolbar = document.getElementById("js-player-toolbar");
+    window.localStorage.setItem("ExSave_Refresh", '{"video":{"status":true},"barrage":{"status":true}}');
+    window.eval(compact);
+    assert.notEqual(window.getComputedStyle(shared).display, "none");
+    assert.equal(window.getComputedStyle(toolbar).display, "none");
+
+    toolbar.remove();
+    tick(1000);
+    const toggle = document.querySelector("#refresh-video3");
+    assert.equal(window.getComputedStyle(toggle).pointerEvents, "auto");
+    toggle.click();
+    assert.deepEqual(JSON.parse(window.localStorage.getItem("ExSave_Refresh")), {
+        video: { status: false }, barrage: { status: true },
+    });
 });
 
 test("follow list waits for a lazy dropdown and keeps the native list during requests", async t => {
